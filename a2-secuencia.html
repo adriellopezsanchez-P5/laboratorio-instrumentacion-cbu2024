@@ -80,6 +80,27 @@
 .pvwrap>.ux{transform-origin:top left;position:absolute;top:0;left:0}
 #capHidden{position:fixed;left:-14000px;top:0}
 .pick{font-family:var(--fm);font-size:11px;color:var(--muted)}
+/* actividades extra */
+.xpair{border:1px dashed var(--line2);border-radius:12px;padding:10px 10px 0;margin:0 0 10px;position:relative}
+.xpair .xh{font-family:var(--fm);font-size:10.5px;letter-spacing:1.2px;color:var(--k);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.xpair .xh button{background:none;border:1px solid var(--line2);color:var(--ink2);border-radius:8px;padding:2px 8px;font-size:11px}
+.addx{width:100%;justify-content:center;margin:0 0 12px;border-style:dashed!important}
+/* autoevaluación con rúbrica */
+.ae{display:grid;gap:12px}
+.aec{border:1px solid var(--line2);border-radius:16px;padding:13px;background:rgba(255,255,255,.02)}
+.aec .ah{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:9px}
+.aec .ah b{font-family:var(--fh);color:#fff;font-size:15.5px}
+.aec .sug{font-family:var(--fm);font-size:11px;color:var(--cyan);white-space:nowrap}
+.aelv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.aelv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aelv button{text-align:left;border:1px solid var(--line2);background:rgba(255,255,255,.02);border-radius:12px;padding:9px 10px;color:var(--ink2);font-size:12.5px;line-height:1.4;transition:.15s}
+.aelv button .n{display:flex;justify-content:space-between;font-family:var(--fh);font-weight:700;color:#fff;font-size:13.5px;margin-bottom:3px}
+.aelv button:hover{border-color:var(--lc)}
+.aelv button.on{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 16%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--lc) 35%,transparent)}
+.aelv button.sg{outline:1px dashed var(--cyan);outline-offset:2px}
+.aetot{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:6px 0 2px}
+.aetot .big2{font-family:var(--fh);font-size:40px;font-weight:700;color:#fff;line-height:1}
+.aetot .big2 small{font-size:16px;color:var(--muted)}
 /* ===== Formato UAEMéx (hoja de la secuencia) ===== */
 .ux{width:1100px;background:#fff;color:#1a1a1a;font-family:Calibri,Carlito,Arial,sans-serif;font-size:13px;line-height:1.4;padding:34px 40px 70px;position:relative}
 .ux h1{font-family:Arial,sans-serif;font-weight:900;color:#0B4A0B;text-align:center;font-size:30px;letter-spacing:.5px;margin:0}
@@ -100,6 +121,11 @@
 .ux .sec{font-family:Arial,sans-serif;font-weight:900;color:#0B4A0B;font-size:19px;margin:18px 0 8px;text-align:center}
 .ux .empty{color:#9a9a9a;font-style:italic}
 .ux .badge{display:inline-block;background:#003E00;color:#fff;border-radius:3px;padding:0 5px;font-size:10.5px;font-weight:700;margin-left:4px}
+.ux .sec2{font-family:Arial,sans-serif;font-weight:900;color:#0B4A0B;font-size:16px;margin:16px 0 4px}
+.ux .sec2 small{display:block;font-family:Calibri,Carlito,Arial,sans-serif;font-weight:400;color:#444;font-size:12px;margin-top:2px}
+.ux .pair+.pair{margin-top:6px;padding-top:6px;border-top:1px dashed #C4BC96}
+.ux .lvt td,.ux .lvt th{font-size:12px}
+.ux .lvt .sel{background:#C4BC96;font-weight:700;border:3px solid #003E00!important}
 .ux .ncga{font-size:10.5px;color:#666;font-style:italic;margin-top:6px}
 .ux .foot{position:absolute;left:0;right:0;bottom:0;height:44px;background:#5D6D5C;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:11.5px}
 .ux .foot b{font-weight:700}
@@ -186,25 +212,34 @@
 
   <!-- ===== 3. REVISIÓN ===== -->
   <section class="pane" id="p3">
+    <div class="card main">
+      <div class="kicker">Autoevaluación</div>
+      <h2>🎯 Califica tu secuencia con la rúbrica del curso</h2>
+      <p class="lead">Después de terminar tu planeación, elige en cada criterio el nivel que mejor describe tu trabajo. El laboratorio marca con borde punteado <span style="color:var(--cyan)">una sugerencia</span> según lo que encontró en tu lienzo, pero la decisión es tuya. Tu instructor asignará la calificación final con esta misma rúbrica.</p>
+      <div class="aetot"><div class="big2" id="aeTot">0<small> / 50</small></div><div class="cite" id="aeInfo">Valora los 5 criterios.</div></div>
+      <div class="ae" id="ae" style="margin-top:10px"></div>
+      <div class="field" style="margin-top:14px"><label>Con base en tu autoevaluación, ¿qué ajustarías de tu secuencia?</label><textarea data-f="ajuste" placeholder="Ej. Precisaría los criterios de la lista de cotejo y ajustaría el tiempo del desarrollo."></textarea></div>
+    </div>
     <div class="grid2" style="align-items:start">
       <div class="card">
-        <div class="kicker">Antes de entregar</div>
-        <h2>📊 Mi secuencia frente a la rúbrica</h2>
-        <p class="lead">Guía de autoevaluación: verifica que cada criterio tenga lo necesario. La calificación la asigna tu instructor con la rúbrica oficial (5 criterios × 10 puntos).</p>
+        <div class="kicker">Revisión automática</div>
+        <h2>🔎 ¿Qué encontró el laboratorio?</h2>
+        <p class="lead">Verifica que cada criterio tenga los elementos necesarios antes de autoevaluarte.</p>
         <div class="rub" id="rub" style="margin-top:12px"></div>
       </div>
       <div class="card">
         <div class="kicker">Tu evidencia</div>
         <h2>📥 Entrega en Teams</h2>
-        <p class="lead">La forma más sencilla: descarga la <b>imagen</b> de tu secuencia completa y súbela a la tarea <b>A2</b>. También puedes descargarla en PDF o Word.</p>
+        <p class="lead">La <b>evidencia completa</b> incluye tu secuencia en formato UAEMéx y tu autoevaluación con la rúbrica. Súbela a la tarea <b>A2</b>.</p>
         <div class="row" style="margin-top:12px">
-          <button class="btn" id="dlPng">🖼️ Descargar imagen</button>
-          <button class="btn alt" id="dlPdf">📄 PDF</button>
+          <button class="btn" id="dlPng">🖼️ Evidencia completa (imagen)</button>
+          <button class="btn alt" id="dlPdf">📄 PDF (2 hojas)</button>
           <button class="btn alt" id="dlDoc">📝 Word</button>
         </div>
       </div>
     </div>
-    <div class="card"><p class="ptag" style="font-family:var(--fm);font-size:11px;letter-spacing:1.4px;color:var(--muted);margin:0 0 8px">ASÍ SE VE TU EVIDENCIA</p><div class="pvwrap" id="finPv"></div></div>
+    <div class="card"><p class="ptag" style="font-family:var(--fm);font-size:11px;letter-spacing:1.4px;color:var(--muted);margin:0 0 8px">ASÍ SE VE TU EVIDENCIA · HOJA 1</p><div class="pvwrap" id="finPv"></div>
+      <p class="ptag" style="font-family:var(--fm);font-size:11px;letter-spacing:1.4px;color:var(--muted);margin:16px 0 8px">HOJA 2 · AUTOEVALUACIÓN</p><div class="pvwrap" id="finPv2"></div></div>
   </section>
   <div id="capHidden" aria-hidden="true"></div>
   <div class="modal" id="zoomM"><div class="box"><div class="hd"><div><div class="kicker">Vista ampliada</div><h2 style="font-size:19px">Formato UAEMéx</h2></div><button class="x" data-zclose>✕</button></div><div class="bd" id="zoomB"></div></div></div>
@@ -241,6 +276,7 @@ function resolve(D) {
   const has = x => x !== '' && x != null; const A = PD.asig[D.asig], M = A && has(D.mod) ? A.mods[+D.mod] : null, T = M && has(D.tema) ? M.temas[+D.tema] : null;
   return { asig: D.asig, sem: A?.sem, car: A?.car, fase: A?.fase, modN: M ? M.n : '', modNom: M?.nombre, horas: M?.horas, prop: M?.prop, pfs: M?.pfs || [], meta: A?.meta, pf: T?.pf, tema: T?.titulo, sub: T?.sub || [], metods: (D.metods || []).map(id => METS.find(m => m.id === id)?.n).filter(Boolean) };
 }
+const pairs = (D, k) => [{ doc: D[k + '_doc'], est: D[k + '_est'] }, ...((D[k + '_x'] || []).filter(p => (p.doc || '').trim() || (p.est || '').trim()))];
 const v = (x, ph) => (x && String(x).trim()) ? nl2br(x) : `<span class="empty">${ph || 'Pendiente…'}</span>`;
 function sheet(D) {
   const R = resolve(D), u = Store.get().user || {}, G = PD.gen;
@@ -261,25 +297,30 @@ function sheet(D) {
       <tr><td class="ol">Propósitos formativos<br>M ${esc(R.modN || '')}</td><td class="kh" colspan="2">${R.pfs.length ? R.pfs.map(p => `<b>${esc(p.id)}</b> ${esc(p.t)}`).join('<br>') : v('')}</td></tr>
       <tr><td class="b" style="text-align:center">Módulo ${esc(R.modN || '')}</td><td class="b">Contenido temático</td><td class="b">Meta educativa</td></tr>
       <tr><td class="ol">${v(R.pf)}</td><td class="kh"><b>${v(R.tema)}</b>${R.sub.length ? '<br>' + R.sub.map(esc).join('<br>') : ''}</td><td class="kh">${v(R.meta)}</td></tr></table>
+    <div class="sec2">1. Datos de la secuencia</div>
     <table><colgroup><col style="width:22%"><col style="width:78%"></colgroup>
       <tr><td class="g">Tiempo de la secuencia</td><td class="w">${D.tiempo ? esc(D.tiempo) + ' minutos' : v('')}${sesN ? ' · ' + esc(sesN) + ' sesión(es)' : ''}</td></tr>
       <tr><td class="g">Metodología activa</td><td class="w">${R.metods.length ? '<b>' + R.metods.map(esc).join(' + ') + '.</b> ' : ''}${v(D.mjust, R.metods.length ? 'Falta justificar su pertinencia…' : 'Pendiente…')}</td></tr></table>
-    <div class="sec">MOMENTOS DE LA SECUENCIA</div>
-    <div class="leg"><span>ACTIVIDADES DE ENSEÑANZA <b>AD</b> (DOCENTE)</span><span>RETROALIMENTACIÓN DESCRIPTIVA <b>RD</b></span><span>ACTIVIDADES DE APRENDIZAJE <b>AA</b> (ALUMNO)</span><span>RETROALIMENTACIÓN REFLEXIVA <b>RF</b></span></div>
+    <div class="sec2">2. Momentos de la secuencia didáctica<small>Acciones del docente (AD) y de los estudiantes (AA), recursos y tiempo destinado a cada momento.</small></div>
+    <div class="leg"><span>ACTIVIDADES DE ENSEÑANZA <b>AD</b> (DOCENTE)</span> <span>RETROALIMENTACIÓN DESCRIPTIVA <b>RD</b></span> <span>ACTIVIDADES DE APRENDIZAJE <b>AA</b> (ALUMNO)</span> <span>RETROALIMENTACIÓN REFLEXIVA <b>RF</b></span></div>
     <table><colgroup><col style="width:8%"><col style="width:14%"><col style="width:10%"><col style="width:40%"><col style="width:16%"><col style="width:12%"></colgroup>
       <tr class="uhd"><th>PROPÓSITO FORMATIVO</th><th>TEMA</th><th>MOMENTOS</th><th>ACTIVIDADES (AD · AA) · RECURSOS · TIEMPO</th><th>PRODUCTO E INSTRUMENTO DE EVALUACIÓN</th><th>NÚMERO DE SESIONES</th></tr>
       ${MOM.map(([k, n], ix) => `<tr>${ix === 0 ? `<td class="b" rowspan="3" style="text-align:center;font-weight:700">${v(R.pf, '—')}</td><td class="b" rowspan="3"><b>${v(R.tema, '—')}</b></td>` : ''}
         <td class="umom">${n}</td>
-        <td class="w"><span class="tag">AD.</span> ${v(D[k + '_doc'])}${mark(k)}<br><span class="tag">AA.</span> ${v(D[k + '_est'])}<br><span style="color:#555"><b>Recursos:</b> ${v(D[k + '_rec'], '—')} · <b>Tiempo:</b> ${D[k + '_min'] ? esc(D[k + '_min']) + ' min' : '—'}</span></td>
+        <td class="w">${pairs(D, k).map((pr, j) => `<div class="pair"><span class="tag">AD.</span> ${v(pr.doc)}${j === 0 ? mark(k) : ''}<br><span class="tag">AA.</span> ${v(pr.est)}</div>`).join('')}<span style="color:#555;display:block;margin-top:6px"><b>Recursos:</b> ${v(D[k + '_rec'], '—')} · <b>Tiempo:</b> ${D[k + '_min'] ? esc(D[k + '_min']) + ' min' : '—'}</span></td>
         ${ix === 0 ? `<td class="b" rowspan="3" style="text-align:center;vertical-align:middle">${v(D.prod, 'Producto…')}${D.pond ? '<br><b>' + esc(D.pond) + '%</b>' : ''}<br><b>${D.inst ? esc(D.inst) : ''}</b></td><td class="b" rowspan="3" style="text-align:center;vertical-align:middle;font-size:18px;font-weight:700">${esc(sesN || '—')}</td>` : ''}</tr>`).join('')}
     </table>
+    <div class="sec2">3. Producto e instrumento de evaluación al cierre de la secuencia<small>Qué elaborarán o presentarán los estudiantes, con qué instrumento se valorará y quién evalúa.</small></div>
     <table><colgroup><col style="width:22%"><col style="width:78%"></colgroup>
-      <tr><td class="g">Criterios del instrumento</td><td class="w">${crit.length ? crit.map((x, i) => (i + 1) + '. ' + esc(x)).join('<br>') : v('')}</td></tr>
-      <tr><td class="g">Tipo de evaluación</td><td class="w">${tipos}</td></tr>
+      <tr><td class="g">Producto / evidencia</td><td class="w">${v(D.prod)}${D.pond ? ' · <b>Ponderación: ' + esc(D.pond) + '%</b>' : ''}</td></tr>
+      <tr><td class="g">Instrumento de evaluación</td><td class="w">${D.inst ? '<b>' + esc(D.inst) + '</b>' : v('')}${crit.length ? '<br>' + crit.map((x, i) => (i + 1) + '. ' + esc(x)).join('<br>') : ''}</td></tr>
+      <tr><td class="g">Tipo de evaluación</td><td class="w">${tipos}</td></tr></table>
+    <div class="sec2">4. Reflexión y articulación<small>Cómo contribuye la secuencia al propósito del módulo, a los propósitos formativos y a la meta educativa, y cómo se retroalimentará.</small></div>
+    <table><colgroup><col style="width:22%"><col style="width:78%"></colgroup>
       <tr><td class="o">Articulación curricular</td><td class="w">${v(D.art)}</td></tr>
       <tr><td class="o">Retroalimentación</td><td class="w">${v(D.retro)}</td></tr></table>
     ${R.ej ? '' : `<div class="ncga">Nota: ${esc(NOTA_CGA)}</div>`}
-    <div class="foot"><span><b>A2 · Diseño de una secuencia didáctica integradora</b></span><span>${R.ej ? 'Ejemplo ilustrativo' : esc(u.nombre || '') + ' · ' + fechaHoy()}</span></div>
+    <div class="foot"><span><b>A2 · Diseño de una secuencia didáctica integradora</b></span> <span>${R.ej ? 'Ejemplo ilustrativo' : esc(u.nombre || '') + ' · ' + fechaHoy()}</span></div>
   </div>`;
 }
 /* vista escalada del formato */
@@ -306,6 +347,8 @@ $('#otro').onclick = () => { exI = (exI + 1 + Math.floor(Math.random() * (EJEMPL
 $('#moms').innerHTML = MOM.map(([k, n, h]) => `<div class="mom" style="--k:${COLORS[k]}"><h4>${n}</h4><p class="cite" style="margin:0 0 8px">${h}</p>
   <div class="field"><label>AD · ¿Qué hace el docente?</label><textarea data-f="${k}_doc"></textarea><div class="count" data-c="${k}_doc" data-min="40"></div></div>
   <div class="field"><label>AA · ¿Qué hace el alumno?</label><textarea data-f="${k}_est"></textarea><div class="count" data-c="${k}_est" data-min="40"></div></div>
+  <div id="x_${k}"></div>
+  <button type="button" class="btn alt sm addx" data-add="${k}">➕ Agregar otra actividad AD · AA${k === 'd' ? ' al desarrollo' : ''}</button>
   <div class="rdrf"><label><input type="checkbox" data-b="${k}_rd"> Incluye retroalimentación descriptiva (RD)</label><label><input type="checkbox" data-b="${k}_rf"> reflexiva (RF)</label></div>
   <div class="grid2" style="gap:10px"><div class="field"><label>Recursos</label><input data-f="${k}_rec"></div><div class="field"><label>Minutos</label><input type="number" min="0" step="5" data-f="${k}_min"></div></div></div>`).join('');
 $('#mets').innerHTML = METS.map(m => `<label class="met" data-met="${m.id}"><input type="checkbox" value="${m.id}"><div class="h"><span class="bx">✓</span>${m.n}</div><p>${m.q}</p>
@@ -334,6 +377,12 @@ function fillSelects() {
 $$('[data-f]').forEach(el => { if (!['asig', 'mod', 'tema'].includes(el.dataset.f) && D[el.dataset.f] != null) el.value = D[el.dataset.f]; });
 $$('[data-t]').forEach(el => el.checked = (D.tipo || []).includes(el.dataset.t));
 $$('[data-b]').forEach(el => el.checked = !!D[el.dataset.b]);
+function renderX(k) {
+  const L = D[k + '_x'] || [];
+  $('#x_' + k).innerHTML = L.map((p, j) => `<div class="xpair"><div class="xh"><span>ACTIVIDAD ${j + 2}</span><button type="button" data-delx="${k}|${j}">✕ Quitar</button></div>
+    <div class="field"><label>AD · Docente</label><textarea data-x="${k}|${j}|doc">${esc(p.doc || '')}</textarea></div>
+    <div class="field"><label>AA · Alumno</label><textarea data-x="${k}|${j}|est">${esc(p.est || '')}</textarea></div></div>`).join('');
+}
 function syncMets() { $$('.met').forEach(l => { const on = D.metods.includes(l.dataset.met); l.classList.toggle('on', on); l.querySelector('input').checked = on; }); }
 const saveD = () => Store.patch({ a2v2: D });
 function upd() {
@@ -358,21 +407,59 @@ document.addEventListener('change', e => {
   if (['asig', 'mod', 'tema'].includes(f)) fillSelects();
   saveD(); upd();
 });
-document.addEventListener('input', e => { const f = e.target.dataset.f; if (f && !['asig', 'mod', 'tema'].includes(f)) { D[f] = e.target.value; saveD(); upd(); } });
-$('#clear').onclick = async () => { if (await askConfirm('¿Borrar todo tu lienzo? Esta acción no se puede deshacer.')) { D = { tipo: [], metods: [] }; saveD(); $$('[data-f]').forEach(el => { if (el.tagName !== 'SELECT') el.value = ''; }); $$('[data-t],[data-b]').forEach(el => el.checked = false); fillSelects(); syncMets(); upd(); } };
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'); if (a) { const k = a.dataset.add; (D[k + '_x'] = D[k + '_x'] || []).push({ doc: '', est: '' }); saveD(); renderX(k); upd(); $(`#x_${k} .xpair:last-child textarea`)?.focus(); return; }
+  const d = e.target.closest('[data-delx]'); if (d) { const [k, j] = d.dataset.delx.split('|'); D[k + '_x'].splice(+j, 1); saveD(); renderX(k); upd(); return; }
+  const lv = e.target.closest('[data-ae]'); if (lv) { D.ae = D.ae || {}; D.ae[lv.dataset.ae] = +lv.dataset.v; saveD(); renderRub(); return; }
+});
+document.addEventListener('input', e => { if (e.target.dataset.x) { const [k, j, f] = e.target.dataset.x.split('|'); D[k + '_x'][+j][f] = e.target.value; saveD(); upd(); return; } const f = e.target.dataset.f; if (f && !['asig', 'mod', 'tema'].includes(f)) { D[f] = e.target.value; saveD(); upd(); } });
+$('#clear').onclick = async () => { if (await askConfirm('¿Borrar todo tu lienzo? Esta acción no se puede deshacer.')) { D = { tipo: [], metods: [] }; saveD(); ['i', 'd', 'c'].forEach(renderX); $$('[data-f]').forEach(el => { if (el.tagName !== 'SELECT') el.value = ''; }); $$('[data-t],[data-b]').forEach(el => el.checked = false); fillSelects(); syncMets(); upd(); } };
 
-/* ---------- Rúbrica ---------- */
+/* ---------- Rúbrica del curso (A2) ---------- */
+const NIV = [['Excelente', 10, '#34D399'], ['Satisfactorio', 8, '#38BDF8'], ['Básico', 6, '#FCD34D'], ['Insuficiente', 4, '#FB7185']];
+const RUBRICA = [
+  ['1. Articulación curricular', ['Integra claramente asignatura, módulo, propósito, propósitos formativos y meta educativa; existe correspondencia entre todos los elementos.', 'Incluye todos los elementos y mantiene una relación general entre ellos, aunque alguna articulación es poco clara.', 'Omite o desarrolla superficialmente uno o dos elementos; la relación curricular es limitada.', 'Omite varios elementos o no existe correspondencia entre ellos.']],
+  ['2. Organización de los momentos didácticos', ['Describe actividades pertinentes y secuenciadas para inicio, desarrollo y cierre; distingue las acciones del docente y del estudiante.', 'Presenta los tres momentos con actividades adecuadas, aunque algunas acciones requieren mayor precisión.', 'Los momentos están presentes, pero las actividades son generales, poco articuladas o incompletas.', 'No desarrolla adecuadamente los momentos o las actividades carecen de secuencia lógica.']],
+  ['3. Metodología activa', ['Selecciona una metodología pertinente al tema y explica cómo promueve la participación activa y el aprendizaje.', 'Selecciona una metodología adecuada, pero explica parcialmente su aplicación.', 'Menciona una metodología, pero su aplicación no se refleja claramente en las actividades.', 'No identifica una metodología activa o la propuesta no corresponde con las actividades.']],
+  ['4. Producto e instrumento de evaluación', ['Define un producto pertinente y un instrumento con criterios e indicadores claros, vinculados con los aprendizajes esperados.', 'Define producto e instrumento adecuados, aunque los criterios requieren mayor precisión.', 'El producto o el instrumento presenta poca claridad o relación limitada con los aprendizajes.', 'No define un producto o instrumento pertinente para valorar el aprendizaje.']],
+  ['5. Distribución del tiempo y coherencia de la propuesta', ['Distribuye las horas de manera realista y mantiene coherencia entre tema, actividades, recursos y producto.', 'La distribución del tiempo es adecuada, con pequeños desajustes en la relación entre actividades y producto.', 'La distribución del tiempo es poco precisa o algunos recursos y actividades no corresponden con el producto.', 'No especifica adecuadamente las horas o la propuesta resulta poco viable.']]
+];
+const aeTotal = () => Object.values(D.ae || {}).reduce((a, b) => a + b, 0);
+let SUG = [];
+function renderAE() {
+  const ae = D.ae || {}, n = Object.keys(ae).length;
+  $('#ae').innerHTML = RUBRICA.map(([t, ds], i) => `<div class="aec"><div class="ah"><b>${t}</b><span class="sug">SUGERENCIA: ${NIV[SUG[i]][0].toUpperCase()}</span></div>
+    <div class="aelv">${NIV.map(([nm, pt, c], j) => `<button type="button" class="${ae[i] === pt ? 'on' : ''} ${SUG[i] === j ? 'sg' : ''}" style="--lc:${c}" data-ae="${i}" data-v="${pt}"><span class="n"><span>${nm}</span><span>${pt}</span></span>${ds[j]}</button>`).join('')}</div></div>`).join('');
+  $('#aeTot').innerHTML = `${aeTotal()}<small> / 50</small>`;
+  $('#aeInfo').textContent = n < 5 ? `Has valorado ${n} de 5 criterios.` : `Equivale a ${Math.round(aeTotal() / 50 * 1000) / 10}% · Ponderación de la actividad: 50%`;
+  showIn('#finPv2', aePage());
+}
+function aePage() {
+  const ae = D.ae || {}, u = Store.get().user || {};
+  return `<div class="ux"><h1>AUTOEVALUACIÓN</h1><div class="st">Actividad 2 · Diseño de una secuencia didáctica integradora · ${esc(u.nombre || '')} · ${esc(u.plantel || '')}</div>
+    <table class="lvt"><colgroup><col style="width:19%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:13%"></colgroup>
+      <tr class="uhd"><th>CRITERIO / PONDERACIÓN</th><th>EXCELENTE · 10</th><th>SATISFACTORIO · 8</th><th>BÁSICO · 6</th><th>INSUFICIENTE · 4</th><th>MI PUNTAJE</th></tr>
+      ${RUBRICA.map(([t, ds], i) => `<tr><td class="b" style="font-weight:700;color:#0B4A0B">${t}<br>10 puntos</td>${ds.map((d, j) => `<td class="${ae[i] === NIV[j][1] ? 'sel' : 'w'}">${ae[i] === NIV[j][1] ? '✔ ' : ''}${esc(d)}</td>`).join('')}<td class="b" style="text-align:center;vertical-align:middle;font-size:20px;font-weight:700">${ae[i] ?? '—'}</td></tr>`).join('')}
+      <tr><td class="g" colspan="5" style="text-align:right">TOTAL DE MI AUTOEVALUACIÓN</td><td class="g" style="text-align:center;font-size:20px">${aeTotal()} / 50</td></tr></table>
+    <table><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tr><td class="o">Lo que ajustaría</td><td class="w">${v(D.ajuste, 'Sin comentarios…')}</td></tr></table>
+    <div class="ncga">La calificación final de la actividad la asigna el instructor con esta misma rúbrica.</div>
+    <div class="foot"><span><b>A2 · Autoevaluación con la rúbrica del curso</b></span> <span>${esc(u.nombre || '')} · ${fechaHoy()}</span></div></div>`;
+}
+
+/* ---------- Revisión automática ---------- */
 const len = k => (D[k] || '').trim().length;
 const nlines = k => (D[k] || '').split('\n').filter(x => x.trim()).length;
 function renderRub() {
   const tot = +D.tiempo || 0, sum = ['i', 'd', 'c'].reduce((s, k) => s + (+D[k + '_min'] || 0), 0), R = resolve(D);
   const RB = [
     ['1. Articulación curricular', [['Asignatura, módulo y tema elegidos', !!R.tema], ['Propósitos y meta (automáticos)', !!R.meta && R.pfs.length > 0], ['Explica la articulación (150+ caracteres)', len('art') >= 150]]],
-    ['2. Organización de los momentos', [['Inicio: AD y AA', len('i_doc') >= 40 && len('i_est') >= 40], ['Desarrollo: AD y AA', len('d_doc') >= 40 && len('d_est') >= 40], ['Cierre: AD y AA', len('c_doc') >= 40 && len('c_est') >= 40], ['Marca dónde hay retroalimentación (RD/RF)', ['i', 'd', 'c'].some(k => D[k + '_rd'] || D[k + '_rf'])]]],
+    ['2. Organización de los momentos', [['Inicio: AD y AA', len('i_doc') >= 40 && len('i_est') >= 40], ['Desarrollo: AD y AA', len('d_doc') >= 40 && len('d_est') >= 40], ['Más de una actividad en el desarrollo (opcional)', pairs(D, 'd').length > 1], ['Cierre: AD y AA', len('c_doc') >= 40 && len('c_est') >= 40], ['Marca dónde hay retroalimentación (RD/RF)', ['i', 'd', 'c'].some(k => D[k + '_rd'] || D[k + '_rf'])]]],
     ['3. Metodología activa', [['Metodología seleccionada', D.metods.length > 0], ['Justifica su pertinencia (80+ caracteres)', len('mjust') >= 80]]],
     ['4. Producto e instrumento', [['Producto descrito', len('prod') >= 20], ['Instrumento elegido', !!D.inst], ['Al menos 3 criterios', nlines('crit') >= 3], ['Tipo de evaluación marcado', (D.tipo || []).length > 0]]],
     ['5. Tiempo y coherencia', [['Tiempo total definido', tot > 0], ['Los minutos suman el total', tot > 0 && sum === tot], ['Recursos en los tres momentos', len('i_rec') > 2 && len('d_rec') > 2 && len('c_rec') > 2], ['Describe la retroalimentación (100+ caracteres)', len('retro') >= 100]]]
   ];
+  SUG = RB.map(([n, cks]) => { const r = cks.filter(c => c[1]).length / cks.length; return r === 1 ? 0 : r >= .7 ? 1 : r >= .4 ? 2 : 3; });
+  if ($('#p3').classList.contains('on')) renderAE();
   $('#rub').innerHTML = RB.map(([n, cks]) => {
     const ok = cks.filter(c => c[1]).length, r = ok / cks.length;
     const [cl, tx] = r === 1 ? ['e', 'Completo'] : r >= .7 ? ['s', 'Casi'] : r >= .4 ? ['b', 'En proceso'] : ['i', 'Por iniciar'];
@@ -381,18 +468,18 @@ function renderRub() {
 }
 
 /* ---------- Pestañas y descargas ---------- */
-function tab(id) { $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === id)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === id)); if (id === 'p3') showIn('#finPv', sheet(D)); if (id === 'p2') upd(); if (id === 'p1') showEx(); scrollTo({ top: 0, behavior: 'smooth' }); }
+function tab(id) { $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === id)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === id)); if (id === 'p3') { showIn('#finPv', sheet(D)); renderRub(); renderAE(); } if (id === 'p2') upd(); if (id === 'p1') showEx(); scrollTo({ top: 0, behavior: 'smooth' }); }
 $$('.tabs button').forEach(b => b.onclick = () => tab(b.dataset.tab));
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) tab(g.dataset.go);
   const pv = e.target.closest('.pvwrap'); if (pv) { const ux = pv.querySelector('.ux'); $('#zoomB').innerHTML = ux.outerHTML; $('#zoomB .ux').style.transform = 'none'; $('#zoomM').classList.add('show'); }
   if (e.target.closest('[data-zclose]') || e.target.id === 'zoomM') $('#zoomM').classList.remove('show');
 });
-const cap = () => { $('#capHidden').innerHTML = sheet(D); return [$('#capHidden .ux')]; };
-$('#dlPng').onclick = () => exportPages(cap(), 'A2_secuencia_didactica_' + slug(), 'png');
-$('#dlPdf').onclick = () => exportPages(cap(), 'A2_secuencia_didactica_' + slug(), 'pdf');
-$('#dlDoc').onclick = () => downloadDoc(sheet(D).replace('<h1>', '<div class="t">').replace('</h1>', '</div>'), 'A2_secuencia_didactica_' + slug(), 'A2. Secuencia didáctica');
-fillSelects(); syncMets(); showEx(); upd();
+const cap = () => { $('#capHidden').innerHTML = sheet(D) + aePage(); return $$('#capHidden .ux'); };
+$('#dlPng').onclick = () => exportPages(cap(), 'A2_evidencia_secuencia_' + slug(), 'png');
+$('#dlPdf').onclick = () => exportPages(cap(), 'A2_evidencia_secuencia_' + slug(), 'pdf');
+$('#dlDoc').onclick = () => downloadDoc((sheet(D) + aePage()).replace(/<h1>/g, '<div class="t">').replace(/<\/h1>/g, '</div>'), 'A2_secuencia_didactica_' + slug(), 'A2. Secuencia didáctica');
+['i', 'd', 'c'].forEach(renderX); fillSelects(); syncMets(); showEx(); upd();
 </script>
 </body>
 </html>

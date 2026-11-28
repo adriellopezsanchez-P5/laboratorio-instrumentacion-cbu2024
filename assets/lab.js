@@ -107,30 +107,46 @@ async function downloadDoc(innerHTML, name, title) {
     node.childNodes.forEach(n => {
       if (n.nodeType === 3) { const t = n.textContent.replace(/\s+/g, ' '); if (t.trim() || (t === ' ' && out.length)) out.push(new D.TextRun({ text: t, bold, color, size, font: 'Arial' })); }
       else if (n.nodeName === 'BR') out.push(new D.TextRun({ text: '', break: 1 }));
-      else if (n.nodeType === 1) out.push(...runs(n, bold || /^(B|STRONG|TH)$/.test(n.nodeName), n.classList.contains('empty') ? '999999' : color, size));
+      else if (n.nodeType === 1) { if ((n.nodeName === 'SMALL' || n.nodeName === 'DIV') && out.length) out.push(new D.TextRun({ text: '', break: 1 })); out.push(...runs(n, bold || /^(B|STRONG|TH)$/.test(n.nodeName), n.classList.contains('empty') ? '999999' : color, size)); }
     });
     return out;
   };
   const para = (node, opt = {}) => new D.Paragraph({ children: runs(node, opt.bold, opt.color, opt.size), heading: opt.heading, spacing: { after: opt.after ?? 120 } });
-  const table = t => { const hdr = [...t.rows[0].cells]; const ws = hdr.map(c => parseFloat(c.style.width) || 0); const free = Math.max(0, 100 - ws.reduce((a, b) => a + b, 0)), nz = ws.filter(w => !w).length; const W = ws.map(w => w || (nz ? free / nz : 0));
-    const twoCol = hdr.length === 2 && hdr[0].nodeName === 'TH' && !t.tHead; if (twoCol) { W[0] = 30; W[1] = 70; }
-    const TW = W.map(w => Math.round(w / 100 * 10200));
-    return new D.Table({
-    width: { size: 10200, type: D.WidthType.DXA }, columnWidths: TW, layout: D.TableLayoutType.FIXED,
-    rows: [...t.rows].map(tr => new D.TableRow({ children: [...tr.cells].map((c, ci) => {
-      const head = c.nodeName === 'TH', dark = head && c.closest('thead');
-      return new D.TableCell({ columnSpan: c.colSpan || 1, width: TW[ci] ? { size: TW[ci], type: D.WidthType.DXA } : undefined, shading: head ? { fill: dark ? NAVY : 'EEF0FB', type: D.ShadingType.CLEAR, color: 'auto' } : undefined,
-        margins: { top: 60, bottom: 60, left: 90, right: 90 },
-        children: [new D.Paragraph({ children: runs(c, head, dark ? 'FFFFFF' : (head ? NAVY : undefined), 20) })] });
-    }) }))
-  }); };
+  const table = t => {
+    const rows = [...t.rows];
+    // ancho por columna: de <col> si existen, si no del primer renglón
+    const cols = [...t.querySelectorAll('col')].map(c => parseFloat(c.style.width) || 0);
+    let W = cols.length ? cols : (() => { const h = [...rows[0].cells]; const ws = h.map(c => parseFloat(c.style.width) || 0); const free = Math.max(0, 100 - ws.reduce((a, b) => a + b, 0)), nz = ws.filter(w => !w).length; return ws.map(w => w || (nz ? free / nz : 0)); })();
+    const ncol = W.length;
+    if (!cols.length && ncol === 2 && rows[0].cells[0].nodeName === 'TH' && !t.tHead) W = [30, 70];
+    const TW = W.map(w => Math.max(300, Math.round(w / 100 * 10200)));
+    const occ = []; // celdas ocupadas por rowspan
+    const out = rows.map((tr, ri) => {
+      occ[ri] = occ[ri] || [];
+      let col = 0;
+      const cells = [...tr.cells].map(c => {
+        while (occ[ri][col]) col++;
+        const cs = c.colSpan || 1, rs = c.rowSpan || 1;
+        for (let r = 1; r < rs; r++) { occ[ri + r] = occ[ri + r] || []; for (let k = 0; k < cs; k++) occ[ri + r][col + k] = true; }
+        const w = TW.slice(col, col + cs).reduce((a, b) => a + b, 0); col += cs;
+        const head = c.nodeName === 'TH' || /\b(g|o|ol)\b/.test(c.className), dark = (c.nodeName === 'TH' && c.closest('thead,.uhd')) || /\b(g|o|ol)\b/.test(c.className);
+        const fill = /\bg\b/.test(c.className) || (c.nodeName === 'TH' && c.closest('.uhd')) ? '003E00' : /\bo\b/.test(c.className) ? '8C7A12' : /\bol\b/.test(c.className) ? '656233' : /\bkh\b/.test(c.className) ? 'C4BC96' : /\b(b|umom)\b/.test(c.className) ? 'DDD9C3' : /\bsel\b/.test(c.className) ? 'C4BC96' : head ? 'EEF0FB' : undefined;
+        return new D.TableCell({ columnSpan: cs, rowSpan: rs, width: { size: w, type: D.WidthType.DXA }, shading: fill ? { fill, type: D.ShadingType.CLEAR, color: 'auto' } : undefined,
+          margins: { top: 60, bottom: 60, left: 90, right: 90 },
+          children: [new D.Paragraph({ children: runs(c, head, dark ? 'FFFFFF' : (head ? NAVY : undefined), 19) })] });
+      });
+      return new D.TableRow({ children: cells });
+    });
+    return new D.Table({ width: { size: TW.reduce((a, b) => a + b, 0), type: D.WidthType.DXA }, columnWidths: TW, layout: D.TableLayoutType.FIXED, rows: out });
+  };
   const blocks = [];
   const walk = el => [...el.children].forEach(n => {
     const cls = n.classList;
+    if (cls.contains('ux')) { if (blocks.length) blocks.push(new D.Paragraph({ children: [new D.PageBreak()] })); walk(n); return; }
     if (n.nodeName === 'TABLE') { blocks.push(table(n)); blocks.push(new D.Paragraph({ text: '', spacing: { after: 80 } })); }
     else if (cls.contains('t') || n.nodeName === 'H1') blocks.push(para(n, { heading: D.HeadingLevel.HEADING_1, bold: true, color: NAVY, size: 30 }));
-    else if (cls.contains('sec') || n.nodeName === 'H2') blocks.push(para(n, { heading: D.HeadingLevel.HEADING_2, bold: true, color: NAVY, size: 24 }));
-    else if (cls.contains('cite') || cls.contains('foot') || cls.contains('m')) blocks.push(para(n, { color: '5B6470', size: 18 }));
+    else if (cls.contains('sec') || cls.contains('sec2') || n.nodeName === 'H2') blocks.push(para(n, { heading: D.HeadingLevel.HEADING_2, bold: true, color: NAVY, size: 24 }));
+    else if (cls.contains('cite') || cls.contains('foot') || cls.contains('m') || cls.contains('st') || cls.contains('leg') || cls.contains('ncga')) blocks.push(para(n, { color: '5B6470', size: 18 }));
     else if (n.querySelector('table,div,p,h1,h2')) walk(n);
     else if (n.textContent.trim()) blocks.push(para(n, { size: 22 }));
   });
