@@ -8,84 +8,132 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lab.css">
+<link rel="preload" as="image" href="assets/img/lab-room-hd.webp">
 <style>
-.scene{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:
-  radial-gradient(60% 60% at 50% 55%,rgba(56,189,248,.12),transparent 70%),
-  radial-gradient(40% 40% at 80% 20%,rgba(139,92,246,.18),transparent 70%),
-  linear-gradient(180deg,#0B1226,#070B16);box-shadow:var(--shadow);margin-bottom:22px}
-.scene .stage{position:relative;width:72%;margin:0 0 0 auto;aspect-ratio:16/10}
-@media (max-width:900px){.scene .stage{width:100%}}
-.scene .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6))}
-.hl{position:absolute;left:30px;top:30px;z-index:3;max-width:360px}
-.hl .sys{font-family:var(--fm);font-size:12px;letter-spacing:2px;color:var(--ink2);text-transform:uppercase}
-.hl h1{font-size:38px;margin:10px 0 10px}
-.hl p{color:var(--ink2);margin:0;font-size:14.5px}
-@media (max-width:900px){.hl{position:static;padding:22px 22px 0;max-width:none}.hl h1{font-size:30px}}
-.facts{position:absolute;left:30px;top:330px;z-index:3;font-family:var(--fm);font-size:11.5px;color:var(--ink2);line-height:2;letter-spacing:.6px;border-left:2px solid var(--cyan);padding-left:12px}
-.facts b{color:#fff}
-@media (max-width:900px){.facts{display:none}}
-.pin{position:absolute;transform:translate(-50%,-100%);z-index:4;text-decoration:none;display:flex;flex-direction:column;align-items:center}
-.pin .dot{width:54px;height:54px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;background:rgba(10,17,34,.72);border:2px solid var(--k);box-shadow:0 0 22px color-mix(in srgb,var(--k) 70%,transparent),inset 0 0 14px color-mix(in srgb,var(--k) 35%,transparent);backdrop-filter:blur(6px);animation:pinpulse 2.4s ease-in-out infinite}
+body{overflow-x:hidden}
+/* ===== Mundo: el cuarto es el centro ===== */
+.world{position:relative;height:calc(100vh - 66px);min-height:560px;overflow:hidden;
+  background:radial-gradient(55% 60% at 50% 55%,rgba(56,189,248,.13),transparent 70%),radial-gradient(35% 40% at 78% 22%,rgba(139,92,246,.2),transparent 70%),radial-gradient(30% 35% at 20% 80%,rgba(251,113,133,.1),transparent 70%),linear-gradient(180deg,#0A1124,#050811)}
+.world::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(70% 70% at 50% 55%,#000,transparent);pointer-events:none}
+.box{position:absolute;perspective:1600px}
+.cam{position:absolute;inset:0;transform-origin:0 0;will-change:transform,filter}
+.tilt{position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.tilt img.room{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 50px 60px rgba(0,0,0,.65));user-select:none;-webkit-user-drag:none;cursor:zoom-in}
+.breath{position:absolute;inset:0;animation:breath 14s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.025) translateY(-6px)}}
+/* pines */
+.pin{position:absolute;transform:translate(-50%,-100%);z-index:4;display:flex;flex-direction:column;align-items:center;cursor:pointer;background:none;border:0;padding:0}
+.pin .dot{width:56px;height:56px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;background:rgba(10,17,34,.72);border:2px solid var(--k);box-shadow:0 0 22px color-mix(in srgb,var(--k) 70%,transparent),inset 0 0 14px color-mix(in srgb,var(--k) 35%,transparent);backdrop-filter:blur(6px);animation:pinpulse 2.4s ease-in-out infinite;transition:transform .25s}
 .pin .dot span{transform:rotate(45deg);font-family:var(--fm);font-weight:700;font-size:16px;color:#fff}
 .pin.done .dot{background:color-mix(in srgb,var(--k) 55%,#0A1122)}
-@keyframes pinpulse{0%,100%{box-shadow:0 0 18px color-mix(in srgb,var(--k) 60%,transparent)}50%{box-shadow:0 0 34px color-mix(in srgb,var(--k) 95%,transparent)}}
-.pin .lbl{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(6px);opacity:0;pointer-events:none;white-space:nowrap;background:rgba(10,17,34,.92);border:1px solid var(--k);border-radius:12px;padding:9px 13px;transition:.2s;text-align:left}
+.pin::after{content:"";position:absolute;bottom:-14px;left:50%;width:70px;height:22px;margin-left:-35px;border-radius:50%;border:2px solid var(--k);opacity:0;animation:ripple 2.4s ease-out infinite}
+@keyframes ripple{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes pinpulse{0%,100%{box-shadow:0 0 18px color-mix(in srgb,var(--k) 60%,transparent)}50%{box-shadow:0 0 36px color-mix(in srgb,var(--k) 95%,transparent)}}
+.pin .lbl{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(8px);opacity:0;pointer-events:none;white-space:nowrap;background:rgba(10,17,34,.94);border:1px solid var(--k);border-radius:12px;padding:9px 13px;transition:.25s;text-align:left;box-shadow:0 14px 30px rgba(0,0,0,.5)}
 .pin .lbl small{display:block;font-family:var(--fm);font-size:10.5px;letter-spacing:1.2px;color:var(--k)}
 .pin .lbl b{font-family:var(--fh);font-size:15px;color:#fff}
 .pin .lbl em{display:block;font-style:normal;font-size:12px;color:var(--ink2)}
-.pin:hover .lbl,.pin:focus .lbl{opacity:1;transform:translateX(-50%) translateY(0)}
-.pin:hover .dot{transform:rotate(-45deg) scale(1.1)}
-.bar{position:absolute;left:28px;bottom:22px;z-index:3;font-family:var(--fm);font-size:12px;letter-spacing:1.4px;color:var(--ink2)}
-.bar .track{display:flex;align-items:center;gap:0;margin-top:10px}
-.bar .nd{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink2);background:transparent}
-.bar .nd.on{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 12px var(--cyan)}
-.bar .ln{width:70px;height:2px;background:rgba(148,163,184,.4)}
-.bar .ln.on{background:var(--cyan)}
-.go{position:absolute;right:24px;bottom:22px;z-index:3}
-@media (max-width:900px){.bar,.go{position:static;margin:0 22px 22px}.pin .dot{width:32px;height:32px;border-width:1.5px}.pin .dot span{font-size:11px}}
-
-.labs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media (max-width:900px){.labs{grid-template-columns:1fr}}
-.lc{--k:var(--cyan);position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
-.lc:hover{transform:translateY(-4px);border-color:var(--k)}
-.lc .im{height:190px;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--k) 25%,transparent),transparent 65%);display:grid;place-items:center;border-bottom:1px solid var(--line)}
-.lc .im img{height:100%;width:100%;object-fit:contain}
-.lc .bd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.lc .n{font-family:var(--fm);font-size:11px;letter-spacing:1.5px;color:var(--k)}
-.lc h2{margin:0}
-.lc p{margin:0;color:var(--ink2);font-size:14px}
-.lc .w{position:absolute;top:14px;right:14px;font-family:var(--fm);font-size:12px;font-weight:700;color:#fff;background:rgba(10,17,34,.7);border:1px solid var(--k);border-radius:8px;padding:3px 9px}
-.lc .st{font-family:var(--fm);font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.03)}
-.lc .btn{align-self:flex-start;margin-top:auto}
-.sched{width:100%;border-collapse:collapse;font-size:14px}
-.sched td,.sched th{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:var(--ink2)}
+.pin:hover .lbl,.pin:focus-visible .lbl,.pin.tour .lbl{opacity:1;transform:translateX(-50%) translateY(0)}
+.pin:hover .dot,.pin.tour .dot{transform:rotate(-45deg) scale(1.15)}
+/* capa HUD compacta */
+.hud{position:absolute;z-index:6;pointer-events:none}
+.hud>*{pointer-events:auto}
+.hud.tl{left:26px;top:22px;max-width:330px}
+.hud .sys{font-family:var(--fm);font-size:11px;letter-spacing:2px;color:var(--ink2);text-transform:uppercase}
+.hud h1{font-size:30px;margin:6px 0 6px;line-height:1.08}
+.hud p{margin:0;color:var(--ink2);font-size:13.5px}
+.hud.bl{left:26px;bottom:20px;font-family:var(--fm);font-size:11px;color:var(--ink2);letter-spacing:.6px;line-height:1.9;border-left:2px solid var(--cyan);padding-left:11px}
+.hud.bl b{color:#fff}
+.hud.r{right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.dock{--k:var(--cyan);display:flex;align-items:center;gap:10px;background:rgba(10,17,34,.62);backdrop-filter:blur(10px);border:1px solid var(--line);border-left:3px solid var(--k);border-radius:14px;padding:9px 12px;color:var(--ink);cursor:pointer;text-align:left;min-width:206px;transition:.2s;font:inherit}
+.dock:hover,.dock.tour{border-color:var(--k);transform:translateX(-4px);box-shadow:0 0 22px color-mix(in srgb,var(--k) 40%,transparent)}
+.dock .n{font-family:var(--fm);font-weight:700;font-size:13px;color:var(--k);width:24px}
+.dock b{display:block;font-family:var(--fh);font-size:14px;color:#fff;line-height:1.2}
+.dock small{font-family:var(--fm);font-size:10.5px;color:var(--ink2)}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;font-family:var(--fm);font-size:11.5px;letter-spacing:1.4px;color:#E2E8F0;background:rgba(10,17,34,.6);border:1px solid rgba(56,189,248,.35);border-radius:999px;padding:8px 16px;backdrop-filter:blur(8px);animation:hintb 2.6s ease-in-out infinite;pointer-events:none}
+.hint i{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+@keyframes hintb{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+.scroll{position:absolute;right:24px;bottom:18px;z-index:6;font-family:var(--fm);font-size:11px;color:var(--ink2);text-decoration:none;letter-spacing:1px}
+/* intro */
+.world.intro .hud,.world.intro .hint,.world.intro .scroll{opacity:0}
+.hud,.hint,.scroll{transition:opacity .8s .2s}
+/* ===== Vista inmersiva ===== */
+.inside{position:absolute;inset:0;z-index:20;opacity:0;pointer-events:none;transition:opacity .7s ease;overflow:hidden;background:#05070E}
+.inside.on{opacity:1;pointer-events:auto}
+.inside .phb{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(34px) brightness(.45) saturate(1.3)}
+.inside .ph{position:absolute;inset:-2% -2% -2% 15%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%);background-size:cover;background-position:center;transform:scale(1.25);transition:transform 3.2s cubic-bezier(.16,.84,.3,1),filter .6s}
+.inside.on .ph{transform:scale(1)}
+.inside.push .ph{transform:scale(1.9)!important;filter:blur(6px) brightness(1.6);transition:transform 1s cubic-bezier(.6,0,.9,.4),filter 1s}
+.inside::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,17,.8) 0%,rgba(5,8,17,.35) 32%,transparent 48%),linear-gradient(0deg,rgba(5,8,17,.6),transparent 30%);pointer-events:none}
+.inside .flash{position:absolute;inset:0;z-index:3;background:radial-gradient(circle,#fff,var(--k) 60%,#050811);opacity:0;pointer-events:none;transition:opacity .9s .25s}
+.inside.push .flash{opacity:1}
+.panel{--k:var(--cyan);position:absolute;z-index:2;left:44px;top:50%;transform:translateY(-44%);max-width:430px;opacity:0;transition:opacity .6s .5s,transform .8s .5s cubic-bezier(.2,.7,.2,1)}
+.inside.on .panel{opacity:1;transform:translateY(-50%)}
+.panel .n{font-family:var(--fm);font-size:12px;letter-spacing:2px;color:var(--k)}
+.panel h2{font-size:42px;margin:8px 0 10px;line-height:1.05;color:#fff}
+.panel p{color:#CBD5E1;font-size:15.5px;margin:0 0 14px}
+.panel .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.panel .meta span{font-family:var(--fm);font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:4px 11px;color:var(--ink2);background:rgba(10,17,34,.6)}
+.panel .meta span.k{border-color:var(--k);color:#fff}
+.panel .enter{font-size:17px;padding:14px 22px;background:linear-gradient(90deg,var(--k),color-mix(in srgb,var(--k) 55%,#fff));color:#06101F;box-shadow:0 0 30px color-mix(in srgb,var(--k) 60%,transparent);animation:glowb 2s ease-in-out infinite}
+@keyframes glowb{0%,100%{box-shadow:0 0 22px color-mix(in srgb,var(--k) 45%,transparent)}50%{box-shadow:0 0 40px color-mix(in srgb,var(--k) 85%,transparent)}}
+.inav{position:absolute;z-index:4;right:26px;bottom:24px;display:flex;gap:8px}
+.inav button,.back{font-family:var(--fm);font-size:12px;letter-spacing:1px;color:#fff;background:rgba(10,17,34,.7);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;cursor:pointer;backdrop-filter:blur(8px)}
+.inav button:hover,.back:hover{border-color:var(--cyan)}
+.back{position:absolute;z-index:4;left:44px;top:24px}
+@media (max-width:900px){
+  .inside .ph{inset:-2%;-webkit-mask-image:none;mask-image:none}
+  .world{height:auto;min-height:0;padding-bottom:12px}
+  .box{position:relative!important;left:0!important;top:0!important;width:100%!important;aspect-ratio:16/10;height:auto!important}
+  .hud.tl,.hud.bl,.hud.r{position:static;transform:none;margin:14px 18px;max-width:none}
+  .hud.r{flex-direction:column}.hint,.scroll{display:none}
+  .pin .dot{width:34px;height:34px}.pin .dot span{font-size:11px}
+  .inside{position:fixed;z-index:60}
+  .panel{left:18px;right:18px;max-width:none}.panel h2{font-size:30px}.back{left:18px}
+}
+/* ===== Debajo: compacto ===== */
+.below{padding:26px 0 10px}
+.sched{width:100%;border-collapse:collapse;font-size:13.5px}
+.sched td,.sched th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:var(--ink2)}
 .sched td b{color:#fff}
 .sched th{font-family:var(--fm);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+details.card>summary{cursor:pointer;list-style:none;font-family:var(--fh);font-size:18px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+details.card>summary::after{content:"＋";color:var(--cyan)}
+details.card[open]>summary::after{content:"－"}
+@media (prefers-reduced-motion:reduce){.breath,.hint,.pin .dot,.pin::after{animation:none}}
 </style>
 </head>
 <body>
-<main class="wrap">
+<section class="world intro" id="world">
+  <div class="box" id="box"><div class="cam" id="cam"><div class="breath"><div class="tilt" id="tilt">
+    <img class="room" id="room" src="assets/img/lab-room-hd.webp" alt="Laboratorio isométrico con tres estaciones: terminal holográfica, mesa de diseño y rincón de reflexión">
+    <div id="pins"></div>
+  </div></div></div></div>
 
-  <section class="scene">
-    <div class="hl">
-      <div class="sys">Simulación · Curso de instrumentación CBU 2024</div>
-      <h1><span class="grad">Laboratorio de Instrumentación</span></h1>
-      <p>Desarrollo personal y emocional · Liderazgo. Recorre las tres estaciones del laboratorio: estudia el MCCEMS, diseña tu secuencia didáctica y reflexiona sobre tu práctica docente.</p>
-    </div>
-    <div class="facts"><b>30 NOV — 04 DIC 2026</b><br>30 H · MICROSOFT TEAMS<br>ACREDITA: 4/5 ASISTENCIAS · 70%<br>INSTRUCTOR · M. EN DOC. ADRIEL LÓPEZ S.</div>
-    <div class="stage" id="stage">
-      <img src="assets/img/lab-room.webp" alt="Laboratorio isométrico con tres estaciones: terminal holográfica, mesa de diseño y rincón de reflexión">
-    </div>
-    <div class="bar"><div>ESTACIONES [01 – 03]</div><div class="track" id="track"></div></div>
-    <div class="go"><a class="btn" id="goNext" href="a1-boveda.html">Entrar a la estación 01 ➜</a></div>
-  </section>
+  <div class="hud tl">
+    <div class="sys">Simulación · Curso de instrumentación CBU 2024</div>
+    <h1><span class="grad">Laboratorio de Instrumentación</span></h1>
+    <p>Desarrollo personal y emocional · Liderazgo. Entra al cuarto y recorre sus tres estaciones.</p>
+  </div>
+  <div class="hud r" id="dockL"></div>
+  <div class="hud bl"><b>30 NOV — 04 DIC 2026</b><br>30 H · MICROSOFT TEAMS · ACREDITA 4/5 ASISTENCIAS<br>INSTRUCTOR · M. EN DOC. ADRIEL LÓPEZ S.</div>
+  <div class="hint"><i></i>HAZ CLIC EN UNA ESTACIÓN PARA ENTRAR AL CUARTO</div>
+  <a class="scroll" href="#ruta">RUTA DE LA SEMANA ↓</a>
 
-  <div class="labs" id="labs"></div>
+  <div class="inside" id="inside">
+    <div class="phb" id="iphb"></div>
+    <div class="ph" id="iph"></div>
+    <div class="flash"></div>
+    <button class="back" id="iback">↩ VOLVER AL CUARTO</button>
+    <div class="panel" id="ipanel"></div>
+    <div class="inav"><button id="iprev">◀ ANTERIOR</button><button id="inext">SIGUIENTE ▶</button></div>
+  </div>
+</section>
 
-  <section class="card main" style="margin-top:22px">
-    <div class="kicker">Ruta de la semana</div>
-    <h2>🗓️ ¿Cuándo trabajo cada estación?</h2>
-    <table class="sched">
+<main class="wrap below" id="ruta">
+  <details class="card main">
+    <summary>🗓️ Ruta de la semana · ¿cuándo trabajo cada estación?</summary>
+    <table class="sched" style="margin-top:12px">
       <tr><th>Día</th><th>Sesión</th><th>En el laboratorio</th></tr>
       <tr><td><b>Lun 30 nov</b></td><td>Plenaria de inicio · 13:30 a 14:30 h</td><td>Regístrate y explora el laboratorio</td></tr>
       <tr><td><b>Mar 1 dic</b></td><td>Sesión 1 · 8:00 a 11:00 h · MCCEMS, programa y planeación</td><td>01 · Bóveda del MCCEMS (A1)</td></tr>
@@ -93,8 +141,8 @@
       <tr><td><b>Jue 3 dic</b></td><td>Habilidades socioemocionales · 11:00 a 12:00 h</td><td>02 · Termina y descarga tu A2</td></tr>
       <tr><td><b>Vie 4 dic</b></td><td>Revisión de actividades y dudas</td><td>03 · Bitácora (A3) · entrega todo antes de las 23:59 h</td></tr>
     </table>
-    <p class="cite" style="margin-top:12px">🔒 Tu avance se guarda solo en este navegador. Descarga tus evidencias al terminar cada estación y súbelas a su tarea en Teams.</p>
-  </section>
+    <p class="cite" style="margin-top:12px">🔒 Tu avance se guarda solo en este navegador. Al terminar cada estación descarga tu evidencia (diploma, retroalimentación y captura de tu trabajo) y súbela a su tarea en Teams.</p>
+  </details>
 </main>
 <footer class="ft">LAB·INSTRUMENTACIÓN // CBU 2024 // CONTENIDOS BASADOS EN EL MODELO EDUCATIVO 2025 DEL MCCEMS (SEP-SEMS-COSFAC)</footer>
 <script src="assets/lab.js"></script>
@@ -103,19 +151,117 @@ renderTop('home');
 askUser();
 const S = Store.get();
 const a1 = S.a1 || { cards: {}, hist: [] }, n1 = Object.values(a1.cards || {}).filter(c => c.d).length, b1 = (a1.hist || []).length ? Math.max(...a1.hist.map(h => h.s)) : null;
-const a2 = S.a2v2 || {}, f2 = ['asig', 'mod', 'tema', 'tiempo', 'metods', 'mjust', 'i_doc', 'i_est', 'd_doc', 'd_est', 'c_doc', 'c_est', 'prod', 'inst', 'crit', 'art', 'retro'], n2 = f2.filter(k => Array.isArray(a2[k]) ? a2[k].length : String(a2[k] ?? '').trim()).length;
-const a3 = S.a3 || {}, f3 = ['p1', 'p2', 'p3', 'acc', 'ava'], n3 = f3.filter(k => String(a3[k] || '').trim().length > 40).length;
-/* Posiciones de las estaciones en el render (porcentaje), calculadas desde la cámara de Blender */
+const a2 = S.a2v2 || {}, f2 = ['asig', 'mod', 'tema', 'tiempo', 'metods', 'mjust', 'i_doc', 'i_est', 'd_doc', 'd_est', 'c_doc', 'c_est', 'prod', 'inst', 'crit', 'art', 'retro'], n2 = f2.filter(k => Array.isArray(a2[k]) ? a2[k].length : String(a2[k] ?? '').trim()).length, ae2 = Object.keys(a2.ae || {}).length === 5;
+const a3 = S.a3 || {}, f3 = ['p1', 'p2', 'p3', 'acc', 'ava'], n3 = f3.filter(k => String(a3[k] || '').trim().length > 40).length, lk3 = Object.keys(a3.lk || {}).length === 6;
+const sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
+/* Posiciones (%) de cada estación en el render, calculadas con la cámara de Blender */
 const L = [
-  { id: '01', h: 'a1-boveda.html', t: 'Bóveda del MCCEMS', d: 'Tarjetas holográficas con vidas, comodines y retos relámpago sobre el Modelo Educativo 2025.', w: 'A1 · 25%', k: '#38BDF8', img: 'station-a1.webp', x: 35.6, y: 42.7, st: b1 != null ? `✔ Calificación ${b1}/25` : n1 ? `${n1}/25 tarjetas` : 'Sin iniciar', ok: b1 != null },
-  { id: '02', h: 'a2-secuencia.html', t: 'Taller de secuencia', d: 'Ejemplo resuelto con un tema novedoso y lienzo para diseñar tu secuencia didáctica integradora.', w: 'A2 · 50%', k: '#8B5CF6', img: 'station-a2.webp', x: 63.7, y: 45.1, st: n2 ? `${n2}/${f2.length} apartados` : 'Sin iniciar', ok: n2 === f2.length },
-  { id: '03', h: 'a3-bitacora.html', t: 'Bitácora de reflexión', d: 'Tres preguntas de reflexión y tu compromiso de mejora en una bitácora visual.', w: 'A3 · 25%', k: '#FB7185', img: 'station-a3.webp', x: 50.8, y: 61.0, st: n3 ? `${n3}/5 respuestas` : 'Sin iniciar', ok: n3 === 5 }
+  { id: '01', h: 'a1-boveda.html', t: 'Bóveda del MCCEMS', d: 'Tarjetas holográficas de estudio con vidas, comodines y retos relámpago sobre el Modelo Educativo 2025.', w: 'A1 · 25%', k: '#38BDF8', in: 'in-a1.webp', x: 35.6, y: 42.7, st: b1 != null ? `✔ ${b1}/25 · diploma listo` : n1 ? `${n1}/25 tarjetas` : 'Sin iniciar', ok: b1 != null, dur: '≈ 50 min' },
+  { id: '02', h: 'a2-secuencia.html', t: 'Taller de secuencia', d: 'Un ejemplo resuelto y un lienzo que se llena con tu programa para diseñar tu secuencia didáctica integradora.', w: 'A2 · 50%', k: '#8B5CF6', in: 'in-a2.webp', x: 63.7, y: 45.1, st: ae2 ? `✔ ${sum(a2.ae)}/50 · diploma listo` : n2 ? `${n2}/${f2.length} apartados` : 'Sin iniciar', ok: ae2, dur: '≈ 90 min' },
+  { id: '03', h: 'a3-bitacora.html', t: 'Bitácora de reflexión', d: 'Tres preguntas para mirar tu práctica docente y un compromiso de mejora en una bitácora visual.', w: 'A3 · 25%', k: '#FB7185', in: 'in-a3.webp', x: 50.8, y: 61.0, st: lk3 ? '✔ Autoevaluada · diploma listo' : n3 ? `${n3}/5 respuestas` : 'Sin iniciar', ok: lk3, dur: '≈ 40 min' }
 ];
-$('#stage').insertAdjacentHTML('beforeend', L.map(s => `<a class="pin ${s.ok ? 'done' : ''}" href="${s.h}" style="left:${s.x}%;top:${s.y}%;--k:${s.k}"><span class="lbl"><small>ESTACIÓN ${s.id} · ${s.w}</small><b>${s.t}</b><em>${s.st}</em></span><span class="dot"><span>${s.ok ? '✓' : s.id}</span></span></a>`).join(''));
-$('#track').innerHTML = L.map((s, i) => `${i ? `<span class="ln ${s.ok || L[i - 1].ok ? 'on' : ''}"></span>` : ''}<span class="nd ${s.ok ? 'on' : ''}"></span>`).join('');
-const nx = L.find(s => !s.ok); if (nx) { $('#goNext').href = nx.h; $('#goNext').textContent = `Entrar a la estación ${nx.id} ➜`; } else { $('#goNext').textContent = '✔ Laboratorio completo'; }
-$('#labs').innerHTML = L.map(s => `<div class="lc" style="--k:${s.k}"><span class="w">${s.w}</span><div class="im"><img src="assets/img/${s.img}" alt=""></div>
-  <div class="bd"><div class="n">ESTACIÓN ${s.id}</div><h2>${s.t}</h2><p>${s.d}</p><div class="st">${s.ok ? '✔ ' : '◌ '}${s.st}</div><a class="btn" href="${s.h}">Entrar ➜</a></div></div>`).join('');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#pins').innerHTML = L.map((s, i) => `<button class="pin ${s.ok ? 'done' : ''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%;--k:${s.k}" aria-label="Estación ${s.id}: ${s.t}"><span class="lbl"><small>ESTACIÓN ${s.id} · ${s.w}</small><b>${s.t}</b><em>${s.st}</em></span><span class="dot"><span>${s.ok ? '✓' : s.id}</span></span></button>`).join('');
+$('#dockL').innerHTML = L.map((s, i) => `<button class="dock" data-i="${i}" style="--k:${s.k}"><span class="n">${s.ok ? '✓' : s.id}</span><span><b>${s.t}</b><small>${s.w} · ${s.st}</small></span></button>`).join('');
+L.forEach(s => { const im = new Image(); im.src = 'assets/img/' + s.in; });
+
+/* ---------- Cámara tipo Prezi ---------- */
+const world = $('#world'), box = $('#box'), cam = $('#cam'), tilt = $('#tilt');
+let W = 0, H = 0, cur = { s: 1, x: .5, y: .5 }, busy = false, mode = 'room', at = -1;
+function layout() {
+  if (innerWidth <= 900) { box.style.cssText = ''; W = box.clientWidth; H = box.clientHeight; return; }
+  const sw = world.clientWidth, sh = world.clientHeight;
+  W = Math.min(sw * .84, sh * 1.22 * 1.6); H = W / 1.6; /* el render tiene margen transparente: se permite desbordar un poco en vertical */
+  box.style.cssText = `width:${W}px;height:${H}px;left:${(sw - W) / 2 - sw * .035}px;top:${(sh - H) / 2 + 10}px`;
+}
+const T = v => `translate(${W / 2 - v.x * W * v.s}px,${H / 2 - v.y * H * v.s}px) scale(${v.s})`;
+function go(v, ms = 1400, ease = 'cubic-bezier(.65,0,.25,1)', blur = 0) {
+  return new Promise(r => {
+    cam.style.transition = ms ? `transform ${ms}ms ${ease}, filter ${ms}ms ${ease}` : 'none';
+    cam.style.transform = T(v); cam.style.filter = blur ? `blur(${blur}px) brightness(1.2)` : 'none';
+    cur = v; setTimeout(r, ms);
+  });
+}
+layout(); go({ s: 2.6, x: .5, y: .52 }, 0, '', 8);
+addEventListener('resize', () => { layout(); go(cur, 0); });
+/* intro: alejamiento desde dentro del cuarto */
+const room = $('#room');
+const start = () => setTimeout(async () => { await go({ s: 1, x: .5, y: .5 }, RM ? 0 : 2200, 'cubic-bezier(.16,.84,.3,1)'); world.classList.remove('intro'); idle(); }, 150);
+room.complete ? start() : room.addEventListener('load', start, { once: true });
+
+/* inclinación suave con el ratón */
+world.addEventListener('mousemove', e => {
+  if (mode !== 'room' || RM) return; const r = world.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+  tilt.style.transform = `rotateY(${dx * 5}deg) rotateX(${-dy * 4}deg) translate(${-dx * 14}px,${-dy * 10}px)`; poke();
+});
+world.addEventListener('mouseleave', () => tilt.style.transform = '');
+
+/* recorrido automático (cuando nadie interactúa) */
+let idleT, tourOn = false, tourI = 0;
+function poke() { clearTimeout(idleT); if (tourOn) stopTour(); idle(); }
+function idle() { if (RM) return; clearTimeout(idleT); idleT = setTimeout(tour, 6000); }
+function mark(i) { $$('.pin,.dock').forEach(e => e.classList.toggle('tour', +e.dataset.i === i)); }
+async function tour() {
+  if (mode !== 'room' || busy) return; tourOn = true;
+  while (tourOn && mode === 'room') {
+    const s = L[tourI % 3]; mark(tourI % 3);
+    await go({ s: 1.75, x: s.x / 100, y: s.y / 100 + .06 }, 2600, 'cubic-bezier(.45,0,.2,1)'); if (!tourOn) break;
+    await new Promise(r => setTimeout(r, 2600)); if (!tourOn) break;
+    mark(-1); await go({ s: 1.04, x: .5, y: .5 }, 2400, 'cubic-bezier(.45,0,.2,1)'); if (!tourOn) break;
+    await new Promise(r => setTimeout(r, 1800)); tourI++;
+  }
+}
+function stopTour() { tourOn = false; mark(-1); if (mode === 'room' && !busy) go({ s: 1, x: .5, y: .5 }, 900); }
+['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, poke, { passive: true }));
+
+/* ---------- Sumergirse en una estación ---------- */
+const inside = $('#inside');
+async function dive(i) {
+  if (busy) return; busy = true; tourOn = false; clearTimeout(idleT); mark(i); mode = 'dive';
+  const s = L[i]; at = i;
+  if (cur.s > 1.2) await go({ s: 1, x: .5, y: .5 }, 700);
+  await go({ s: 4.2, x: s.x / 100, y: s.y / 100 + .07 }, RM ? 0 : 1300, 'cubic-bezier(.7,0,.84,0)', 5);
+  showInside(i); mode = 'inside'; busy = false;
+}
+function showInside(i) {
+  const s = L[i];
+  inside.style.setProperty('--k', s.k);
+  const ph = $('#iph'); ph.style.transition = 'none'; ph.style.transform = 'scale(1.25)'; ph.style.backgroundImage = $('#iphb').style.backgroundImage = `url(assets/img/${s.in})`; ph.offsetWidth; ph.style.transition = ''; ph.style.transform = '';
+  $('#ipanel').style.setProperty('--k', s.k);
+  $('#ipanel').innerHTML = `<div class="n">ESTACIÓN ${s.id} DE 03</div><h2>${s.t}</h2><p>${s.d}</p>
+    <div class="meta"><span class="k">${s.w}</span><span>${s.dur}</span><span>${s.st}</span></div>
+    <button class="btn enter" id="ienter">Entrar a la estación ${s.id} ➜</button>`;
+  inside.classList.remove('on', 'push'); void inside.offsetWidth; inside.classList.add('on');
+  $('#ienter').onclick = () => enter(i);
+}
+function enter(i) {
+  inside.classList.add('push');
+  setTimeout(() => location.href = L[i].h, RM ? 0 : 1050);
+}
+async function back() {
+  if (busy) return; busy = true;
+  inside.classList.remove('on'); mode = 'out';
+  await go({ s: 4.2, x: cur.x, y: cur.y }, 0, '', 5);
+  await go({ s: 1, x: .5, y: .5 }, RM ? 0 : 1500, 'cubic-bezier(.16,.84,.3,1)');
+  mark(-1); mode = 'room'; busy = false; idle();
+}
+async function hop(d) {
+  if (busy) return; busy = true;
+  const j = (at + d + 3) % 3;
+  inside.classList.remove('on'); mode = 'out';
+  await go({ s: 1.2, x: .5, y: .5 }, RM ? 0 : 900, 'cubic-bezier(.16,.84,.3,1)');
+  busy = false; dive(j);
+}
+document.addEventListener('click', e => { const b = e.target.closest('.pin,.dock'); if (b) dive(+b.dataset.i); });
+room.addEventListener('click', e => { /* clic en el cuarto: entra a la estación más cercana */
+  const r = room.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * 100, py = (e.clientY - r.top) / r.height * 100;
+  let bi = 0, bd = 1e9; L.forEach((s, i) => { const d = Math.hypot(s.x - px, s.y - py); if (d < bd) { bd = d; bi = i; } }); dive(bi);
+});
+$('#iback').onclick = back; $('#iprev').onclick = () => hop(-1); $('#inext').onclick = () => hop(1);
+addEventListener('keydown', e => {
+  if (mode === 'inside') { if (e.key === 'Escape') back(); if (e.key === 'ArrowRight') hop(1); if (e.key === 'ArrowLeft') hop(-1); if (e.key === 'Enter') enter(at); }
+});
+addEventListener('pageshow', e => { if (e.persisted) { inside.classList.remove('on', 'push'); mode = 'room'; busy = false; go({ s: 1, x: .5, y: .5 }, 0); } });
 </script>
 </body>
 </html>
