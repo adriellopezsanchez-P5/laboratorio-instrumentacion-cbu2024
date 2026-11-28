@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/lab.css">
 <script src="assets/vendor/html2canvas.min.js" defer></script>
 <script src="assets/vendor/docx.umd.js" defer></script>
+<script src="assets/vendor/jspdf.umd.min.js" defer></script>
 <style>
 :root{--c:#8B5CF6;--c2:#38BDF8}
 .stage{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
@@ -26,7 +27,7 @@
 .clave{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.35);border-radius:14px;padding:11px 13px;font-size:13.5px;color:var(--ink2)}
 .lab{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
 @media (max-width:1000px){.lab{grid-template-columns:1fr}}
-.preview{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;border-radius:14px}
+.preview{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;border-radius:14px;scrollbar-width:thin}
 @media (max-width:1000px){.preview{position:static;max-height:none}}
 .preview .ptag{font-family:var(--fm);font-size:11px;letter-spacing:1.4px;color:var(--muted);margin:0 0 8px}
 .fs{border:1px solid var(--line);border-radius:18px;padding:16px 16px 4px;margin:0 0 14px;background:var(--panel)}
@@ -47,6 +48,61 @@
 .rb.ok{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.06)}
 .lvl{font-family:var(--fm);font-size:11px;font-weight:700;border-radius:8px;padding:2px 9px;white-space:nowrap;border:1px solid}
 .lvl.e{color:#6EE7B7;border-color:rgba(52,211,153,.5)}.lvl.s{color:#7DD3FC;border-color:rgba(56,189,248,.5)}.lvl.b{color:#FCD34D;border-color:rgba(245,158,11,.5)}.lvl.i{color:#FDA4AF;border-color:rgba(244,63,94,.5)}
+
+/* selector en cascada y datos automáticos */
+.auto{border:1px dashed rgba(56,189,248,.45);background:rgba(56,189,248,.05);border-radius:14px;padding:12px 14px;margin:2px 0 14px;font-size:13.5px;color:var(--ink2)}
+.auto .k{font-family:var(--fm);font-size:10.5px;letter-spacing:1.2px;color:var(--cyan);display:block;margin:6px 0 2px}
+.auto .k:first-child{margin-top:0}
+.auto b{color:#fff}
+.auto.empty{color:var(--muted);font-style:italic}
+.grid3f{display:grid;grid-template-columns:1fr;gap:0}
+@media (max-width:640px){.grid3f{grid-template-columns:1fr}}
+/* metodologías */
+.mets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:4px 0 12px}
+.met{position:relative;border:1px solid var(--line2);border-radius:14px;padding:12px 12px 10px;background:rgba(255,255,255,.02);cursor:pointer;transition:.15s}
+.met:hover{border-color:var(--violet)}
+.met input{position:absolute;opacity:0}
+.met .h{display:flex;gap:8px;align-items:center;font-family:var(--fh);font-weight:600;color:#fff;font-size:14.5px}
+.met .bx{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none;font-size:12px;color:transparent}
+.met p{margin:6px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.45}
+.met details{margin-top:6px;font-size:12.5px;color:var(--ink2)}
+.met summary{cursor:pointer;color:var(--cyan);font-family:var(--fm);font-size:11px;letter-spacing:.8px}
+.met ol{margin:6px 0 0 16px;padding:0}.met li{margin:2px 0}
+.met .ideal{display:block;margin-top:6px;color:#FCD34D;font-size:12px}
+.met.on{border-color:var(--violet);background:rgba(139,92,246,.12);box-shadow:0 0 18px rgba(139,92,246,.25)}
+.met.on .bx{background:var(--violet);border-color:var(--violet);color:#fff}
+.rdrf{display:flex;gap:14px;margin:0 0 10px;font-size:12.5px;color:var(--ink2)}
+.rdrf label{display:flex;gap:6px;align-items:center}
+.rdrf input{accent-color:var(--violet)}
+.pvwrap{position:relative;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.45);cursor:zoom-in}
+.zoomhint{position:absolute;right:10px;top:10px;z-index:2;background:rgba(6,10,20,.8);color:#fff;font-family:var(--fm);font-size:11px;padding:5px 9px;border-radius:8px;pointer-events:none}
+#zoomM .box{max-width:1180px}#zoomM .bd{overflow:auto}
+.pvwrap>.ux{transform-origin:top left;position:absolute;top:0;left:0}
+#capHidden{position:fixed;left:-14000px;top:0}
+.pick{font-family:var(--fm);font-size:11px;color:var(--muted)}
+/* ===== Formato UAEMéx (hoja de la secuencia) ===== */
+.ux{width:1100px;background:#fff;color:#1a1a1a;font-family:Calibri,Carlito,Arial,sans-serif;font-size:13px;line-height:1.4;padding:34px 40px 70px;position:relative}
+.ux h1{font-family:Arial,sans-serif;font-weight:900;color:#0B4A0B;text-align:center;font-size:30px;letter-spacing:.5px;margin:0}
+.ux .st{text-align:center;color:#555;font-size:12px;letter-spacing:1.5px;margin:4px 0 16px;text-transform:uppercase}
+.ux table{width:100%;border-collapse:collapse;margin:0 0 12px;table-layout:fixed}
+.ux td,.ux th{padding:6px 8px;vertical-align:top;border:1px solid #fff;text-align:left;word-wrap:break-word}
+.ux .g{background:#003E00;color:#fff;font-weight:700}
+.ux .o{background:#8C7A12;color:#fff;font-weight:700}
+.ux .ol{background:#656233;color:#fff;font-weight:700;text-align:center;vertical-align:middle}
+.ux .kh{background:#C4BC96}
+.ux .b{background:#DDD9C3}
+.ux .w{background:#F3F1E7}
+.ux .uhd th{background:#003E00;color:#fff;text-align:center;font-size:12px;vertical-align:middle}
+.ux .umom{font-weight:700;text-align:center;vertical-align:middle;background:#DDD9C3}
+.ux .tag{font-weight:700}
+.ux .leg{display:flex;justify-content:space-between;font-size:11px;color:#555;margin:4px 0 6px;letter-spacing:.4px}
+.ux .leg b{color:#003E00}
+.ux .sec{font-family:Arial,sans-serif;font-weight:900;color:#0B4A0B;font-size:19px;margin:18px 0 8px;text-align:center}
+.ux .empty{color:#9a9a9a;font-style:italic}
+.ux .badge{display:inline-block;background:#003E00;color:#fff;border-radius:3px;padding:0 5px;font-size:10.5px;font-weight:700;margin-left:4px}
+.ux .foot{position:absolute;left:0;right:0;bottom:0;height:44px;background:#5D6D5C;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:11.5px}
+.ux .foot b{font-weight:700}
+.ux .ex{position:absolute;top:14px;right:40px;background:#8C7A12;color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:3px;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -56,8 +112,8 @@
    <div class="stage"><div>
     <div class="kicker">Estación 02 · Actividad 2 · 50%</div>
     <h1><span class="grad">Taller de secuencia didáctica</span></h1>
-    <p class="lead">Organiza una experiencia de aprendizaje que articule los elementos curriculares del módulo con una <b>metodología activa</b>, actividades de <b>inicio, desarrollo y cierre</b>, un <b>producto</b> y un <b>instrumento de evaluación</b>. Primero observa un ejemplo resuelto con un tema distinto a tu asignatura; después construye la tuya en el lienzo.</p>
-    <div class="task"><span class="ico">📌</span><div><b>Tu entrega:</b> la secuencia de <b>un tema</b> de la planeación didáctica de <b>Desarrollo personal y emocional</b> o de <b>Liderazgo</b>. Los datos del programa (módulo, propósito, meta educativa y propósitos formativos) los tomas de las capturas que se mostraron en la sesión. Descárgala en Word y súbela a la tarea A2 de Teams.</div></div>
+    <p class="lead">Diseña la secuencia de un tema de tu planeación en el <b>formato de la UAEMéx</b>. Eliges asignatura, módulo y tema, y el laboratorio llena por ti el propósito, los propósitos formativos, el contenido temático y la meta educativa. Tú te concentras en lo importante: la <b>metodología activa</b>, las actividades de <b>inicio, desarrollo y cierre</b> y la <b>evaluación</b>.</p>
+    <div class="task"><span class="ico">📌</span><div><b>Tu entrega:</b> la secuencia de <b>un tema</b> de Desarrollo personal y emocional o de Liderazgo. Descárgala como <b>imagen</b> (o PDF/Word) y súbela a la tarea A2 de Teams.</div></div>
    </div><div class="vis"><span class="tag">STATION 02 · DESIGN TABLE</span><img src="assets/img/station-a2.webp" alt="Mesa de diseño con plano holográfico de la secuencia"></div></div>
   </section>
 
@@ -76,7 +132,7 @@
       </div>
       <div class="claves" id="exClaves"></div>
       <p class="cite">⚠️ Los elementos curriculares del ejemplo son <b>ilustrativos</b>: muestran cómo se llena el formato, no son textos oficiales de ningún programa.</p>
-      <div id="exSheet"></div>
+      <div class="pvwrap" id="exPv"></div>
       <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" data-go="p2">Ahora voy con la mía ➜</button></div>
     </div>
   </section>
@@ -85,165 +141,236 @@
   <section class="pane" id="p2">
     <div class="lab">
       <div>
-        <fieldset class="fs"><legend>🧭 Elementos curriculares</legend>
-          <div class="field"><label>Asignatura</label><select data-f="asig"><option value="">Elige…</option><option>Desarrollo personal y emocional</option><option>Liderazgo</option></select></div>
-          <div class="field"><label>Nombre del módulo</label><input data-f="modulo" placeholder="Escribe el nombre del módulo tal como aparece en el programa"></div>
-          <div class="field"><label>Propósito del módulo</label><textarea data-f="prop" placeholder="Recupera el propósito establecido en el programa de estudios"></textarea></div>
-          <div class="field"><label>Meta educativa</label><textarea data-f="meta" placeholder="Transcribe la meta educativa de la asignatura"></textarea></div>
-          <div class="field"><label>Propósitos formativos que se desarrollarán</label><textarea data-f="pf" placeholder="Uno por renglón"></textarea><span class="hint">Escribe cada propósito formativo en un renglón.</span></div>
+        <fieldset class="fs"><legend>🧭 Elementos curriculares · se llenan solos</legend>
+          <div class="grid3f">
+            <div class="field"><label>1 · Asignatura</label><select data-f="asig"><option value="">Elige…</option></select></div>
+            <div class="field"><label>2 · Módulo</label><select data-f="mod" disabled><option value="">Elige la asignatura</option></select></div>
+            <div class="field"><label>3 · Tema</label><select data-f="tema" disabled><option value="">Elige el módulo</option></select></div>
+          </div>
+          <div class="auto empty" id="autoBox">Al elegir asignatura, módulo y tema aparecerán aquí el propósito del módulo, los propósitos formativos, el contenido temático y la meta educativa.</div>
         </fieldset>
         <fieldset class="fs"><legend>1️⃣ Datos de la secuencia</legend>
-          <div class="field"><label>Tema</label><input data-f="tema" placeholder="Tema específico de la planeación didáctica"></div>
-          <div class="field"><label>Tiempo para desarrollar la secuencia (minutos totales)</label><input type="number" min="0" step="5" data-f="tiempo" placeholder="Ej. 100"></div>
-          <div class="field"><label>Metodología activa</label><select data-f="metod"><option value="">Elige…</option><option>Aprendizaje basado en problemas</option><option>Aprendizaje basado en proyectos</option><option>Aprendizaje basado en retos</option><option>Aprendizaje basado en indagación</option><option>Aula invertida</option><option>Estudio de casos</option><option>Aprendizaje cooperativo</option><option>Gamificación</option></select></div>
-          <div class="field"><label>¿Por qué es pertinente para tu tema?</label><textarea data-f="mjust" placeholder="Explica brevemente cómo esta metodología promueve la participación activa y el aprendizaje"></textarea><div class="count" data-c="mjust" data-min="80"></div></div>
+          <div class="grid2" style="gap:10px">
+            <div class="field"><label>Tiempo total (minutos)</label><input type="number" min="0" step="10" data-f="tiempo" placeholder="Ej. 100"></div>
+            <div class="field"><label>Número de sesiones (50 min)</label><input type="number" min="1" step="1" data-f="ses" placeholder="Se calcula solo"></div>
+          </div>
+          <label class="pick">METODOLOGÍA(S) ACTIVA(S) · MARCA UNA O DOS</label>
+          <div class="mets" id="mets"></div>
+          <div class="field"><label>¿Por qué es pertinente para tu tema?</label><textarea data-f="mjust" placeholder="Explica cómo la metodología elegida promueve la participación activa en este tema"></textarea><div class="count" data-c="mjust" data-min="80"></div></div>
         </fieldset>
-        <fieldset class="fs"><legend>2️⃣ Momentos de la secuencia</legend>
+        <fieldset class="fs"><legend>2️⃣ Momentos · AD docente / AA alumno</legend>
           <div class="time"><span class="pill" id="tSum">0 / 0 min</span><div class="tbar" id="tBar"></div></div>
           <div id="moms"></div>
         </fieldset>
         <fieldset class="fs"><legend>3️⃣ Producto e instrumento de evaluación</legend>
-          <div class="field"><label>Producto / evidencia</label><textarea data-f="prod" placeholder="¿Qué elaborarán o presentarán los estudiantes y qué aprendizaje evidencia?"></textarea></div>
-          <div class="field"><label>Instrumento de evaluación</label><select data-f="inst"><option value="">Elige…</option><option>Rúbrica</option><option>Lista de cotejo</option><option>Escala estimativa</option><option>Guía de observación</option><option>Portafolio de evidencias</option></select></div>
-          <div class="field"><label>Criterios o indicadores del instrumento</label><textarea data-f="crit" placeholder="Uno por renglón (mínimo 3)"></textarea><span class="hint">Escribe cada criterio en un renglón. Deben vincularse con los propósitos formativos.</span></div>
-          <label style="font-size:12.5px;font-weight:700;color:var(--muted)">Tipo de evaluación</label>
+          <div class="field"><label>Producto / evidencia</label><textarea data-f="prod" placeholder="Ej. A3. Cuadro comparativo de los tipos de líder (individual)"></textarea></div>
+          <div class="grid2" style="gap:10px">
+            <div class="field"><label>Instrumento</label><select data-f="inst"><option value="">Elige…</option><option>Rúbrica</option><option>Lista de cotejo</option><option>Escala estimativa</option><option>Guía de observación</option><option>Portafolio de evidencias</option></select></div>
+            <div class="field"><label>Ponderación (%)</label><input type="number" min="0" max="100" data-f="pond" placeholder="Ej. 10"></div>
+          </div>
+          <div class="field"><label>Criterios o indicadores</label><textarea data-f="crit" placeholder="Uno por renglón (mínimo 3)"></textarea></div>
+          <label class="pick">TIPO DE EVALUACIÓN</label>
           <div class="chk"><label><input type="checkbox" data-t="Heteroevaluación"> Heteroevaluación</label><label><input type="checkbox" data-t="Autoevaluación"> Autoevaluación</label><label><input type="checkbox" data-t="Coevaluación"> Coevaluación</label></div>
         </fieldset>
         <fieldset class="fs"><legend>4️⃣ Reflexión y articulación</legend>
-          <div class="field"><label>Articulación curricular</label><textarea data-f="art" placeholder="¿Cómo contribuyen las actividades y el producto al propósito del módulo, a los propósitos formativos y a la meta educativa?"></textarea><div class="count" data-c="art" data-min="150"></div></div>
-          <div class="field"><label>Retroalimentación</label><textarea data-f="retro" placeholder="¿Cuándo darás retroalimentación y cómo usarás los resultados para mejorar el aprendizaje?"></textarea><div class="count" data-c="retro" data-min="100"></div></div>
+          <div class="field"><label>Articulación curricular</label><textarea data-f="art" placeholder="¿Cómo contribuyen las actividades y el producto al propósito del módulo, al propósito formativo y a la meta educativa?"></textarea><div class="count" data-c="art" data-min="150"></div></div>
+          <div class="field"><label>Retroalimentación</label><textarea data-f="retro" placeholder="¿Cuándo darás retroalimentación (RD/RF) y cómo usarás los resultados?"></textarea><div class="count" data-c="retro" data-min="100"></div></div>
         </fieldset>
-        <div class="row"><button class="btn" data-go="p3">📊 Revisar con la rúbrica ➜</button><button class="btn alt sm" id="clear">🧹 Borrar mi lienzo</button></div>
+        <div class="row"><button class="btn" data-go="p3">📊 Revisar y descargar ➜</button><button class="btn alt sm" id="clear">🧹 Borrar mi lienzo</button></div>
       </div>
-      <div class="preview"><p class="ptag">VISTA PREVIA EN VIVO · ASÍ SE VERÁ TU DOCUMENTO</p><div id="mySheet"></div></div>
+      <div class="preview"><p class="ptag">VISTA PREVIA EN VIVO · FORMATO UAEMÉX</p><div class="pvwrap" id="myPv"></div></div>
     </div>
   </section>
 
-  <!-- ===== 3. AUTOEVALUACIÓN ===== -->
+  <!-- ===== 3. REVISIÓN ===== -->
   <section class="pane" id="p3">
     <div class="grid2" style="align-items:start">
       <div class="card">
         <div class="kicker">Antes de entregar</div>
         <h2>📊 Mi secuencia frente a la rúbrica</h2>
-        <p class="lead">El laboratorio revisa si tu lienzo tiene lo que pide cada criterio. Es una <b>guía de autoevaluación</b>: la calificación la asigna tu instructor con la rúbrica oficial (5 criterios × 10 puntos).</p>
+        <p class="lead">Guía de autoevaluación: verifica que cada criterio tenga lo necesario. La calificación la asigna tu instructor con la rúbrica oficial (5 criterios × 10 puntos).</p>
         <div class="rub" id="rub" style="margin-top:12px"></div>
       </div>
       <div class="card">
-        <div class="kicker">Descarga tu evidencia</div>
+        <div class="kicker">Tu evidencia</div>
         <h2>📥 Entrega en Teams</h2>
-        <p class="lead">Descarga tu secuencia en Word y súbela a la tarea <b>A2</b>. También puedes guardar una imagen.</p>
+        <p class="lead">La forma más sencilla: descarga la <b>imagen</b> de tu secuencia completa y súbela a la tarea <b>A2</b>. También puedes descargarla en PDF o Word.</p>
         <div class="row" style="margin-top:12px">
-          <button class="btn" id="dlDoc">📄 Descargar en Word</button>
-          <button class="btn alt" id="dlPng">🖼️ Descargar imagen</button>
+          <button class="btn" id="dlPng">🖼️ Descargar imagen</button>
+          <button class="btn alt" id="dlPdf">📄 PDF</button>
+          <button class="btn alt" id="dlDoc">📝 Word</button>
         </div>
-        <div class="key">💡 <b>Tip:</b> si tu escuela usa el formato oficial, puedes copiar el contenido del documento descargado y pegarlo en las tablas del formato «A2. Diseño de una secuencia didáctica».</div>
       </div>
     </div>
+    <div class="card"><p class="ptag" style="font-family:var(--fm);font-size:11px;letter-spacing:1.4px;color:var(--muted);margin:0 0 8px">ASÍ SE VE TU EVIDENCIA</p><div class="pvwrap" id="finPv"></div></div>
   </section>
-
+  <div id="capHidden" aria-hidden="true"></div>
+  <div class="modal" id="zoomM"><div class="box"><div class="hd"><div><div class="kicker">Vista ampliada</div><h2 style="font-size:19px">Formato UAEMéx</h2></div><button class="x" data-zclose>✕</button></div><div class="bd" id="zoomB"></div></div></div>
 </main>
 <footer class="ft">LAB·INSTRUMENTACIÓN // CBU 2024 // DESARROLLO PERSONAL Y EMOCIONAL · LIDERAZGO</footer>
 
 <script src="assets/lab.js"></script>
 <script src="assets/a2-ejemplos.js"></script>
+<script src="assets/a2-pd.js"></script>
 <script>
 renderTop('a2');
 const user = askUser();
-const MOM = [['i', '🚪 INICIO', 'Recuperación de saberes previos; propósito y situación, pregunta o reto detonador.'], ['d', '🔧 DESARROLLO', 'Actividades centrales para explorar, analizar, resolver, crear o aplicar; acompañamiento docente y avances del producto.'], ['c', '🏁 CIERRE', 'Reflexión sobre lo aprendido, retroalimentación y conclusiones; verificación del logro de los propósitos.']];
+const ROM = ['I', 'II', 'III', 'IV'];
+const MOM = [['i', 'INICIO', 'Recupera saberes previos; presenta el propósito y una situación, pregunta o reto detonador.'], ['d', 'DESARROLLO', 'Actividades centrales para explorar, analizar, resolver, crear o aplicar; acompañamiento y avances del producto.'], ['c', 'CIERRE', 'Reflexión sobre lo aprendido, retroalimentación y verificación del logro del propósito formativo.']];
 const COLORS = { i: '#38BDF8', d: '#8B5CF6', c: '#FB7185' };
+const METS = [
+  { id: 'abp', n: 'Aprendizaje basado en problemas', q: 'El grupo aprende al resolver un problema real o realista, sin una única respuesta correcta.', p: ['Plantea un problema detonador cercano al grupo.', 'Identifican qué saben y qué necesitan saber.', 'Investigan y discuten en equipo.', 'Proponen y argumentan soluciones.', 'Reflexionan sobre lo aprendido.'], i: 'Dilemas, conflictos y toma de decisiones.' },
+  { id: 'proy', n: 'Aprendizaje basado en proyectos', q: 'El grupo elabora un producto real en fases (planear, desarrollar, presentar) durante varias sesiones.', p: ['Define el producto final y su propósito.', 'Organiza equipos, roles y cronograma.', 'Da seguimiento a los avances con retroalimentación.', 'Presentan el producto a una audiencia.', 'Evalúan el proceso y el resultado.'], i: 'PEC, PAEC, campañas, podcasts, ferias.' },
+  { id: 'reto', n: 'Aprendizaje basado en retos', q: 'Un reto abierto vinculado con la comunidad obliga a investigar, decidir y actuar.', p: ['Presenta una gran idea y una pregunta esencial.', 'El grupo formula el reto concreto.', 'Investigan y diseñan una solución.', 'La implementan o simulan.', 'Comparten resultados y reflexionan.'], i: 'Agente de cambio social, liderazgo comunitario.' },
+  { id: 'ind', n: 'Aprendizaje basado en indagación', q: 'El grupo formula preguntas, recoge evidencias y construye conclusiones propias.', p: ['Detona la curiosidad con una pregunta o fenómeno.', 'Formulan preguntas e hipótesis.', 'Recogen datos (registro, encuesta, observación).', 'Analizan y concluyen con evidencias.', 'Comunican sus hallazgos.'], i: 'Emociones, registro emocional, autoconocimiento.' },
+  { id: 'inv', n: 'Aula invertida', q: 'La teoría se revisa fuera del aula (video, e-book) y la clase se dedica a practicar.', p: ['Asigna un recurso breve antes de la sesión.', 'Verifica la revisión con preguntas rápidas.', 'Dedica la clase a casos, ejercicios o debates.', 'Acompaña y resuelve dudas en vivo.', 'Cierra con una síntesis del grupo.'], i: 'Definiciones, teorías y clasificaciones.' },
+  { id: 'caso', n: 'Estudio de casos', q: 'Se analiza una situación narrada con preguntas guía para comprender conceptos y decidir.', p: ['Presenta un caso breve y verosímil.', 'Entrega preguntas de análisis.', 'Analizan en equipo y argumentan.', 'Comparan conclusiones en plenaria.', 'Relacionan el caso con el concepto.'], i: 'Tipos de líder, ética, conflictos, relaciones.' },
+  { id: 'coop', n: 'Aprendizaje cooperativo', q: 'Equipos con roles e interdependencia: el éxito de cada uno depende del equipo (p. ej., rompecabezas).', p: ['Forma equipos heterogéneos con roles.', 'Divide el contenido en partes (rompecabezas).', 'Cada experto enseña su parte al equipo.', 'Integran un producto común.', 'Evalúan su funcionamiento como equipo.'], i: 'Habilidades socioemocionales, trabajo en equipo.' },
+  { id: 'rol', n: 'Juego de roles (role playing)', q: 'El grupo representa una situación para vivir y analizar conductas, emociones y decisiones.', p: ['Describe la situación y los personajes.', 'Asigna roles y da tiempo de preparación.', 'Representan la escena (3–5 min).', 'El grupo observa con una ficha.', 'Analizan lo vivido y lo relacionan con el tema.'], i: 'Comunicación asertiva, técnicas de liderazgo, conflictos.' },
+  { id: 'gam', n: 'Gamificación', q: 'Usa elementos de juego (retos, puntos, niveles, insignias) para motivar el aprendizaje.', p: ['Define la meta de aprendizaje del juego.', 'Diseña retos por niveles.', 'Establece reglas, puntos o insignias.', 'Retroalimenta en cada nivel.', 'Cierra con la reflexión de lo aprendido.'], i: 'Repaso de conceptos, motivación del grupo.' }
+];
 
-/* ---------- Hoja (sirve para ejemplo y lienzo) ---------- */
+/* ---------- Resolver datos (lienzo o ejemplo) ---------- */
+function resolve(D) {
+  if (D.ejemplo) {
+    const pfs = (D.pf || '').split('\n').filter(Boolean).map((t, i) => ({ id: 'PF' + (i + 1), t }));
+    return { asig: D.asig, sem: '—', car: '—', fase: '—', modN: '—', modNom: D.modulo, horas: '—', prop: D.prop, pfs, meta: D.meta, pf: 'PF1', tema: D.tema, sub: [], metods: [D.metod], ej: true };
+  }
+  const has = x => x !== '' && x != null; const A = PD.asig[D.asig], M = A && has(D.mod) ? A.mods[+D.mod] : null, T = M && has(D.tema) ? M.temas[+D.tema] : null;
+  return { asig: D.asig, sem: A?.sem, car: A?.car, fase: A?.fase, modN: M ? M.n : '', modNom: M?.nombre, horas: M?.horas, prop: M?.prop, pfs: M?.pfs || [], meta: A?.meta, pf: T?.pf, tema: T?.titulo, sub: T?.sub || [], metods: (D.metods || []).map(id => METS.find(m => m.id === id)?.n).filter(Boolean) };
+}
 const v = (x, ph) => (x && String(x).trim()) ? nl2br(x) : `<span class="empty">${ph || 'Pendiente…'}</span>`;
-function sheetHTML(D, opts = {}) {
-  const u = Store.get().user || {};
+function sheet(D) {
+  const R = resolve(D), u = Store.get().user || {}, G = PD.gen;
   const lines = s => (s || '').split('\n').map(x => x.trim()).filter(Boolean);
-  const pf = lines(D.pf), crit = lines(D.crit);
+  const crit = lines(D.crit);
   const tipos = ['Heteroevaluación', 'Autoevaluación', 'Coevaluación'].map(t => `${(D.tipo || []).includes(t) ? '☑' : '☐'} ${t}`).join('&nbsp;&nbsp; ');
-  return `<div class="sheet">
-    <div class="sh-top"><div><div class="t">Actividad 2. Diseño de una secuencia didáctica integradora</div><div class="cite">${esc(CONFIG.curso)}</div></div>
-      <div class="m">${opts.ejemplo ? '<b>EJEMPLO ILUSTRATIVO</b>' : `<b>${esc(u.nombre || '')}</b><br>${esc(u.plantel || '')}`}</div></div>
-    <table>
-      <tr><th>Nombre de la asignatura</th><td>${v(D.asig)}</td></tr>
-      <tr><th>Nombre del módulo</th><td>${v(D.modulo)}</td></tr>
-      <tr><th>Propósito del módulo</th><td>${v(D.prop)}</td></tr>
-      <tr><th>Meta educativa</th><td>${v(D.meta)}</td></tr>
-      <tr><th>Propósitos formativos del módulo</th><td>${pf.length ? pf.map(x => '• ' + esc(x)).join('<br>') : v('')}</td></tr>
+  const sesN = D.ses || (D.tiempo ? Math.max(1, Math.ceil(D.tiempo / 50)) : '');
+  const mark = k => (D[k + '_rd'] ? '<span class="badge">RD</span>' : '') + (D[k + '_rf'] ? '<span class="badge">RF</span>' : '');
+  return `<div class="ux">${R.ej ? '<span class="ex">EJEMPLO ILUSTRATIVO</span>' : ''}
+    <h1>SECUENCIA DIDÁCTICA</h1><div class="st">Actividad 2 · ${esc(CONFIG.curso)}${R.ej ? '' : ' · ' + esc(u.nombre || '') + ' · ' + esc(u.plantel || '')}</div>
+    <table><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup>
+      <tr><td class="g">Modalidad</td><td class="b">${esc(G.modalidad)}</td><td class="o">Asignatura</td><td class="b">${v(R.asig)}</td></tr>
+      <tr><td class="o">Semestre</td><td class="b">${v(R.sem)}</td><td class="g">Carácter / Fase</td><td class="b">${R.car ? esc(R.car) + ' · ' + esc(R.fase) : v('')}</td></tr></table>
+    <table><colgroup><col style="width:15%"><col style="width:55%"><col style="width:20%"><col style="width:10%"></colgroup>
+      <tr><td class="g">MÓDULO ${esc(R.modN || '')}</td><td class="g">${v(R.modNom)}</td><td class="g">Horas previstas</td><td class="g">${esc(R.horas || '')}</td></tr>
+      <tr><td class="b">Propósito:</td><td class="b" colspan="3">${v(R.prop)}</td></tr></table>
+    <table><colgroup><col style="width:15%"><col style="width:50%"><col style="width:35%"></colgroup>
+      <tr><td class="ol">Propósitos formativos<br>M ${esc(R.modN || '')}</td><td class="kh" colspan="2">${R.pfs.length ? R.pfs.map(p => `<b>${esc(p.id)}</b> ${esc(p.t)}`).join('<br>') : v('')}</td></tr>
+      <tr><td class="b" style="text-align:center">Módulo ${esc(R.modN || '')}</td><td class="b">Contenido temático</td><td class="b">Meta educativa</td></tr>
+      <tr><td class="ol">${v(R.pf)}</td><td class="kh"><b>${v(R.tema)}</b>${R.sub.length ? '<br>' + R.sub.map(esc).join('<br>') : ''}</td><td class="kh">${v(R.meta)}</td></tr></table>
+    <table><colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+      <tr><td class="g">Tiempo de la secuencia</td><td class="w">${D.tiempo ? esc(D.tiempo) + ' minutos' : v('')}${sesN ? ' · ' + esc(sesN) + ' sesión(es)' : ''}</td></tr>
+      <tr><td class="g">Metodología activa</td><td class="w">${R.metods.length ? '<b>' + R.metods.map(esc).join(' + ') + '.</b> ' : ''}${v(D.mjust, R.metods.length ? 'Falta justificar su pertinencia…' : 'Pendiente…')}</td></tr></table>
+    <div class="sec">MOMENTOS DE LA SECUENCIA</div>
+    <div class="leg"><span>ACTIVIDADES DE ENSEÑANZA <b>AD</b> (DOCENTE)</span><span>RETROALIMENTACIÓN DESCRIPTIVA <b>RD</b></span><span>ACTIVIDADES DE APRENDIZAJE <b>AA</b> (ALUMNO)</span><span>RETROALIMENTACIÓN REFLEXIVA <b>RF</b></span></div>
+    <table><colgroup><col style="width:8%"><col style="width:14%"><col style="width:10%"><col style="width:40%"><col style="width:16%"><col style="width:12%"></colgroup>
+      <tr class="uhd"><th>PROPÓSITO FORMATIVO</th><th>TEMA</th><th>MOMENTOS</th><th>ACTIVIDADES (AD · AA) · RECURSOS · TIEMPO</th><th>PRODUCTO E INSTRUMENTO DE EVALUACIÓN</th><th>NÚMERO DE SESIONES</th></tr>
+      ${MOM.map(([k, n], ix) => `<tr>${ix === 0 ? `<td class="b" rowspan="3" style="text-align:center;font-weight:700">${v(R.pf, '—')}</td><td class="b" rowspan="3"><b>${v(R.tema, '—')}</b></td>` : ''}
+        <td class="umom">${n}</td>
+        <td class="w"><span class="tag">AD.</span> ${v(D[k + '_doc'])}${mark(k)}<br><span class="tag">AA.</span> ${v(D[k + '_est'])}<br><span style="color:#555"><b>Recursos:</b> ${v(D[k + '_rec'], '—')} · <b>Tiempo:</b> ${D[k + '_min'] ? esc(D[k + '_min']) + ' min' : '—'}</span></td>
+        ${ix === 0 ? `<td class="b" rowspan="3" style="text-align:center;vertical-align:middle">${v(D.prod, 'Producto…')}${D.pond ? '<br><b>' + esc(D.pond) + '%</b>' : ''}<br><b>${D.inst ? esc(D.inst) : ''}</b></td><td class="b" rowspan="3" style="text-align:center;vertical-align:middle;font-size:18px;font-weight:700">${esc(sesN || '—')}</td>` : ''}</tr>`).join('')}
     </table>
-    <div class="sec">1. Datos de la secuencia</div>
-    <table>
-      <tr><th>Tema</th><td>${v(D.tema)}</td></tr>
-      <tr><th>Tiempo para desarrollar la secuencia</th><td>${D.tiempo ? esc(D.tiempo) + ' minutos' : v('')}</td></tr>
-      <tr><th>Metodología activa</th><td>${D.metod ? '<b>' + esc(D.metod) + '.</b> ' : ''}${v(D.mjust, D.metod ? 'Falta explicar su pertinencia…' : 'Pendiente…')}</td></tr>
-    </table>
-    <div class="sec">2. Momentos de la secuencia didáctica</div>
-    <table><thead><tr><th style="width:17%">Momento</th><th>Actividades de enseñanza y aprendizaje</th><th style="width:22%">Recursos</th><th style="width:10%">Tiempo</th></tr></thead>
-      ${MOM.map(([k, n]) => `<tr><td><b>${n.replace(/^\S+\s/, '')}</b></td><td><b>Docente:</b> ${v(D[k + '_doc'])}<br><b>Estudiantes:</b> ${v(D[k + '_est'])}</td><td>${v(D[k + '_rec'])}</td><td>${D[k + '_min'] ? esc(D[k + '_min']) + ' min' : v('', '__ min')}</td></tr>`).join('')}
-    </table>
-    <div class="sec">3. Producto e instrumento de evaluación al cierre de la secuencia</div>
-    <table>
-      <tr><th>Producto / evidencia</th><td>${v(D.prod)}</td></tr>
-      <tr><th>Instrumento de evaluación</th><td>${D.inst ? '<b>' + esc(D.inst) + '</b>' : v('')}${crit.length ? '<br>Criterios:<br>' + crit.map((x, i) => (i + 1) + '. ' + esc(x)).join('<br>') : ''}</td></tr>
-      <tr><th>Tipo de evaluación</th><td>${tipos}</td></tr>
-    </table>
-    <div class="sec">4. Reflexión y articulación</div>
-    <table>
-      <tr><th>Articulación curricular</th><td>${v(D.art)}</td></tr>
-      <tr><th>Retroalimentación</th><td>${v(D.retro)}</td></tr>
-    </table>
-    <div class="foot">${opts.ejemplo ? 'Ejemplo ilustrativo · Laboratorio de Instrumentación CBU 2024' : 'Elaborado en el Laboratorio de Instrumentación CBU 2024 · ' + fechaHoy()}</div>
+    <table><colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+      <tr><td class="g">Criterios del instrumento</td><td class="w">${crit.length ? crit.map((x, i) => (i + 1) + '. ' + esc(x)).join('<br>') : v('')}</td></tr>
+      <tr><td class="g">Tipo de evaluación</td><td class="w">${tipos}</td></tr>
+      <tr><td class="o">Articulación curricular</td><td class="w">${v(D.art)}</td></tr>
+      <tr><td class="o">Retroalimentación</td><td class="w">${v(D.retro)}</td></tr></table>
+    <div class="foot"><span><b>A2 · Diseño de una secuencia didáctica integradora</b></span><span>${R.ej ? 'Ejemplo ilustrativo' : esc(u.nombre || '') + ' · ' + fechaHoy()}</span></div>
   </div>`;
+}
+/* vista escalada del formato */
+const fits = new Map();
+function showIn(sel, html) {
+  const pv = $(sel); pv.innerHTML = html + '<span class="zoomhint">🔍 AMPLIAR</span>';
+  const fit = () => { const el = pv.firstElementChild; if (!el) return; const k = pv.clientWidth / 1100; el.style.transform = `scale(${k})`; pv.style.height = el.offsetHeight * k + 'px'; };
+  fit(); requestAnimationFrame(fit);
+  if (!fits.has(sel)) { const ro = new ResizeObserver(() => fits.get(sel)()); ro.observe(pv); }
+  fits.set(sel, fit);
 }
 
 /* ---------- Ejemplo aleatorio ---------- */
 let exI = Math.floor(Math.random() * EJEMPLOS.length);
 function showEx() {
-  const E = EJEMPLOS[exI];
+  const E = Object.assign({ ejemplo: true, metods: [] }, EJEMPLOS[exI]);
   $('#exTitle').textContent = '📘 ' + E.tema;
   $('#exClaves').innerHTML = E.claves.map(c => `<div class="clave">💡 ${esc(c)}</div>`).join('');
-  $('#exSheet').innerHTML = sheetHTML(E, { ejemplo: true });
+  showIn('#exPv', sheet(E));
 }
 $('#otro').onclick = () => { exI = (exI + 1 + Math.floor(Math.random() * (EJEMPLOS.length - 1))) % EJEMPLOS.length; showEx(); };
-showEx();
 
 /* ---------- Lienzo ---------- */
 $('#moms').innerHTML = MOM.map(([k, n, h]) => `<div class="mom" style="--k:${COLORS[k]}"><h4>${n}</h4><p class="cite" style="margin:0 0 8px">${h}</p>
-  <div class="field"><label>¿Qué hace el docente?</label><textarea data-f="${k}_doc"></textarea><div class="count" data-c="${k}_doc" data-min="40"></div></div>
-  <div class="field"><label>¿Qué hacen los estudiantes?</label><textarea data-f="${k}_est"></textarea><div class="count" data-c="${k}_est" data-min="40"></div></div>
+  <div class="field"><label>AD · ¿Qué hace el docente?</label><textarea data-f="${k}_doc"></textarea><div class="count" data-c="${k}_doc" data-min="40"></div></div>
+  <div class="field"><label>AA · ¿Qué hace el alumno?</label><textarea data-f="${k}_est"></textarea><div class="count" data-c="${k}_est" data-min="40"></div></div>
+  <div class="rdrf"><label><input type="checkbox" data-b="${k}_rd"> Incluye retroalimentación descriptiva (RD)</label><label><input type="checkbox" data-b="${k}_rf"> reflexiva (RF)</label></div>
   <div class="grid2" style="gap:10px"><div class="field"><label>Recursos</label><input data-f="${k}_rec"></div><div class="field"><label>Minutos</label><input type="number" min="0" step="5" data-f="${k}_min"></div></div></div>`).join('');
+$('#mets').innerHTML = METS.map(m => `<label class="met" data-met="${m.id}"><input type="checkbox" value="${m.id}"><div class="h"><span class="bx">✓</span>${m.n}</div><p>${m.q}</p>
+  <details><summary>CÓMO USARLA</summary><ol>${m.p.map(x => `<li>${x}</li>`).join('')}</ol></details><span class="ideal">✦ Ideal para: ${m.i}</span></label>`).join('');
 
-let D = Object.assign({ tipo: [] }, Store.get().a2 || {});
-if (!D.asig && user && user.asig && user.asig !== 'Ambas') D.asig = user.asig;
-$$('[data-f]').forEach(el => { if (D[el.dataset.f] != null) el.value = D[el.dataset.f]; });
+let D = Object.assign({ tipo: [], metods: [] }, Store.get().a2v2 || {});
+if (!D.asig && user && user.asig && PD.asig[user.asig]) D.asig = user.asig;
+const sA = $('[data-f="asig"]'), sM = $('[data-f="mod"]'), sT = $('[data-f="tema"]');
+sA.innerHTML = '<option value="">Elige…</option>' + Object.keys(PD.asig).map(a => `<option>${esc(a)}</option>`).join('');
+function fillSelects() {
+  const A = PD.asig[D.asig];
+  sA.value = D.asig || '';
+  sM.disabled = !A; sM.innerHTML = A ? '<option value="">Elige…</option>' + A.mods.map((m, i) => `<option value="${i}">Módulo ${m.n} · ${esc(m.nombre)}</option>`).join('') : '<option value="">Elige la asignatura</option>';
+  sM.value = D.mod ?? '';
+  const M = A && A.mods[+D.mod];
+  sT.disabled = !(A && D.mod !== '' && D.mod != null && M); sT.innerHTML = M && D.mod !== '' ? '<option value="">Elige…</option>' + M.temas.map((t, i) => `<option value="${i}">${esc(t.titulo)} (${t.pf})</option>`).join('') : '<option value="">Elige el módulo</option>';
+  sT.value = D.tema ?? '';
+  const box = $('#autoBox'), R = resolve(D);
+  if (A && M && D.mod !== '') {
+    box.className = 'auto';
+    box.innerHTML = `<span class="k">PROPÓSITO DEL MÓDULO ${M.n}</span>${esc(M.prop)}<span class="k">PROPÓSITOS FORMATIVOS</span>${M.pfs.map(p => `<b>${p.id}</b> ${esc(p.t)}`).join('<br>')}`
+      + (R.tema ? `<span class="k">TEMA · ${R.pf}</span><b>${esc(R.tema)}</b>${R.sub.length ? ' — ' + R.sub.map(esc).join(' · ') : ''}` : '')
+      + `<span class="k">META EDUCATIVA</span>${esc(A.meta)}`;
+  } else { box.className = 'auto empty'; box.textContent = 'Al elegir asignatura, módulo y tema aparecerán aquí el propósito del módulo, los propósitos formativos, el contenido temático y la meta educativa.'; }
+}
+$$('[data-f]').forEach(el => { if (!['asig', 'mod', 'tema'].includes(el.dataset.f) && D[el.dataset.f] != null) el.value = D[el.dataset.f]; });
 $$('[data-t]').forEach(el => el.checked = (D.tipo || []).includes(el.dataset.t));
-function saveD() { Store.patch({ a2: D }); }
+$$('[data-b]').forEach(el => el.checked = !!D[el.dataset.b]);
+function syncMets() { $$('.met').forEach(l => { const on = D.metods.includes(l.dataset.met); l.classList.toggle('on', on); l.querySelector('input').checked = on; }); }
+const saveD = () => Store.patch({ a2v2: D });
 function upd() {
-  $('#mySheet').innerHTML = sheetHTML(D);
+  showIn('#myPv', sheet(D));
   const tot = +D.tiempo || 0, sum = ['i', 'd', 'c'].reduce((s, k) => s + (+D[k + '_min'] || 0), 0);
   const pill = $('#tSum'); pill.textContent = `${sum} / ${tot} min`;
   pill.style.borderColor = tot && sum === tot ? 'var(--ok)' : (sum > tot && tot ? 'var(--bad)' : ''); pill.style.color = tot && sum === tot ? '#6EE7B7' : (sum > tot && tot ? '#FDA4AF' : '');
-  $('#tBar').innerHTML = sum ? ['i', 'd', 'c'].map(k => `<i style="width:${(+D[k + '_min'] || 0) / Math.max(sum, tot) * 100}%;background:${COLORS[k]}" title="${k}"></i>`).join('') : '';
+  $('#tBar').innerHTML = sum ? ['i', 'd', 'c'].map(k => `<i style="width:${(+D[k + '_min'] || 0) / Math.max(sum, tot) * 100}%;background:${COLORS[k]}"></i>`).join('') : '';
   $$('.count').forEach(c => { const n = (D[c.dataset.c] || '').trim().length, m = +c.dataset.min; c.textContent = n >= m ? `✔ ${n} caracteres` : `${n} / ${m} caracteres sugeridos`; c.classList.toggle('ok', n >= m); });
+  const sesIn = $('[data-f="ses"]'); if (!D.ses) sesIn.placeholder = tot ? `${Math.max(1, Math.ceil(tot / 50))} (calculado)` : 'Se calcula solo';
   renderRub();
 }
-document.addEventListener('input', e => {
-  const f = e.target.dataset.f; if (f) { D[f] = e.target.value; saveD(); upd(); }
-  const t = e.target.dataset.t; if (t) { D.tipo = $$('[data-t]').filter(x => x.checked).map(x => x.dataset.t); saveD(); upd(); }
+document.addEventListener('change', e => {
+  const f = e.target.dataset.f;
+  if (f === 'asig') { D.asig = e.target.value; D.mod = ''; D.tema = ''; }
+  else if (f === 'mod') { D.mod = e.target.value; D.tema = ''; }
+  else if (f === 'tema') { D.tema = e.target.value; }
+  else if (e.target.closest('.met')) { const id = e.target.value; D.metods = e.target.checked ? [...new Set([...D.metods, id])].slice(-2) : D.metods.filter(x => x !== id); syncMets(); }
+  else if (e.target.dataset.b) { D[e.target.dataset.b] = e.target.checked; }
+  else if (e.target.dataset.t) { D.tipo = $$('[data-t]').filter(x => x.checked).map(x => x.dataset.t); }
+  else return;
+  if (['asig', 'mod', 'tema'].includes(f)) fillSelects();
+  saveD(); upd();
 });
-$('#clear').onclick = async () => { if (await askConfirm('¿Borrar todo tu lienzo? Esta acción no se puede deshacer.')) { D = { tipo: [] }; saveD(); $$('[data-f]').forEach(el => el.value = ''); $$('[data-t]').forEach(el => el.checked = false); upd(); } };
+document.addEventListener('input', e => { const f = e.target.dataset.f; if (f && !['asig', 'mod', 'tema'].includes(f)) { D[f] = e.target.value; saveD(); upd(); } });
+$('#clear').onclick = async () => { if (await askConfirm('¿Borrar todo tu lienzo? Esta acción no se puede deshacer.')) { D = { tipo: [], metods: [] }; saveD(); $$('[data-f]').forEach(el => { if (el.tagName !== 'SELECT') el.value = ''; }); $$('[data-t],[data-b]').forEach(el => el.checked = false); fillSelects(); syncMets(); upd(); } };
 
-/* ---------- Rúbrica (autoevaluación orientativa) ---------- */
+/* ---------- Rúbrica ---------- */
 const len = k => (D[k] || '').trim().length;
 const nlines = k => (D[k] || '').split('\n').filter(x => x.trim()).length;
 function renderRub() {
-  const tot = +D.tiempo || 0, sum = ['i', 'd', 'c'].reduce((s, k) => s + (+D[k + '_min'] || 0), 0);
-  const R = [
-    ['1. Articulación curricular', [['Asignatura y módulo', D.asig && len('modulo') > 3], ['Propósito del módulo', len('prop') > 20], ['Meta educativa', len('meta') > 20], ['Al menos un propósito formativo', nlines('pf') >= 1], ['Explica la articulación (150+ caracteres)', len('art') >= 150]]],
-    ['2. Organización de los momentos', [['Inicio: docente y estudiantes', len('i_doc') >= 40 && len('i_est') >= 40], ['Desarrollo: docente y estudiantes', len('d_doc') >= 40 && len('d_est') >= 40], ['Cierre: docente y estudiantes', len('c_doc') >= 40 && len('c_est') >= 40]]],
-    ['3. Metodología activa', [['Metodología seleccionada', !!D.metod], ['Justifica su pertinencia (80+ caracteres)', len('mjust') >= 80]]],
-    ['4. Producto e instrumento', [['Producto descrito', len('prod') >= 30], ['Instrumento elegido', !!D.inst], ['Al menos 3 criterios', nlines('crit') >= 3], ['Tipo de evaluación marcado', (D.tipo || []).length > 0]]],
-    ['5. Tiempo y coherencia', [['Tiempo total definido', tot > 0], ['Los minutos de los momentos suman el total', tot > 0 && sum === tot], ['Recursos en los tres momentos', len('i_rec') > 2 && len('d_rec') > 2 && len('c_rec') > 2], ['Describe la retroalimentación (100+ caracteres)', len('retro') >= 100]]]
+  const tot = +D.tiempo || 0, sum = ['i', 'd', 'c'].reduce((s, k) => s + (+D[k + '_min'] || 0), 0), R = resolve(D);
+  const RB = [
+    ['1. Articulación curricular', [['Asignatura, módulo y tema elegidos', !!R.tema], ['Propósitos y meta (automáticos)', !!R.meta && R.pfs.length > 0], ['Explica la articulación (150+ caracteres)', len('art') >= 150]]],
+    ['2. Organización de los momentos', [['Inicio: AD y AA', len('i_doc') >= 40 && len('i_est') >= 40], ['Desarrollo: AD y AA', len('d_doc') >= 40 && len('d_est') >= 40], ['Cierre: AD y AA', len('c_doc') >= 40 && len('c_est') >= 40], ['Marca dónde hay retroalimentación (RD/RF)', ['i', 'd', 'c'].some(k => D[k + '_rd'] || D[k + '_rf'])]]],
+    ['3. Metodología activa', [['Metodología seleccionada', D.metods.length > 0], ['Justifica su pertinencia (80+ caracteres)', len('mjust') >= 80]]],
+    ['4. Producto e instrumento', [['Producto descrito', len('prod') >= 20], ['Instrumento elegido', !!D.inst], ['Al menos 3 criterios', nlines('crit') >= 3], ['Tipo de evaluación marcado', (D.tipo || []).length > 0]]],
+    ['5. Tiempo y coherencia', [['Tiempo total definido', tot > 0], ['Los minutos suman el total', tot > 0 && sum === tot], ['Recursos en los tres momentos', len('i_rec') > 2 && len('d_rec') > 2 && len('c_rec') > 2], ['Describe la retroalimentación (100+ caracteres)', len('retro') >= 100]]]
   ];
-  $('#rub').innerHTML = R.map(([n, cks]) => {
+  $('#rub').innerHTML = RB.map(([n, cks]) => {
     const ok = cks.filter(c => c[1]).length, r = ok / cks.length;
     const [cl, tx] = r === 1 ? ['e', 'Completo'] : r >= .7 ? ['s', 'Casi'] : r >= .4 ? ['b', 'En proceso'] : ['i', 'Por iniciar'];
     return `<div class="rb ${r === 1 ? 'ok' : ''}"><div class="h"><span>${n}</span><span class="lvl ${cl}">${tx}</span></div><ul>${cks.map(c => `<li>${c[1] ? '✅' : '⬜'} ${c[0]}</li>`).join('')}</ul></div>`;
@@ -251,12 +378,18 @@ function renderRub() {
 }
 
 /* ---------- Pestañas y descargas ---------- */
-function tab(id) { $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === id)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === id)); scrollTo({ top: 0, behavior: 'smooth' }); }
+function tab(id) { $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === id)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === id)); if (id === 'p3') showIn('#finPv', sheet(D)); if (id === 'p2') upd(); if (id === 'p1') showEx(); scrollTo({ top: 0, behavior: 'smooth' }); }
 $$('.tabs button').forEach(b => b.onclick = () => tab(b.dataset.tab));
-document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) tab(g.dataset.go); });
-$('#dlDoc').onclick = () => downloadDoc(sheetHTML(D), 'A2_secuencia_didactica_' + slug(), 'A2. Diseño de una secuencia didáctica integradora');
-$('#dlPng').onclick = () => { tab('p2'); setTimeout(() => snap($('#mySheet .sheet'), 'A2_secuencia_didactica_' + slug()), 350); };
-upd();
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) tab(g.dataset.go);
+  const pv = e.target.closest('.pvwrap'); if (pv) { const ux = pv.querySelector('.ux'); $('#zoomB').innerHTML = ux.outerHTML; $('#zoomB .ux').style.transform = 'none'; $('#zoomM').classList.add('show'); }
+  if (e.target.closest('[data-zclose]') || e.target.id === 'zoomM') $('#zoomM').classList.remove('show');
+});
+const cap = () => { $('#capHidden').innerHTML = sheet(D); return [$('#capHidden .ux')]; };
+$('#dlPng').onclick = () => exportPages(cap(), 'A2_secuencia_didactica_' + slug(), 'png');
+$('#dlPdf').onclick = () => exportPages(cap(), 'A2_secuencia_didactica_' + slug(), 'pdf');
+$('#dlDoc').onclick = () => downloadDoc(sheet(D).replace('<h1>', '<div class="t">').replace('</h1>', '</div>'), 'A2_secuencia_didactica_' + slug(), 'A2. Secuencia didáctica');
+fillSelects(); syncMets(); showEx(); upd();
 </script>
 </body>
 </html>

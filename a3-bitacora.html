@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/lab.css">
 <script src="assets/vendor/html2canvas.min.js" defer></script>
 <script src="assets/vendor/docx.umd.js" defer></script>
+<script src="assets/vendor/jspdf.umd.min.js" defer></script>
 <style>
 :root{--c:#FB7185;--c2:#F59E0B}
 .stage{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
@@ -50,14 +51,28 @@
 .thermo .tb i{display:block;height:100%;background:linear-gradient(90deg,#FB7185,#F59E0B,#34D399);box-shadow:0 0 10px rgba(245,158,11,.6)}
 .word{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-weight:700;color:#fff}
 .cot{display:grid;gap:8px}
-.ci{display:flex;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.02)}
+.ci{border:1px solid var(--line2);border-radius:14px;padding:11px 12px;background:rgba(255,255,255,.02)}
+.ci .top2{display:flex;gap:10px;align-items:flex-start}
 .ci .tx{flex:1;font-size:13.5px;color:var(--ink2)}
-.ci .pt{font-family:var(--fm);font-weight:700;color:var(--amber);font-size:12.5px;width:46px;text-align:right}
-.ci .seg{display:flex;gap:4px}
-.ci .seg button{border:1px solid var(--line2);background:transparent;border-radius:9px;padding:5px 11px;font-family:var(--fm);font-size:12px;font-weight:700;color:var(--ink2)}
-.ci .seg button.si.on{background:var(--ok);border-color:var(--ok);color:#06101f}
-.ci .seg button.no.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.ci .pt{font-family:var(--fm);font-weight:700;color:var(--amber);font-size:12.5px;white-space:nowrap}
 .ci .hint{font-size:11.5px;color:var(--muted);font-family:var(--fm)}
+.lk{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:9px}
+.lk button{border:1px solid var(--line2);background:transparent;border-radius:10px;padding:6px 4px;font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.2;min-height:44px}
+.lk button b{display:block;font-family:var(--fm);font-size:14px;color:#fff}
+.lk button:hover{border-color:var(--coral)}
+.lk button.on{background:var(--lc);border-color:var(--lc);color:#06101f}.lk button.on b{color:#06101f}
+@media (max-width:520px){.lk{grid-template-columns:repeat(5,1fr)}.lk button{font-size:10px}}
+#capHidden{position:fixed;left:-14000px;top:0}
+.ev{width:900px;background:#fff;color:#111827;font-family:Inter,Arial,sans-serif;padding:34px 38px 30px}
+.ev .eh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1E1B4B;padding-bottom:10px;margin-bottom:16px}
+.ev .eh .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;color:#6B7280}
+.ev .eh h2{font-family:"Space Grotesk",Arial,sans-serif;color:#1E1B4B;font-size:24px;margin:2px 0 0}
+.ev .sc{text-align:right}.ev .sc b{font-family:"Space Grotesk",Arial,sans-serif;font-size:40px;color:#1E1B4B;line-height:1}.ev .sc small{display:block;font-size:12px;color:#6B7280}
+.ev table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:16px}
+.ev th{background:#1E1B4B;color:#fff;text-align:left;padding:6px 8px}
+.ev td{padding:6px 8px;border-bottom:1px solid #E5E7EB;vertical-align:top}
+.ev .pill2{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:700;font-size:11.5px;color:#111827}
+.ev .note{font-size:11px;color:#6B7280;margin-top:10px}
 .tot{font-family:var(--fh);font-size:24px;font-weight:700;color:var(--amber)}
 input[type=range]{width:100%;accent-color:var(--coral)}
 </style>
@@ -98,7 +113,7 @@ input[type=range]{width:100%;accent-color:var(--coral)}
       <div class="card">
         <div class="kicker">Antes de entregar</div>
         <h2>✅ Revisa tu bitácora con la lista de cotejo</h2>
-        <p class="lead">Marca <b>Sí</b> o <b>No</b> con honestidad. Los indicadores en gris son sugerencias automáticas.</p>
+        <p class="lead">Valora cada criterio en una escala de <b>4 (totalmente sí)</b> a <b>0 (totalmente no)</b>. Las pistas en gris son sugerencias automáticas.</p>
         <div class="cot" id="cot" style="margin-top:10px"></div>
         <div class="row" style="justify-content:space-between;margin-top:12px"><span>Mi autoevaluación: <span class="tot" id="tot">0</span> / 25</span><span class="cite">La calificación final la asigna tu instructor.</span></div>
       </div>
@@ -107,14 +122,16 @@ input[type=range]{width:100%;accent-color:var(--coral)}
     <div class="preview">
       <div class="poster" id="poster"></div>
       <div class="row" style="margin-top:12px">
-        <button class="btn" id="dlDoc">📄 Descargar en Word</button>
-        <button class="btn alt" id="dlPng">🖼️ Descargar bitácora (PNG)</button>
+        <button class="btn" id="dlPng">🖼️ Evidencia completa (PNG)</button>
+        <button class="btn alt" id="dlPdf">📄 PDF</button>
+        <button class="btn alt" id="dlDoc">📝 Word</button>
         <button class="btn alt sm" id="clear">🧹 Borrar</button>
       </div>
-      <p class="cite">Sube a la tarea <b>A3</b> de Teams el documento de Word (y, si quieres, la imagen de tu bitácora).</p>
+      <p class="cite">La <b>evidencia completa</b> incluye tu bitácora y tu autoevaluación con la calificación. Súbela a la tarea <b>A3</b> de Teams.</p>
     </div>
   </div>
 
+  <div id="capHidden" aria-hidden="true"></div>
 </main>
 <footer class="ft">LAB·INSTRUMENTACIÓN // CBU 2024 // DESARROLLO PERSONAL Y EMOCIONAL · LIDERAZGO</footer>
 
@@ -122,7 +139,7 @@ input[type=range]{width:100%;accent-color:var(--coral)}
 <script>
 renderTop('a3');
 const user = askUser();
-let B = Object.assign({ niv: 6, cot: {} }, Store.get().a3 || {});
+let B = Object.assign({ niv: 6, lk: {} }, Store.get().a3 || {}); B.lk = B.lk || {};
 $$('[data-f]').forEach(el => { if (B[el.dataset.f] != null) el.value = B[el.dataset.f]; });
 const L = k => (B[k] || '').trim().length;
 
@@ -135,6 +152,10 @@ const COT = [
   ['Presenta ideas claras, coherentes y respetuosas.', 4, () => ['p1', 'p2', 'p3'].every(k => L(k) >= 120)]
 ];
 
+const LK = [[4, 'Totalmente sí', '#34D399'], [3, 'Sí', '#A3E635'], [2, 'Parcialmente', '#FCD34D'], [1, 'Poco', '#FDBA74'], [0, 'Totalmente no', '#FDA4AF']];
+const ptsOf = i => B.lk[i] == null ? 0 : COT[i][1] * B.lk[i] / 4;
+const total = () => Math.round(COT.reduce((a, c, i) => a + ptsOf(i), 0) * 10) / 10;
+const lkName = i => B.lk[i] == null ? '—' : LK.find(x => x[0] === B.lk[i])[1];
 function save() { Store.patch({ a3: B }); }
 const show = (k, ph) => L(k) ? nl2br(B[k]) : `<span class="e">${ph}</span>`;
 function render() {
@@ -150,17 +171,29 @@ function render() {
     </div>
     <div class="pfoot"><div class="thermo">Preparación para 2027A <div class="tb"><i style="width:${(B.niv || 6) * 10}%"></i></div> <b>${B.niv || 6}/10</b></div>${L('pal') ? `<span class="word">✨ ${esc(B.pal)}</span>` : ''}<span>${esc(CONFIG.curso)} · ${new Date().toLocaleDateString('es-MX', { dateStyle: 'long' })}</span></div>`;
   $$('.count').forEach(c => { const n = L(c.dataset.c), m = +c.dataset.min; c.textContent = n >= m ? `✔ ${n} caracteres` : `${n} / ${m} caracteres sugeridos`; c.classList.toggle('ok', n >= m); });
-  $('#cot').innerHTML = COT.map(([t, p, f], i) => { const s = B.cot[i]; return `<div class="ci"><div class="tx">${t}<div class="hint">${f() ? '💡 Tu texto parece cumplirlo' : '💡 Aún parece incompleto'}</div></div>
-     <div class="seg"><button class="si ${s === 1 ? 'on' : ''}" data-ck="${i}" data-v="1">Sí</button><button class="no ${s === 0 ? 'on' : ''}" data-ck="${i}" data-v="0">No</button></div><div class="pt">${s === 1 ? p : 0}/${p}</div></div>`; }).join('');
-  $('#tot').textContent = COT.reduce((s, c, i) => s + (B.cot[i] === 1 ? c[1] : 0), 0);
+  $('#cot').innerHTML = COT.map(([t, p, f], i) => `<div class="ci"><div class="top2"><div class="tx">${t}<div class="hint">${f() ? '💡 Tu texto parece cumplirlo' : '💡 Aún parece incompleto'}</div></div><div class="pt">${(Math.round(ptsOf(i) * 10) / 10)} / ${p}</div></div>
+     <div class="lk">${LK.map(([v, n, c]) => `<button class="${B.lk[i] === v ? 'on' : ''}" style="--lc:${c}" data-lk="${i}" data-v="${v}"><b>${v}</b>${n}</button>`).join('')}</div></div>`).join('');
+  $('#tot').textContent = total();
 }
 document.addEventListener('input', e => { const f = e.target.dataset.f; if (f) { B[f] = f === 'niv' ? +e.target.value : e.target.value; save(); render(); } });
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-ck]'); if (b) { B.cot[b.dataset.ck] = +b.dataset.v; save(); render(); return; }
+  const b = e.target.closest('[data-lk]'); if (b) { B.lk[b.dataset.lk] = +b.dataset.v; save(); render(); return; }
   const s = e.target.closest('.starters button'); if (s) { const k = s.parentElement.dataset.for, ta = $(`[data-f="${k}"]`); ta.value = (ta.value ? ta.value.trimEnd() + (ta.value.trim().endsWith('.') ? ' ' : '. ') : '') + s.textContent.replace('…', ' '); ta.focus(); B[k] = ta.value; save(); render(); }
 });
-$('#clear').onclick = async () => { if (await askConfirm('¿Borrar tu bitácora?')) { B = { niv: 6, cot: {} }; save(); $$('[data-f]').forEach(el => el.value = el.dataset.f === 'niv' ? 6 : ''); render(); } };
-$('#dlPng').onclick = () => snap($('#poster'), 'A3_bitacora_reflexion_' + slug());
+$('#clear').onclick = async () => { if (await askConfirm('¿Borrar tu bitácora?')) { B = { niv: 6, lk: {} }; save(); $$('[data-f]').forEach(el => el.value = el.dataset.f === 'niv' ? 6 : ''); render(); } };
+function evidence() {
+  const u = Store.get().user || {}, T = total();
+  $('#capHidden').innerHTML = `<div class="ev"><div class="eh"><div><div class="k">EVIDENCIA · ACTIVIDAD 3 · REFLEXIÓN FINAL</div><h2>${esc(u.nombre || '')}</h2><div style="font-size:12.5px;color:#4B5563">${esc(u.plantel || '')} · ${esc(u.asig || '')} · ${fechaHoy()}</div></div>
+    <div class="sc"><b>${T}<span style="font-size:18px;color:#6B7280"> / 25</span></b><small>Autoevaluación con lista de cotejo</small></div></div>
+    <div class="poster">${$('#poster').innerHTML}</div>
+    <table><tr><th>Criterio</th><th style="width:60px">Valor</th><th style="width:150px">Mi valoración</th><th style="width:70px">Puntos</th></tr>
+    ${COT.map((c, i) => { const L0 = LK.find(x => x[0] === B.lk[i]); return `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${L0 ? `<span class="pill2" style="background:${L0[2]}">${L0[0]} · ${L0[1]}</span>` : '—'}</td><td><b>${Math.round(ptsOf(i) * 10) / 10}</b></td></tr>`; }).join('')}
+    <tr><td colspan="3" style="text-align:right"><b>Total</b></td><td><b>${T} / 25</b></td></tr></table>
+    <div class="note">Escala: 4 Totalmente sí · 3 Sí · 2 Parcialmente · 1 Poco · 0 Totalmente no. Puntos = valor del criterio × valoración ÷ 4. La calificación final la asigna el instructor. · ${esc(CONFIG.curso)}</div></div>`;
+  return [$('#capHidden .ev')];
+}
+$('#dlPng').onclick = () => exportPages(evidence(), 'A3_evidencia_reflexion_' + slug(), 'png');
+$('#dlPdf').onclick = () => exportPages(evidence(), 'A3_evidencia_reflexion_' + slug(), 'pdf');
 $('#dlDoc').onclick = () => {
   const u = Store.get().user || {}, a = k => L(k) ? nl2br(B[k]) : '<span class="empty">Sin respuesta</span>';
   downloadDoc(`<h1>Actividad 3. Reflexión final</h1><p class="cite">${esc(CONFIG.curso)} · ${esc(CONFIG.asignaturas)}</p>
@@ -169,7 +202,7 @@ $('#dlDoc').onclick = () => {
     <h2>2. ¿Cómo han contribuido estos aprendizajes a mejorar las experiencias de enseñanza y aprendizaje de mis estudiantes?</h2><p>${a('p2')}</p>
     <h2>3. ¿Qué aspectos de mi práctica docente necesito fortalecer para continuar mejorando?</h2><p>${a('p3')}</p>
     <h2>Compromiso de mejora</h2><table><tr><th style="width:30%">Acción concreta que realizaré</th><td>${a('acc')}</td></tr><tr><th>Cómo identificaré mis avances</th><td>${a('ava')}</td></tr></table>
-    <h2>Autoevaluación con la lista de cotejo</h2><table><thead><tr><th>Criterio</th><th>Valor</th><th>Sí / No</th></tr></thead>${COT.map((c, i) => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${B.cot[i] === 1 ? 'Sí' : B.cot[i] === 0 ? 'No' : '—'}</td></tr>`).join('')}<tr><th>Total</th><th>25</th><th>${$('#tot').textContent} / 25</th></tr></table>`,
+    <h2>Autoevaluación con la lista de cotejo (escala 4 a 0)</h2><table><thead><tr><th>Criterio</th><th>Valor</th><th>Valoración</th><th>Puntos</th></tr></thead>${COT.map((c, i) => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${B.lk[i] ?? '—'} · ${lkName(i)}</td><td>${Math.round(ptsOf(i) * 10) / 10}</td></tr>`).join('')}<tr><th>Total</th><th>25</th><th></th><th>${total()} / 25</th></tr></table>`,
     'A3_reflexion_final_' + slug(), 'A3. Reflexión final');
 };
 render();

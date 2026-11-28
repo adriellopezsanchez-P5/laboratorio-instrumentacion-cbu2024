@@ -69,6 +69,34 @@ async function snap(el, name) {
   } catch (e) { toast('No se pudo generar la imagen. Toma una captura de pantalla.', true); }
 }
 
+/* Exporta varias "hojas" (elementos) como un PNG apilado o un PDF de varias páginas */
+async function exportPages(els, name, fmt = 'pdf') {
+  if (typeof html2canvas === 'undefined') { toast('No se pudo cargar la herramienta de captura.', true); return; }
+  toast(fmt === 'pdf' ? '⏳ Generando PDF…' : '⏳ Generando imagen…');
+  try {
+    const cs = [];
+    for (const el of els) cs.push(await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true }));
+    if (fmt === 'pdf') {
+      if (!window.jspdf) { toast('No se pudo cargar el generador de PDF.', true); return; }
+      let doc;
+      cs.forEach((c, i) => {
+        const land = c.width > c.height, o = land ? 'l' : 'p';
+        if (!doc) doc = new jspdf.jsPDF({ orientation: o, unit: 'pt', format: 'letter' }); else doc.addPage('letter', o);
+        const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+        const r = Math.min(W / c.width, H / c.height), w = c.width * r, h = c.height * r;
+        doc.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', (W - w) / 2, (H - h) / 2, w, h);
+      });
+      await saveFile(name + '.pdf', doc.output('blob'));
+    } else {
+      const gap = 40, W = Math.max(...cs.map(c => c.width)), H = cs.reduce((a, c) => a + c.height, 0) + gap * (cs.length - 1);
+      const out = document.createElement('canvas'); out.width = W; out.height = H;
+      const g = out.getContext('2d'); g.fillStyle = '#E5E7EB'; g.fillRect(0, 0, W, H);
+      let y = 0; cs.forEach(c => { g.drawImage(c, (W - c.width) / 2, y); y += c.height + gap; });
+      await saveFile(name + '.png', await new Promise(r => out.toBlob(r, 'image/png')));
+    }
+  } catch (e) { console.error(e); toast('No se pudo generar el archivo.', true); }
+}
+
 /* Documento de Word (.docx) nativo, generado en el navegador con la librería docx */
 async function downloadDoc(innerHTML, name, title) {
   if (typeof docx === 'undefined') { toast('No se pudo cargar el generador de Word.', true); return; }

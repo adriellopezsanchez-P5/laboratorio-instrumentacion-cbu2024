@@ -103,7 +103,7 @@ renderTop('home');
 askUser();
 const S = Store.get();
 const a1 = S.a1 || { cards: {}, hist: [] }, n1 = Object.values(a1.cards || {}).filter(c => c.d).length, b1 = (a1.hist || []).length ? Math.max(...a1.hist.map(h => h.s)) : null;
-const a2 = S.a2 || {}, f2 = ['asig', 'modulo', 'prop', 'meta', 'pf', 'tema', 'tiempo', 'metod', 'mjust', 'i_doc', 'i_est', 'd_doc', 'd_est', 'c_doc', 'c_est', 'prod', 'inst', 'crit', 'art', 'retro'], n2 = f2.filter(k => String(a2[k] || '').trim()).length;
+const a2 = S.a2v2 || {}, f2 = ['asig', 'mod', 'tema', 'tiempo', 'metods', 'mjust', 'i_doc', 'i_est', 'd_doc', 'd_est', 'c_doc', 'c_est', 'prod', 'inst', 'crit', 'art', 'retro'], n2 = f2.filter(k => Array.isArray(a2[k]) ? a2[k].length : String(a2[k] ?? '').trim()).length;
 const a3 = S.a3 || {}, f3 = ['p1', 'p2', 'p3', 'acc', 'ava'], n3 = f3.filter(k => String(a3[k] || '').trim().length > 40).length;
 /* Posiciones de las estaciones en el render (porcentaje), calculadas desde la cámara de Blender */
 const L = [

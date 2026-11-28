@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lab.css">
 <script src="assets/vendor/html2canvas.min.js" defer></script>
+<script src="assets/vendor/jspdf.umd.min.js" defer></script>
 <style>
 :root{--c:#38BDF8;--c2:#8B5CF6}
 .stage{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
@@ -93,10 +94,57 @@
 .score .bx{flex:1;min-width:170px;background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:16px;padding:14px}
 .score .bx small{font-family:var(--fm);font-size:10.5px;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase}
 .score .bx b{display:block;font-family:var(--fh);font-size:30px;color:#fff}
-.cert .nota{font-family:var(--fh);font-size:40px;font-weight:700;color:#312E81;line-height:1}
-.cert .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.cert .bdg{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;border:1.5px solid}
-.cert .code{font-family:var(--fm);font-size:15px;font-weight:700;letter-spacing:2px;color:#312E81;background:#EEF0FB;border-radius:8px;padding:4px 10px}
+.rwrap{display:grid;grid-template-columns:1.29fr 1fr;gap:16px;margin-top:16px;align-items:start}
+@media (max-width:900px){.rwrap{grid-template-columns:1fr}}
+.rprev{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);background:#fff}
+.rprev>.pg{transform-origin:top left;position:absolute;top:0;left:0}
+.rlbl{font-family:var(--fm);font-size:11px;letter-spacing:1.3px;color:var(--muted);margin:0 0 6px}
+#rpHidden{position:fixed;left:-12000px;top:0}
+/* ---- hojas del reporte (papel) ---- */
+.pg{background:#fff;color:#111827;font-family:Inter,Arial,sans-serif;position:relative;overflow:hidden}
+.pg.land{width:1100px;height:850px}.pg.port{width:850px;height:1100px}
+.dp{position:absolute;inset:26px;border:2px solid #1E1B4B;border-radius:6px}
+.dp::before{content:"";position:absolute;inset:8px;border:1px solid #C9A227;border-radius:3px}
+.dp .bar{position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,#38BDF8,#8B5CF6,#FB7185,#F59E0B)}
+.dp .in{position:absolute;inset:60px 80px 50px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.dp .org{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:3px;color:#4B5563;text-transform:uppercase}
+.dp .ttl{font-family:"Space Grotesk",Arial,sans-serif;font-size:54px;font-weight:700;color:#1E1B4B;margin:22px 0 4px;line-height:1.05}
+.dp .sub{font-size:17px;color:#4B5563;letter-spacing:.5px}
+.dp .to{font-size:16px;color:#6B7280;margin-top:34px}
+.dp .nm{font-family:"Space Grotesk",Arial,sans-serif;font-size:42px;font-weight:700;color:#111827;margin:6px 0 4px;padding:0 30px 8px;border-bottom:2px solid #C9A227}
+.dp .meta{font-size:14px;color:#6B7280}
+.dp .why{font-size:18px;color:#1F2937;max-width:760px;margin-top:22px;line-height:1.55}
+.dp .why b{color:#1E1B4B}
+.dp .foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 10px}
+.dp .sig{width:280px;text-align:center;font-size:13px;color:#374151}
+.dp .sig i{display:block;border-top:1.5px solid #374151;margin-bottom:6px}
+.dp .seal{width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FDE68A,#D4A017 60%,#A16207);display:grid;place-items:center;box-shadow:0 0 0 6px #FEF3C7,0 0 0 8px #D4A017}
+.dp .seal div{width:96px;height:96px;border-radius:50%;border:2px dashed rgba(255,255,255,.8);display:grid;place-items:center;text-align:center;color:#fff;font-weight:800;font-family:"Space Grotesk",Arial,sans-serif;line-height:1.05}
+.dp .seal b{font-size:30px;display:block}.dp .seal small{font-size:10px;letter-spacing:1px}
+.dp .code{font-family:"JetBrains Mono",monospace;font-size:12px;color:#4B5563;text-align:left;width:280px}
+.dp .code b{display:block;font-size:17px;letter-spacing:2px;color:#1E1B4B}
+.rp{padding:36px 46px}
+.rp .hd{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid #1E1B4B;padding-bottom:12px}
+.rp .hd .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;color:#6B7280}
+.rp .hd h2{font-family:"Space Grotesk",Arial,sans-serif;color:#1E1B4B;font-size:25px;margin:2px 0 0}
+.rp .hd .rwho{font-size:12.5px;color:#374151;text-align:right;line-height:1.5}
+.rp .rtop{display:grid;grid-template-columns:170px 1fr;gap:22px;margin:14px 0 10px;align-items:center}
+.rp .ring{width:160px;height:160px;border-radius:50%;display:grid;place-items:center}
+.rp .ring div{width:120px;height:120px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.rp .ring b{font-family:"Space Grotesk",Arial,sans-serif;font-size:38px;color:#1E1B4B;display:block;line-height:1}
+.rp .ring small{font-size:12px;color:#6B7280}
+.rp .lvl{display:inline-block;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;color:#fff;margin-bottom:8px}
+.rp .bl{display:grid;grid-template-columns:170px 1fr 44px;gap:8px;align-items:center;font-size:12.5px;margin:5px 0;color:#374151}
+.rp .bl .tr{height:10px;background:#E5E7EB;border-radius:6px;overflow:hidden}.rp .bl .tr i{display:block;height:100%}
+.rp table{width:100%;border-collapse:collapse;font-size:11px}
+.rp th{background:#1E1B4B;color:#fff;text-align:left;padding:5px 7px;font-weight:700}
+.rp td{padding:2px 7px;line-height:1.3;border-bottom:1px solid #E5E7EB;color:#1F2937}
+.rp tr:nth-child(even) td{background:#F8FAFC}
+.rp .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.rp .fbk{margin-top:10px;border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.5;color:#1F2937;border-left:5px solid}
+.rp .fbk b.t{display:block;font-family:"Space Grotesk",Arial,sans-serif;font-size:15px;margin-bottom:3px}
+.rp .rev{font-size:12px;color:#374151;margin-top:6px}
+.rp .pfoot{position:absolute;left:46px;right:46px;bottom:26px;display:flex;justify-content:space-between;font-size:10.5px;color:#6B7280;font-family:"JetBrains Mono",monospace}
 </style>
 </head>
 <body>
@@ -139,13 +187,15 @@
     <div class="kicker">Bóveda abierta</div>
     <h2>🏆 Completaste las 25 tarjetas</h2>
     <div class="score" id="scoreBoxes"></div>
-    <div class="sheet cert" id="cert"></div>
+    <div class="rwrap"><div><p class="rlbl">HOJA 1 · RECONOCIMIENTO</p><div class="rprev" id="pv1"></div></div><div><p class="rlbl">HOJA 2 · REPORTE DE DESEMPEÑO</p><div class="rprev" id="pv2"></div></div></div>
+    <div id="rpHidden" aria-hidden="true"></div>
     <div class="row" style="margin-top:16px">
-      <button class="btn" id="dlCert">📥 Descargar constancia (PNG)</button>
+      <button class="btn" id="dlPdf">📄 Descargar reporte (PDF · 2 hojas)</button>
+      <button class="btn alt" id="dlCert">🖼️ Descargar como imagen (PNG)</button>
       <button class="btn gold" id="att2">🔁 Usar mi segundo intento</button>
       <button class="btn alt" id="practice">🧪 Seguir practicando (no cambia mi calificación)</button>
     </div>
-    <p class="cite" style="margin-top:10px">Sube la constancia a la tarea <b>A1</b> de Teams. El código de verificación permite al instructor comprobar que la calificación no fue modificada.</p>
+    <p class="cite" style="margin-top:10px">Sube tu reporte (PDF o imagen) a la tarea <b>A1</b> de Teams. El código de verificación permite al instructor comprobar que la calificación no fue modificada.</p>
   </section>
 
   <p class="cite noprint" style="text-align:center;margin-top:26px">Fuente: SEP-SEMS-COSFAC (2025). <i>Marco Curricular Común de la Educación Media Superior. Modelo Educativo 2025</i>; Reglamento de la Educación Media Superior de la UAEMéx; presentaciones del Curso de instrumentación CBU 2024.</p>
@@ -325,7 +375,7 @@ function gameSort(rescue) {
 /* ---------- Intentos y constancia ---------- */
 function recordAttempt(update = false) {
   if (A.mode === 'practica') return;
-  const rec = { a: A.att, s: pts(), f: (d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date()), m: A.t0 && A.t1 ? Math.max(1, Math.round((A.t1 - A.t0) / 60000)) : null, first: TARJETAS.filter(t => !A.cards[t.id]?.w).length };
+  const rec = { a: A.att, s: pts(), f: (d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date()), m: A.t0 && A.t1 ? Math.max(1, Math.round((A.t1 - A.t0) / 60000)) : null, first: TARJETAS.filter(t => !A.cards[t.id]?.w).length, c: JSON.parse(JSON.stringify(A.cards)) };
   const i = A.hist.findIndex(h => h.a === A.att);
   if (i >= 0) A.hist[i] = rec; else A.hist.push(rec);
   save();
@@ -338,15 +388,50 @@ function showFinal() {
   $('#scoreBoxes').innerHTML = `<div class="bx"><small>Calificación A1 (mejor intento)</small><b>${B ?? '—'} / 25</b></div>` +
     H.map(h => `<div class="bx"><small>Intento oficial ${h.a}</small><b>${h.s}</b><span class="cite">${h.first} al primer intento${h.m ? ' · ' + h.m + ' min' : ''}</span></div>`).join('') +
     (A.mode === 'practica' ? `<div class="bx"><small>Práctica actual</small><b>${pts()}</b><span class="cite">No cuenta para la calificación</span></div>` : '');
-  $('#cert').innerHTML = `<div class="sh-top"><div><div class="t">Constancia · A1 Cuestionario de conocimientos del MCCEMS – Modelo 2025</div><div class="cite">${esc(CONFIG.curso)} · ${esc(CONFIG.asignaturas)} · Laboratorio «Bóveda del MCCEMS»</div></div><div class="nota">${B ?? '—'}<small style="font-size:15px">/25</small></div></div>
-    <table><tr><th>Docente</th><td>${esc(u.nombre || '—')}</td></tr><tr><th>Plantel</th><td>${esc(u.plantel || '—')}</td></tr><tr><th>Asignatura</th><td>${esc(u.asig || '—')}</td></tr>
-    ${H.map(h => `<tr><th>Intento oficial ${h.a}</th><td>${h.s} / 25 · ${h.first} de 25 al primer intento · ${h.f}</td></tr>`).join('')}
-    <tr><th>Código de verificación</th><td><span class="code">${code}</span></td></tr></table>
-    <div class="badges">${BLOQUES.map(b => { const ts = TARJETAS.filter(t => t.b === b.id); const s = r1(ts.reduce((a, t) => a + (A.mode === 'oficial' ? (A.cards[t.id]?.p || 0) : 0), 0)); return A.mode === 'oficial' ? `<span class="bdg" style="border-color:${b.c};color:#1F2937">${b.ico} ${b.n}: ${s}/${ts.length}</span>` : ''; }).join('')}</div>
-    <div class="foot">Generada el ${fechaHoy()} · Ponderación de la actividad: 25%</div>`;
+  buildReport(u, B, last, code);
   $('#att2').style.display = (A.mode === 'oficial' && A.att < MAXI) ? '' : 'none';
 }
-$('#dlCert').onclick = () => snap($('#cert'), 'A1_constancia_MCCEMS_' + slug());
+const NIVELES = [
+  { min: 23, n: 'Dominio sobresaliente', c: '#059669', bg: '#ECFDF5', t: 'Demuestras un dominio sobresaliente del MCCEMS – Modelo 2025: identificas su fundamento normativo, sus elementos curriculares, la evaluación formativa y el Currículum ampliado. Estás en condiciones de acompañar a tus colegas en la implementación. Siguiente paso: lleva estos elementos a tu secuencia didáctica (A2), cuidando la articulación entre propósito formativo, metodología activa y evaluación.' },
+  { min: 19, n: 'Dominio sólido', c: '#2563EB', bg: '#EFF6FF', t: 'Tienes una comprensión sólida del modelo: las bases están y los errores se concentran en aspectos puntuales. Repasa las tarjetas señaladas abajo y relaciónalas con tu planeación didáctica antes de diseñar tu secuencia; así llegarás a la implementación con mayor seguridad.' },
+  { min: 15, n: 'Dominio en desarrollo', c: '#D97706', bg: '#FFFBEB', t: 'Reconoces los elementos generales del modelo, pero hay conceptos que conviene reforzar, en especial los que fallaste más de una vez. Relee las explicaciones de las tarjetas señaladas y revisa el Modelo Educativo 2025 (elementos curriculares y evaluación formativa). Si lo necesitas, aprovecha tu segundo intento oficial.' },
+  { min: 0, n: 'Dominio inicial', c: '#DC2626', bg: '#FEF2F2', t: 'Tu resultado indica que el modelo todavía es nuevo para ti, algo normal en esta etapa de transición. Antes de tu segundo intento, revisa con calma las explicaciones de cada bloque y la presentación de la sesión 1, enfocándote en meta educativa, propósitos formativos, transversalidad, evaluación formativa y Currículum ampliado. Comenta tus dudas con tu instructor.' }
+];
+function buildReport(u, B, last, code) {
+  if (B == null || !last) return;
+  const C = last.c || A.cards, lv = NIVELES.find(x => B >= x.min), pct = Math.round(B / 25 * 100);
+  const fecha = new Date(last.f + 'T12:00:00').toLocaleDateString('es-MX', { dateStyle: 'long' });
+  const res = t => { const c = C[t.id] || {}; if (c.r) return ['#8B5CF6', 'Restaurada con comodín']; if (!c.d) return ['#9CA3AF', 'Sin resolver']; return c.w === 0 ? ['#10B981', 'Acierto al primer intento'] : c.w === 1 ? ['#F59E0B', 'Acierto al segundo intento'] : ['#EF4444', `Acierto tras ${c.w} errores`]; };
+  const rev = TARJETAS.filter(t => (C[t.id]?.w || 0) > 0);
+  const p1 = `<div class="pg land"><div class="dp"><div class="bar"></div><div class="in">
+      <div class="org">${esc(CONFIG.curso)} · ${esc(CONFIG.asignaturas)}</div>
+      <div class="ttl">Reconocimiento de cumplimiento</div><div class="sub">Actividad 1 · Cuestionario de conocimientos del MCCEMS – Modelo 2025</div>
+      <div class="to">Se otorga a</div><div class="nm">${esc(u.nombre || '')}</div><div class="meta">${esc(u.plantel || '')} · ${esc(u.asig || '')}</div>
+      <div class="why">por completar las <b>25 tarjetas de estudio</b> de la Bóveda del MCCEMS, demostrando un <b>${lv.n.toLowerCase()}</b> del Marco Curricular Común de la Educación Media Superior, con una calificación de <b>${B} de 25 puntos</b>.</div>
+      <div class="foot"><div class="code">CÓDIGO DE VERIFICACIÓN<b>${code}</b>${fecha}</div>
+        <div class="seal"><div><span><b>${B}</b><small>DE 25 PTS</small></span></div></div>
+        <div class="sig"><i></i>${esc(CONFIG.instructor)}<br>Instructor del curso</div></div>
+    </div></div></div>`;
+  const p2 = `<div class="pg port rp">
+      <div class="hd"><div><div class="k">HOJA 2 · REPORTE DE DESEMPEÑO · A1</div><h2>Bóveda del MCCEMS – Modelo 2025</h2></div><div class="rwho"><b>${esc(u.nombre || '')}</b><br>${esc(u.plantel || '')} · ${esc(u.asig || '')}<br>Intento oficial ${last.a} · ${fecha}</div></div>
+      <div class="rtop"><div class="ring" style="position:relative"><svg width="160" height="160" viewBox="0 0 160 160" style="position:absolute;inset:0"><circle cx="80" cy="80" r="66" fill="none" stroke="#E5E7EB" stroke-width="18"/><circle cx="80" cy="80" r="66" fill="none" stroke="${lv.c}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${(2 * Math.PI * 66 * pct / 100).toFixed(1)} 999" transform="rotate(-90 80 80)"/></svg><div style="position:relative"><span><b>${B}</b><small>de 25 · ${pct}%</small></span></div></div>
+        <div><span class="lvl" style="background:${lv.c}">${lv.n}</span>
+          ${BLOQUES.map(b => { const ts = TARJETAS.filter(t => t.b === b.id), sc = r1(ts.reduce((a, t) => a + (C[t.id]?.p || 0), 0)); return `<div class="bl"><span>${b.n}</span><span class="tr"><i style="width:${sc / ts.length * 100}%;background:${b.c}"></i></span><b>${sc}/${ts.length}</b></div>`; }).join('')}
+          <div class="bl" style="margin-top:8px"><span>Al primer intento</span><span style="font-size:12px;color:#374151">${last.first} de 25 tarjetas${last.m ? ' · ' + last.m + ' min de práctica' : ''}</span><span></span></div>
+        </div></div>
+      <table><tr><th style="width:34px">#</th><th>Tarjeta</th><th style="width:190px">Resultado</th><th style="width:44px">Pts</th></tr>
+        ${TARJETAS.map(t => { const [col, tx] = res(t); return `<tr><td>${t.id}</td><td>${esc(t.t)}</td><td><span class="dot" style="background:${col}"></span>${tx}</td><td><b>${C[t.id]?.p ?? 0}</b></td></tr>`; }).join('')}</table>
+      <div class="fbk" style="background:${lv.bg};border-color:${lv.c}"><b class="t" style="color:${lv.c}">Retroalimentación general · ${lv.n}</b>${lv.t}
+        ${rev.length ? `<div class="rev"><b>Para repasar:</b> ${rev.map(t => esc(t.t)).join(' · ')}.</div>` : '<div class="rev"><b>¡Sin errores!</b> Respondiste todas las tarjetas al primer intento.</div>'}</div>
+      <div class="pfoot"><span>Código ${code}</span><span>${esc(CONFIG.curso)}</span></div></div>`;
+  $('#rpHidden').innerHTML = p1 + p2;
+  [[p1, '#pv1', 1100, 850], [p2, '#pv2', 850, 1100]].forEach(([h, sel, w, hh]) => {
+    const pv = $(sel); pv.innerHTML = h; const fit = () => { const k = pv.clientWidth / w; pv.style.height = hh * k + 'px'; pv.firstElementChild.style.transform = `scale(${k})`; };
+    fit(); new ResizeObserver(fit).observe(pv);
+  });
+}
+$('#dlPdf').onclick = () => exportPages($$('#rpHidden .pg'), 'A1_reporte_MCCEMS_' + slug(), 'pdf');
+$('#dlCert').onclick = () => exportPages($$('#rpHidden .pg'), 'A1_reporte_MCCEMS_' + slug(), 'png');
 $('#att2').onclick = async () => { if (await askConfirm('¿Iniciar tu segundo intento oficial? El tablero se reinicia; se conservará tu mejor calificación.')) { Object.assign(A, fresh(), { att: 2, mode: 'oficial' }); save(); renderDeck(); scrollTo({ top: 0, behavior: 'smooth' }); } };
 $('#practice').onclick = async () => { if (await askConfirm('¿Reiniciar el tablero en modo práctica? Tu calificación oficial no cambia.')) { Object.assign(A, fresh(), { mode: 'practica' }); save(); renderDeck(); scrollTo({ top: 0, behavior: 'smooth' }); } };
 
