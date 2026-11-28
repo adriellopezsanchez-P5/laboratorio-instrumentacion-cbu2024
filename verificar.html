@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Verificar constancia A1 · Laboratorio de Instrumentación CBU 2024</title>
+<title>Verificar diploma · Laboratorio de Instrumentación CBU 2024</title>
 <link rel="icon" href="assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -14,14 +14,15 @@
 <main class="wrap" style="max-width:620px">
   <section class="card main">
     <div class="kicker">Herramienta del instructor</div>
-    <h1 style="font-size:30px"><span class="grad">Verificar constancia A1</span></h1>
+    <h1 style="font-size:30px"><span class="grad">Verificar diploma</span></h1>
     <p class="lead">Escribe los datos tal como aparecen en la constancia. Si el código coincide, la calificación no fue modificada.</p>
-    <div class="field" style="margin-top:16px"><label>Nombre del docente</label><input id="vN"></div>
+    <div class="field" style="margin-top:16px"><label>Actividad</label><select id="vA"><option value="A1">A1 · Bóveda del MCCEMS (de 25)</option><option value="A2">A2 · Secuencia didáctica (de 50)</option><option value="A3">A3 · Reflexión final (de 25)</option></select></div>
+    <div class="field"><label>Nombre del docente</label><input id="vN"></div>
     <div class="grid2" style="gap:12px">
-      <div class="field"><label>Calificación (mejor intento)</label><input id="vC" type="number" step="0.1" min="0" max="25"></div>
-      <div class="field"><label>Fecha del intento (AAAA-MM-DD)</label><input id="vF" placeholder="2026-12-01"></div>
+      <div class="field"><label>Calificación</label><input id="vC" type="number" step="0.1" min="0" max="50"></div>
+      <div class="field"><label>Fecha del diploma (AAAA-MM-DD)</label><input id="vF" placeholder="2026-12-01"></div>
     </div>
-    <div class="field"><label>Código de la constancia</label><input id="vK" placeholder="XXXX-XXX" style="font-family:var(--fm);letter-spacing:2px;text-transform:uppercase"></div>
+    <div class="field"><label>Código de verificación</label><input id="vK" placeholder="XXXX-XXX" style="font-family:var(--fm);letter-spacing:2px;text-transform:uppercase"></div>
     <button class="btn" id="go">🔐 Verificar</button>
     <div class="fb" id="res"></div>
   </section>
@@ -29,10 +30,10 @@
 <script src="assets/lab.js"></script>
 <script>
 $('#go').onclick = () => {
-  const k = verifCode($('#vN').value, +$('#vC').value, $('#vF').value.trim());
+  const k = verifCode($('#vN').value, +$('#vC').value, $('#vF').value.trim(), $('#vA').value);
   const ok = k === $('#vK').value.trim().toUpperCase();
   const r = $('#res'); r.className = 'fb show ' + (ok ? 'ok' : 'bad');
-  r.innerHTML = ok ? '✅ <b>Constancia válida.</b> Los datos coinciden con el código.' : `❌ <b>No coincide.</b> Revisa que el nombre, la calificación y la fecha estén escritos exactamente como en la constancia.`;
+  r.innerHTML = ok ? '✅ <b>Diploma válido.</b> Los datos coinciden con el código.' : `❌ <b>No coincide.</b> Revisa que el nombre, la calificación y la fecha estén escritos exactamente como en el diploma.`;
 };
 </script>
 </body>

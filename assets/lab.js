@@ -13,8 +13,8 @@ const CONFIG = {
 };
 
 /* Código de verificación de la constancia A1 (FNV-1a). El instructor puede comprobarlo en verificar.html */
-function verifCode(nombre, cal, fecha) {
-  const s = [String(nombre || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), Number(cal).toFixed(1), fecha, CONFIG.sal].join('|');
+function verifCode(nombre, cal, fecha, act = 'A1') {
+  const s = [String(nombre || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), Number(cal).toFixed(1), fecha, CONFIG.sal].join('|') + (act === 'A1' ? '' : '|' + act);
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
   const x = h.toString(36).toUpperCase().padStart(7, '0');
@@ -226,3 +226,20 @@ const NOTA_CGA = 'Los programas de estudio y las planeaciones didácticas 2026 d
 })();
 
 function fechaHoy() { return new Date().toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' }); }
+
+/* ---------- Fecha local AAAA-MM-DD ---------- */
+function hoyISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+/* ---------- Diploma (hoja horizontal 1100×850) ---------- */
+function diplomaHTML({ act, titulo, why, score, max, code, fecha }) {
+  const u = Store.get().user || {};
+  const f = new Date((fecha || hoyISO()) + 'T12:00:00').toLocaleDateString('es-MX', { dateStyle: 'long' });
+  return `<div class="pg land"><div class="dp"><div class="bar"></div><div class="in">
+    <div class="org">${esc(CONFIG.curso)} · ${esc(CONFIG.asignaturas)}</div>
+    <div class="ttl">Reconocimiento de cumplimiento</div><div class="sub">${esc(act)} · ${esc(titulo)}</div>
+    <div class="to">Se otorga a</div><div class="nm">${esc(u.nombre || '')}</div><div class="meta">${esc(u.plantel || '')} · ${esc(u.asig || '')}</div>
+    <div class="why">${why}</div>
+    <div class="foot"><div class="code">CÓDIGO DE VERIFICACIÓN<b>${code}</b>${f}</div>
+      <div class="seal"><div><span><b>${score}</b><small>DE ${max} PTS</small></span></div></div>
+      <div class="sig"><i></i>${esc(CONFIG.instructor)}<br>Instructor del curso</div></div>
+  </div></div></div>`;
+}

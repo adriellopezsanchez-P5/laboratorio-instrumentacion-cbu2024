@@ -63,6 +63,8 @@
 .lk button.on{background:var(--lc);border-color:var(--lc);color:#06101f}.lk button.on b{color:#06101f}
 @media (max-width:520px){.lk{grid-template-columns:repeat(5,1fr)}.lk button{font-size:10px}}
 #capHidden{position:fixed;left:-14000px;top:0}
+.dipPv{position:relative;border-radius:10px;overflow:hidden;margin-top:14px;box-shadow:0 20px 50px rgba(0,0,0,.45);background:#fff}
+.dipPv>.pg{transform-origin:top left;position:absolute;top:0;left:0}
 .ev{width:900px;background:#fff;color:#111827;font-family:Inter,Arial,sans-serif;padding:34px 38px 30px}
 .ev .eh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1E1B4B;padding-bottom:10px;margin-bottom:16px}
 .ev .eh .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;color:#6B7280}
@@ -113,21 +115,22 @@ input[type=range]{width:100%;accent-color:var(--coral)}
       <div class="card">
         <div class="kicker">Antes de entregar</div>
         <h2>✅ Revisa tu bitácora con la lista de cotejo</h2>
-        <p class="lead">Valora cada criterio en una escala de <b>4 (totalmente sí)</b> a <b>0 (totalmente no)</b>. Las pistas en gris son sugerencias automáticas.</p>
+        <p class="lead">Valora cada criterio en una escala de <b>4 (totalmente sí)</b> a <b>0 (totalmente no)</b>. Tu autoevaluación es la calificación de esta actividad: al valorar los 6 criterios se generan tu diploma y tu retroalimentación.</p>
         <div class="cot" id="cot" style="margin-top:10px"></div>
-        <div class="row" style="justify-content:space-between;margin-top:12px"><span>Mi autoevaluación: <span class="tot" id="tot">0</span> / 25</span><span class="cite">La calificación final la asigna tu instructor.</span></div>
+        <div class="row" style="justify-content:space-between;margin-top:12px"><span>Mi autoevaluación: <span class="tot" id="tot">0</span> / 25</span><span class="cite" id="lkInfo"></span></div>
       </div>
     </div>
 
     <div class="preview">
       <div class="poster" id="poster"></div>
+      <div class="dipPv" id="dipPv"></div>
       <div class="row" style="margin-top:12px">
         <button class="btn" id="dlPng">🖼️ Evidencia completa (PNG)</button>
         <button class="btn alt" id="dlPdf">📄 PDF</button>
         <button class="btn alt" id="dlDoc">📝 Word</button>
         <button class="btn alt sm" id="clear">🧹 Borrar</button>
       </div>
-      <p class="cite">La <b>evidencia completa</b> incluye tu bitácora y tu autoevaluación con la calificación. Súbela a la tarea <b>A3</b> de Teams.</p>
+      <p class="cite">La <b>evidencia completa</b> incluye tu diploma, tu bitácora y tu autoevaluación con retroalimentación. Súbela a la tarea <b>A3</b> de Teams.</p>
     </div>
   </div>
 
@@ -171,16 +174,42 @@ function render() {
     </div>
     <div class="pfoot"><div class="thermo">Preparación para 2027A <div class="tb"><i style="width:${(B.niv || 6) * 10}%"></i></div> <b>${B.niv || 6}/10</b></div>${L('pal') ? `<span class="word">✨ ${esc(B.pal)}</span>` : ''}<span>${esc(CONFIG.curso)} · ${new Date().toLocaleDateString('es-MX', { dateStyle: 'long' })}</span></div>`;
   $$('.count').forEach(c => { const n = L(c.dataset.c), m = +c.dataset.min; c.textContent = n >= m ? `✔ ${n} caracteres` : `${n} / ${m} caracteres sugeridos`; c.classList.toggle('ok', n >= m); });
-  $('#cot').innerHTML = COT.map(([t, p, f], i) => `<div class="ci"><div class="top2"><div class="tx">${t}<div class="hint">${f() ? '💡 Tu texto parece cumplirlo' : '💡 Aún parece incompleto'}</div></div><div class="pt">${(Math.round(ptsOf(i) * 10) / 10)} / ${p}</div></div>
+  $('#cot').innerHTML = COT.map(([t, p, f], i) => `<div class="ci"><div class="top2"><div class="tx">${t}</div><div class="pt">${(Math.round(ptsOf(i) * 10) / 10)} / ${p}</div></div>
      <div class="lk">${LK.map(([v, n, c]) => `<button class="${B.lk[i] === v ? 'on' : ''}" style="--lc:${c}" data-lk="${i}" data-v="${v}"><b>${v}</b>${n}</button>`).join('')}</div></div>`).join('');
   $('#tot').textContent = total();
+  const dp = $('#dipPv'); dp.innerHTML = diplomaA3(); const kk = dp.clientWidth / 1100; dp.style.height = 850 * kk + 'px'; dp.firstElementChild.style.transform = `scale(${kk})`;
+  const n = Object.keys(B.lk).length; $('#lkInfo').textContent = n < 6 ? `Has valorado ${n} de 6 criterios.` : '¡Listo! Tu diploma y tu retroalimentación ya están en tu evidencia.';
 }
 document.addEventListener('input', e => { const f = e.target.dataset.f; if (f) { B[f] = f === 'niv' ? +e.target.value : e.target.value; save(); render(); } });
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-lk]'); if (b) { B.lk[b.dataset.lk] = +b.dataset.v; save(); render(); return; }
+  const b = e.target.closest('[data-lk]'); if (b) { B.lk[b.dataset.lk] = +b.dataset.v; B.lkF = hoyISO(); save(); render(); return; }
   const s = e.target.closest('.starters button'); if (s) { const k = s.parentElement.dataset.for, ta = $(`[data-f="${k}"]`); ta.value = (ta.value ? ta.value.trimEnd() + (ta.value.trim().endsWith('.') ? ' ' : '. ') : '') + s.textContent.replace('…', ' '); ta.focus(); B[k] = ta.value; save(); render(); }
 });
 $('#clear').onclick = async () => { if (await askConfirm('¿Borrar tu bitácora?')) { B = { niv: 6, lk: {} }; save(); $$('[data-f]').forEach(el => el.value = el.dataset.f === 'niv' ? 6 : ''); render(); } };
+const FB3 = [
+  ['Reconoces con claridad lo que aprendiste en los cursos de instrumentación.', 'Puedes enriquecer tu reflexión nombrando uno o dos aprendizajes concretos del curso.'],
+  ['Describes cambios concretos en tu práctica: eso convierte el aprendizaje en acción.', 'Una idea: describe un cambio puntual que ya aplicaste o aplicarás en tu siguiente clase.'],
+  ['Explicas con argumentos cómo tus cambios benefician a tus estudiantes.', 'Puedes fortalecer tu argumento con un ejemplo de cómo responderían tus estudiantes.'],
+  ['Identificas con honestidad lo que quieres fortalecer: es la base de la mejora continua.', 'Nombrar un aspecto a fortalecer te ayudará a enfocar tu desarrollo profesional.'],
+  ['Tu compromiso es específico y verificable: sabrás cuándo lo has logrado.', 'Puedes hacer tu compromiso más verificable agregando una fecha o una evidencia de avance.'],
+  ['Tus ideas son claras y coherentes, y reflejan una actitud reflexiva.', 'Releer tu bitácora en voz alta te ayudará a darle aún más claridad.']
+];
+const GEN3 = [[22, 'Reflexión sobresaliente', 'Tu bitácora muestra una práctica docente reflexiva y con rumbo claro hacia la implementación del CBU 2024 en 2027A.'],
+  [18, 'Muy buena reflexión', 'Tu bitácora reúne aprendizajes, cambios y compromisos bien planteados. Tienes un rumbo claro para 2027A.'],
+  [13, 'Buena reflexión', 'Ya identificaste lo esencial de tu proceso. Retoma las ideas de abajo para profundizar tu reflexión y tu compromiso.'],
+  [0, 'Un primer paso valioso', 'Reflexionar sobre la propia práctica es el inicio de toda mejora. Las ideas de abajo te ayudarán a seguir construyendo tu bitácora.']];
+function retroA3() {
+  if (Object.keys(B.lk).length < 6) return '';
+  const g = GEN3.find(x => total() >= x[0]);
+  return `<div style="margin-top:14px;border:2px solid #1E1B4B;border-radius:10px;padding:12px 14px;background:#F5F3FF"><b style="font-family:'Space Grotesk',Arial,sans-serif;color:#1E1B4B;font-size:16px">Retroalimentación · ${g[1]}</b><div style="font-size:12.5px;margin:4px 0 8px">${g[2]}</div>
+    ${COT.map((c, i) => `<div style="font-size:12px;margin:3px 0">${B.lk[i] >= 3 ? '⭐ <b>Fortaleza:</b> ' + FB3[i][0] : '🌱 <b>Para seguir creciendo:</b> ' + FB3[i][1]}</div>`).join('')}</div>`;
+}
+function diplomaA3() {
+  const done = Object.keys(B.lk).length === 6, T = total(), f = B.lkF || hoyISO(), u = Store.get().user || {};
+  return diplomaHTML({ act: 'Actividad 3', titulo: 'Reflexión final sobre mi práctica docente', score: done ? T : '—', max: 25, fecha: f,
+    code: done ? verifCode(u.nombre, T, f, 'A3') : '— — —',
+    why: done ? `por elaborar su <b>bitácora de reflexión sobre la práctica docente</b>, identificando aprendizajes, cambios y un compromiso de mejora para la implementación del CBU 2024, con una calificación de <b>${T} de 25 puntos</b>.` : 'Valora los 6 criterios de la lista de cotejo para generar tu diploma.' });
+}
 function evidence() {
   const u = Store.get().user || {}, T = total();
   $('#capHidden').innerHTML = `<div class="ev"><div class="eh"><div><div class="k">EVIDENCIA · ACTIVIDAD 3 · REFLEXIÓN FINAL</div><h2>${esc(u.nombre || '')}</h2><div style="font-size:12.5px;color:#4B5563">${esc(u.plantel || '')} · ${esc(u.asig || '')} · ${fechaHoy()}</div></div>
@@ -188,9 +217,10 @@ function evidence() {
     <div class="poster">${$('#poster').innerHTML}</div>
     <table><tr><th>Criterio</th><th style="width:60px">Valor</th><th style="width:150px">Mi valoración</th><th style="width:70px">Puntos</th></tr>
     ${COT.map((c, i) => { const L0 = LK.find(x => x[0] === B.lk[i]); return `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${L0 ? `<span class="pill2" style="background:${L0[2]}">${L0[0]} · ${L0[1]}</span>` : '—'}</td><td><b>${Math.round(ptsOf(i) * 10) / 10}</b></td></tr>`; }).join('')}
-    <tr><td colspan="3" style="text-align:right"><b>Total</b></td><td><b>${T} / 25</b></td></tr></table>
-    <div class="note">Escala: 4 Totalmente sí · 3 Sí · 2 Parcialmente · 1 Poco · 0 Totalmente no. Puntos = valor del criterio × valoración ÷ 4. La calificación final la asigna el instructor. · ${esc(CONFIG.curso)}</div></div>`;
-  return [$('#capHidden .ev')];
+    <tr><td colspan="3" style="text-align:right"><b>Total</b></td><td><b>${T} / 25</b></td></tr></table>${retroA3()}
+    <div class="note">Escala: 4 Totalmente sí · 3 Sí · 2 Parcialmente · 1 Poco · 0 Totalmente no. Puntos = valor del criterio × valoración ÷ 4. · ${esc(CONFIG.curso)}</div></div>`;
+  $('#capHidden').insertAdjacentHTML('afterbegin', diplomaA3());
+  return $$('#capHidden .pg, #capHidden .ev');
 }
 $('#dlPng').onclick = () => exportPages(evidence(), 'A3_evidencia_reflexion_' + slug(), 'png');
 $('#dlPdf').onclick = () => exportPages(evidence(), 'A3_evidencia_reflexion_' + slug(), 'pdf');

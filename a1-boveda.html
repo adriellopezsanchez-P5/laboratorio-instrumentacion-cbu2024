@@ -393,15 +393,15 @@ function showFinal() {
 }
 const NIVELES = [
   { min: 23, n: 'Dominio sobresaliente', c: '#059669', bg: '#ECFDF5', t: 'Demuestras un dominio sobresaliente del MCCEMS – Modelo 2025: identificas su fundamento normativo, sus elementos curriculares, la evaluación formativa y el Currículum ampliado. Estás en condiciones de acompañar a tus colegas en la implementación. Siguiente paso: lleva estos elementos a tu secuencia didáctica (A2), cuidando la articulación entre propósito formativo, metodología activa y evaluación.' },
-  { min: 19, n: 'Dominio sólido', c: '#2563EB', bg: '#EFF6FF', t: 'Tienes una comprensión sólida del modelo: las bases están y los errores se concentran en aspectos puntuales. Repasa las tarjetas señaladas abajo y relaciónalas con tu planeación didáctica antes de diseñar tu secuencia; así llegarás a la implementación con mayor seguridad.' },
-  { min: 15, n: 'Dominio en desarrollo', c: '#D97706', bg: '#FFFBEB', t: 'Reconoces los elementos generales del modelo, pero hay conceptos que conviene reforzar, en especial los que fallaste más de una vez. Relee las explicaciones de las tarjetas señaladas y revisa el Modelo Educativo 2025 (elementos curriculares y evaluación formativa). Si lo necesitas, aprovecha tu segundo intento oficial.' },
-  { min: 0, n: 'Dominio inicial', c: '#DC2626', bg: '#FEF2F2', t: 'Tu resultado indica que el modelo todavía es nuevo para ti, algo normal en esta etapa de transición. Antes de tu segundo intento, revisa con calma las explicaciones de cada bloque y la presentación de la sesión 1, enfocándote en meta educativa, propósitos formativos, transversalidad, evaluación formativa y Currículum ampliado. Comenta tus dudas con tu instructor.' }
+  { min: 19, n: 'Dominio sólido', c: '#2563EB', bg: '#EFF6FF', t: 'Tienes una comprensión sólida del modelo: las bases están firmes y solo quedan aspectos puntuales por profundizar. Repasa las tarjetas señaladas abajo y relaciónalas con tu planeación didáctica antes de diseñar tu secuencia; así llegarás a la implementación con mayor seguridad.' },
+  { min: 15, n: 'Dominio en consolidación', c: '#D97706', bg: '#FFFBEB', t: 'Reconoces los elementos generales del modelo y tienes una buena base para seguir profundizando, en especial en las tarjetas señaladas abajo. Relee las explicaciones de las tarjetas señaladas y revisa el Modelo Educativo 2025 (elementos curriculares y evaluación formativa). Si lo necesitas, aprovecha tu segundo intento oficial.' },
+  { min: 0, n: 'Dominio en construcción', c: '#7C3AED', bg: '#F5F3FF', t: 'Ya diste el primer paso para apropiarte del modelo, algo muy valioso en esta etapa de transición. Si deseas mejorar tu resultado, aprovecha tu segundo intento oficial: revisa con calma las explicaciones de cada bloque, en especial meta educativa, propósitos formativos, transversalidad, evaluación formativa y Currículum ampliado.' }
 ];
 function buildReport(u, B, last, code) {
   if (B == null || !last) return;
   const C = last.c || A.cards, lv = NIVELES.find(x => B >= x.min), pct = Math.round(B / 25 * 100);
   const fecha = new Date(last.f + 'T12:00:00').toLocaleDateString('es-MX', { dateStyle: 'long' });
-  const res = t => { const c = C[t.id] || {}; if (c.r) return ['#8B5CF6', 'Restaurada con comodín']; if (!c.d) return ['#9CA3AF', 'Sin resolver']; return c.w === 0 ? ['#10B981', 'Acierto al primer intento'] : c.w === 1 ? ['#F59E0B', 'Acierto al segundo intento'] : ['#EF4444', `Acierto tras ${c.w} errores`]; };
+  const res = t => { const c = C[t.id] || {}; if (c.r) return ['#8B5CF6', 'Restaurada con comodín']; if (!c.d) return ['#9CA3AF', 'Sin resolver']; return c.w === 0 ? ['#10B981', 'Acierto al primer intento'] : c.w === 1 ? ['#38BDF8', 'Acierto al segundo intento'] : ['#F59E0B', `Acierto tras ${c.w + 1} intentos`]; };
   const rev = TARJETAS.filter(t => (C[t.id]?.w || 0) > 0);
   const p1 = `<div class="pg land"><div class="dp"><div class="bar"></div><div class="in">
       <div class="org">${esc(CONFIG.curso)} · ${esc(CONFIG.asignaturas)}</div>
@@ -422,7 +422,7 @@ function buildReport(u, B, last, code) {
       <table><tr><th style="width:34px">#</th><th>Tarjeta</th><th style="width:190px">Resultado</th><th style="width:44px">Pts</th></tr>
         ${TARJETAS.map(t => { const [col, tx] = res(t); return `<tr><td>${t.id}</td><td>${esc(t.t)}</td><td><span class="dot" style="background:${col}"></span>${tx}</td><td><b>${C[t.id]?.p ?? 0}</b></td></tr>`; }).join('')}</table>
       <div class="fbk" style="background:${lv.bg};border-color:${lv.c}"><b class="t" style="color:${lv.c}">Retroalimentación general · ${lv.n}</b>${lv.t}
-        ${rev.length ? `<div class="rev"><b>Para repasar:</b> ${rev.map(t => esc(t.t)).join(' · ')}.</div>` : '<div class="rev"><b>¡Sin errores!</b> Respondiste todas las tarjetas al primer intento.</div>'}</div>
+        ${rev.length ? `<div class="rev"><b>Para profundizar:</b> ${rev.map(t => esc(t.t)).join(' · ')}.</div>` : '<div class="rev"><b>¡Excelente!</b> Respondiste todas las tarjetas al primer intento.</div>'}</div>
       <div class="pfoot"><span>Código ${code}</span><span>${esc(CONFIG.curso)}</span></div></div>`;
   $('#rpHidden').innerHTML = p1 + p2;
   [[p1, '#pv1', 1100, 850], [p2, '#pv2', 850, 1100]].forEach(([h, sel, w, hh]) => {
