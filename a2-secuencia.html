@@ -4,56 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A2 · Taller de secuencia didáctica · Laboratorio de Instrumentación CBU 2024</title>
+<link rel="icon" href="assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lab.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <style>
-:root{--c:#B45309;--cl:#FCF1E3}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;color:var(--muted)}
-.tabs button.on{background:var(--c);border-color:var(--c);color:#fff}
+:root{--c:#8B5CF6;--c2:#38BDF8}
+.stage{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+@media (max-width:900px){.stage{grid-template-columns:1fr}}
+.stage .vis{position:relative;border-radius:20px;aspect-ratio:4/3;background:radial-gradient(circle at 50% 45%,rgba(139,92,246,.2),transparent 65%)}
+.stage .vis img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:float 7s ease-in-out infinite}
+.stage .tag{position:absolute;left:14px;top:14px;font-family:var(--fm);font-size:11px;letter-spacing:1.4px;color:var(--violet);background:rgba(6,10,20,.7);border:1px solid var(--line2);padding:5px 10px;border-radius:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:6px;width:fit-content}
+.tabs button{border:0;background:transparent;border-radius:11px;padding:9px 16px;font-family:var(--fm);font-size:12.5px;font-weight:600;letter-spacing:.5px;color:var(--ink2)}
+.tabs button.on{background:linear-gradient(90deg,var(--violet),#A78BFA);color:#fff;box-shadow:0 0 18px rgba(139,92,246,.45)}
 .pane{display:none}.pane.on{display:block;animation:fade .3s}
-.claves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.claves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 @media (max-width:820px){.claves{grid-template-columns:1fr}}
-.clave{background:#FFF7DD;border:1.5px solid #F0D27A;border-radius:12px;padding:10px 12px;font-size:13.5px}
-.lab{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-@media (max-width:980px){.lab{grid-template-columns:1fr}}
-.preview{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;border-radius:14px}
-@media (max-width:980px){.preview{position:static;max-height:none}}
-.fs{border:1.5px solid var(--line);border-radius:14px;padding:14px 14px 4px;margin-bottom:14px;background:#fff}
-.fs legend{font-weight:800;color:var(--c);padding:0 6px;font-size:14.5px}
-.mom{border-left:5px solid var(--c);background:var(--cl);border-radius:12px;padding:10px 12px 2px;margin-bottom:10px}
-.mom h4{margin:0 0 6px;font-size:14px}
-.time{display:flex;gap:6px;align-items:center;margin:6px 0 12px;flex-wrap:wrap}
-.tbar{display:flex;height:14px;border-radius:8px;overflow:hidden;background:var(--line);flex:1;min-width:160px}
+.clave{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.35);border-radius:14px;padding:11px 13px;font-size:13.5px;color:var(--ink2)}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media (max-width:1000px){.lab{grid-template-columns:1fr}}
+.preview{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;border-radius:14px}
+@media (max-width:1000px){.preview{position:static;max-height:none}}
+.preview .ptag{font-family:var(--fm);font-size:11px;letter-spacing:1.4px;color:var(--muted);margin:0 0 8px}
+.fs{border:1px solid var(--line);border-radius:18px;padding:16px 16px 4px;margin:0 0 14px;background:var(--panel)}
+.fs legend{font-family:var(--fh);font-weight:700;color:#fff;padding:0 8px;font-size:15px}
+.mom{border:1px solid var(--line);border-left:3px solid var(--k);background:rgba(255,255,255,.02);border-radius:14px;padding:12px 12px 2px;margin-bottom:12px}
+.mom h4{margin:0 0 4px;font-size:14px;font-family:var(--fm);letter-spacing:1px;color:var(--k)}
+.time{display:flex;gap:10px;align-items:center;margin:4px 0 14px;flex-wrap:wrap}
+.tbar{display:flex;height:10px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.07);flex:1;min-width:160px}
 .tbar i{display:block;height:100%}
-.chk{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 12px}
-.chk label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--ink)}
-.rub{display:grid;gap:8px}
-.rb{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
-.rb .h{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:14px}
-.rb ul{margin:6px 0 0;padding-left:0;list-style:none;font-size:13px}
-.rb li{margin:2px 0}
-.rb.ok{border-color:var(--ok);background:#F2FAF5}
-.lvl{font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
-.lvl.e{background:#DCFCE7;color:#166534}.lvl.s{background:#E0F2FE;color:#075985}.lvl.b{background:#FEF3C7;color:#92400E}.lvl.i{background:#FEE2E2;color:#991B1B}
+.chk{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 14px}
+.chk label{display:flex;gap:7px;align-items:center;font-size:14px;color:var(--ink2)}
+.chk input{accent-color:var(--violet);width:16px;height:16px}
+.rub{display:grid;gap:9px}
+.rb{border:1px solid var(--line2);border-radius:14px;padding:11px 13px;background:rgba(255,255,255,.02)}
+.rb .h{display:flex;justify-content:space-between;gap:8px;font-family:var(--fh);font-weight:600;font-size:14.5px;color:#fff}
+.rb ul{margin:6px 0 0;padding-left:0;list-style:none;font-size:13px;color:var(--ink2)}
+.rb li{margin:3px 0}
+.rb.ok{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.06)}
+.lvl{font-family:var(--fm);font-size:11px;font-weight:700;border-radius:8px;padding:2px 9px;white-space:nowrap;border:1px solid}
+.lvl.e{color:#6EE7B7;border-color:rgba(52,211,153,.5)}.lvl.s{color:#7DD3FC;border-color:rgba(56,189,248,.5)}.lvl.b{color:#FCD34D;border-color:rgba(245,158,11,.5)}.lvl.i{color:#FDA4AF;border-color:rgba(244,63,94,.5)}
 </style>
 </head>
 <body>
 <main class="wrap">
 
   <section class="card main">
-    <div class="kicker">Actividad 2 · 50% · Diseño de una secuencia didáctica integradora</div>
-    <h1>🧩 Taller de secuencia didáctica</h1>
+   <div class="stage"><div>
+    <div class="kicker">Estación 02 · Actividad 2 · 50%</div>
+    <h1><span class="grad">Taller de secuencia didáctica</span></h1>
     <p class="lead">Organiza una experiencia de aprendizaje que articule los elementos curriculares del módulo con una <b>metodología activa</b>, actividades de <b>inicio, desarrollo y cierre</b>, un <b>producto</b> y un <b>instrumento de evaluación</b>. Primero observa un ejemplo resuelto con un tema distinto a tu asignatura; después construye la tuya en el lienzo.</p>
     <div class="task"><span class="ico">📌</span><div><b>Tu entrega:</b> la secuencia de <b>un tema</b> de la planeación didáctica de <b>Desarrollo personal y emocional</b> o de <b>Liderazgo</b>. Los datos del programa (módulo, propósito, meta educativa y propósitos formativos) los tomas de las capturas que se mostraron en la sesión. Descárgala en Word y súbela a la tarea A2 de Teams.</div></div>
+   </div><div class="vis"><span class="tag">STATION 02 · DESIGN TABLE</span><img src="assets/img/station-a2.webp" alt="Mesa de diseño con plano holográfico de la secuencia"></div></div>
   </section>
 
   <div class="tabs noprint">
-    <button class="on" data-tab="p1">👀 1. Ejemplo resuelto</button>
-    <button data-tab="p2">✍️ 2. Mi lienzo</button>
-    <button data-tab="p3">📊 3. Autoevaluación y descarga</button>
+    <button class="on" data-tab="p1">01 · EJEMPLO</button>
+    <button data-tab="p2">02 · MI LIENZO</button>
+    <button data-tab="p3">03 · REVISIÓN Y DESCARGA</button>
   </div>
 
   <!-- ===== 1. EJEMPLO ===== -->
@@ -104,7 +114,7 @@
         </fieldset>
         <div class="row"><button class="btn" data-go="p3">📊 Revisar con la rúbrica ➜</button><button class="btn alt sm" id="clear">🧹 Borrar mi lienzo</button></div>
       </div>
-      <div class="preview"><div id="mySheet"></div></div>
+      <div class="preview"><p class="ptag">VISTA PREVIA EN VIVO · ASÍ SE VERÁ TU DOCUMENTO</p><div id="mySheet"></div></div>
     </div>
   </section>
 
@@ -132,7 +142,7 @@
   </section>
 
 </main>
-<footer class="ft">Laboratorio de Instrumentación CBU 2024 · Desarrollo personal y emocional · Liderazgo</footer>
+<footer class="ft">LAB·INSTRUMENTACIÓN // CBU 2024 // DESARROLLO PERSONAL Y EMOCIONAL · LIDERAZGO</footer>
 
 <script src="assets/lab.js"></script>
 <script src="assets/a2-ejemplos.js"></script>
@@ -140,7 +150,7 @@
 renderTop('a2');
 const user = askUser();
 const MOM = [['i', '🚪 INICIO', 'Recuperación de saberes previos; propósito y situación, pregunta o reto detonador.'], ['d', '🔧 DESARROLLO', 'Actividades centrales para explorar, analizar, resolver, crear o aplicar; acompañamiento docente y avances del producto.'], ['c', '🏁 CIERRE', 'Reflexión sobre lo aprendido, retroalimentación y conclusiones; verificación del logro de los propósitos.']];
-const COLORS = { i: '#0F766E', d: '#B45309', c: '#7C3AED' };
+const COLORS = { i: '#38BDF8', d: '#8B5CF6', c: '#FB7185' };
 
 /* ---------- Hoja (sirve para ejemplo y lienzo) ---------- */
 const v = (x, ph) => (x && String(x).trim()) ? nl2br(x) : `<span class="empty">${ph || 'Pendiente…'}</span>`;
@@ -196,7 +206,7 @@ $('#otro').onclick = () => { exI = (exI + 1 + Math.floor(Math.random() * (EJEMPL
 showEx();
 
 /* ---------- Lienzo ---------- */
-$('#moms').innerHTML = MOM.map(([k, n, h]) => `<div class="mom" style="border-left-color:${COLORS[k]}"><h4 style="color:${COLORS[k]}">${n}</h4><p class="cite" style="margin:0 0 8px">${h}</p>
+$('#moms').innerHTML = MOM.map(([k, n, h]) => `<div class="mom" style="--k:${COLORS[k]}"><h4>${n}</h4><p class="cite" style="margin:0 0 8px">${h}</p>
   <div class="field"><label>¿Qué hace el docente?</label><textarea data-f="${k}_doc"></textarea><div class="count" data-c="${k}_doc" data-min="40"></div></div>
   <div class="field"><label>¿Qué hacen los estudiantes?</label><textarea data-f="${k}_est"></textarea><div class="count" data-c="${k}_est" data-min="40"></div></div>
   <div class="grid2" style="gap:10px"><div class="field"><label>Recursos</label><input data-f="${k}_rec"></div><div class="field"><label>Minutos</label><input type="number" min="0" step="5" data-f="${k}_min"></div></div></div>`).join('');
@@ -210,7 +220,7 @@ function upd() {
   $('#mySheet').innerHTML = sheetHTML(D);
   const tot = +D.tiempo || 0, sum = ['i', 'd', 'c'].reduce((s, k) => s + (+D[k + '_min'] || 0), 0);
   const pill = $('#tSum'); pill.textContent = `${sum} / ${tot} min`;
-  pill.style.background = tot && sum === tot ? '#DCFCE7' : (sum > tot && tot ? '#FEE2E2' : ''); pill.style.color = tot && sum === tot ? '#166534' : (sum > tot && tot ? '#991B1B' : '');
+  pill.style.borderColor = tot && sum === tot ? 'var(--ok)' : (sum > tot && tot ? 'var(--bad)' : ''); pill.style.color = tot && sum === tot ? '#6EE7B7' : (sum > tot && tot ? '#FDA4AF' : '');
   $('#tBar').innerHTML = sum ? ['i', 'd', 'c'].map(k => `<i style="width:${(+D[k + '_min'] || 0) / Math.max(sum, tot) * 100}%;background:${COLORS[k]}" title="${k}"></i>`).join('') : '';
   $$('.count').forEach(c => { const n = (D[c.dataset.c] || '').trim().length, m = +c.dataset.min; c.textContent = n >= m ? `✔ ${n} caracteres` : `${n} / ${m} caracteres sugeridos`; c.classList.toggle('ok', n >= m); });
   renderRub();
@@ -246,7 +256,7 @@ $$('.tabs button').forEach(b => b.onclick = () => tab(b.dataset.tab));
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) tab(g.dataset.go); });
 $('#dlDoc').onclick = () => downloadDoc(sheetHTML(D), 'A2_secuencia_didactica_' + slug(), 'A2. Diseño de una secuencia didáctica integradora');
 $('#dlPng').onclick = () => { tab('p2'); setTimeout(() => snap($('#mySheet .sheet'), 'A2_secuencia_didactica_' + slug()), 350); };
-$('#print').onclick = () => { const w = window.open('', '_blank'); w.document.write(`<html><head><title>A2 secuencia</title><link rel="stylesheet" href="assets/lab.css"></head><body style="padding:20px">${sheetHTML(D)}<script>setTimeout(()=>print(),600)<\/script></body></html>`); w.document.close(); };
+$('#print').onclick = () => { const w = window.open('', '_blank'); w.document.write(`<html><head><title>A2 secuencia</title><link rel="stylesheet" href="assets/lab.css"></head><body style="padding:20px;background:#fff">${sheetHTML(D)}<script>setTimeout(()=>print(),600)<\/script></body></html>`); w.document.close(); };
 upd();
 </script>
 </body>

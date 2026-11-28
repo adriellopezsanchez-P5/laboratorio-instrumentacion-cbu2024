@@ -1,215 +1,234 @@
-/* A1 · Bóveda del MCCEMS — contenido de las tarjetas de estudio
-   Fuente: SEP-SEMS-COSFAC (2025). Marco Curricular Común de la Educación Media Superior. Modelo Educativo 2025,
-   y presentaciones del Curso de instrumentación CBU 2024 (Día 1 y Día 2).
-   Para editar: cada tarjeta tiene explicación (ex), pregunta (q), opciones (op, la primera es la correcta; se barajan al mostrar)
-   y retroalimentación (fb). */
+/* A1 · Bóveda del MCCEMS — 25 tarjetas (una por pregunta del cuestionario oficial A1, 1 punto c/u)
+   Explicaciones basadas en: SEP-SEMS-COSFAC (2025). Marco Curricular Común de la Educación Media Superior.
+   Modelo Educativo 2025; presentaciones del Curso de instrumentación CBU 2024 (Día 1 y Día 2).
+   Formato: ex = explicación (HTML), q = pregunta, op = opciones (la PRIMERA es la correcta; se barajan), fb = retroalimentación. */
 
 const BLOQUES = [
-  { id: 'b1', n: 'Fundamentos del MCCEMS', ico: '🏛️', c: '#0F766E', cl: '#E6F4F1' },
-  { id: 'b2', n: 'Elementos curriculares', ico: '🧩', c: '#1D4ED8', cl: '#E8EFFC' },
-  { id: 'b3', n: 'Planeación y metodologías', ico: '🗺️', c: '#B45309', cl: '#FCF1E3' },
-  { id: 'b4', n: 'Evaluación formativa', ico: '📏', c: '#7C3AED', cl: '#F1EBFD' },
-  { id: 'b5', n: 'Currículum ampliado', ico: '🌱', c: '#BE185D', cl: '#FCE7F1' }
+  { id: 'b1', n: 'Fundamentos normativos', code: 'NORM', ico: '⚖️', c: '#38BDF8' },
+  { id: 'b2', n: 'Currículum y planeación', code: 'CURR', ico: '🧩', c: '#8B5CF6' },
+  { id: 'b3', n: 'Metodologías activas', code: 'METO', ico: '🚀', c: '#F59E0B' },
+  { id: 'b4', n: 'Evaluación del aprendizaje', code: 'EVAL', ico: '📊', c: '#34D399' },
+  { id: 'b5', n: 'Currículum ampliado', code: 'AMPL', ico: '🌱', c: '#FB7185' }
 ];
 
 const TARJETAS = [
-  /* ---------- B1 · Fundamentos ---------- */
-  { id: 1, b: 'b1', t: '¿Qué es el MCCEMS?',
-    ex: `<p>El <b>Marco Curricular Común de la Educación Media Superior (MCCEMS)</b> es <b>la propuesta educativa que regula, orienta y norma</b> la impartición de la EMS (artículo 5).</p>
-         <p>Tiene dos propósitos: <b>1)</b> contribuir a la formación integral de adolescencias, juventudes y personas adultas mediante el <b>Currículum fundamental</b>, el <b>Currículum ampliado</b> y el Currículum laboral; y <b>2)</b> establecer una <b>base académica común</b> que permita la portabilidad, revalidación y equivalencia de estudios.</p>
-         <p>💡 El Modelo 2025 reconoce a cada estudiante como <b>protagonista de su proceso formativo</b>.</p>`,
-    q: 'De acuerdo con el artículo 5, el MCCEMS es…',
-    op: ['La propuesta educativa que regula, orienta y norma la impartición de la EMS', 'Un programa de asignatura obligatorio, idéntico para todos los planteles', 'El reglamento interno de evaluación de cada institución', 'Un catálogo de actividades didácticas listas para el aula'],
-    fb: 'El MCCEMS es el marco que regula, orienta y norma la EMS; los programas y las planeaciones se construyen a partir de él.' },
+  /* ---------- NORM ---------- */
+  { id: 1, b: 'b1', t: 'El artículo 3.º constitucional',
+    ex: `<p>El artículo 3.º de la Constitución establece que <b>toda persona tiene derecho a la educación</b> y que el Estado la impartirá y garantizará desde la inicial hasta la superior.</p>
+         <p>La educación que imparte el Estado, además de <b>obligatoria</b>, será <b>universal, inclusiva, pública, gratuita y laica</b>.</p>
+         <p>💡 El Modelo 2025 retoma este principio: la educación como <b>derecho y bien común</b>, no como mercancía.</p>`,
+    q: 'De acuerdo con el artículo 3.º constitucional, ¿cuál es una característica de la educación que imparte el Estado?',
+    op: ['Es obligatoria, universal, inclusiva, pública, gratuita y laica.', 'Es opcional, selectiva, privada y confesional.', 'Es exclusivamente técnica y orientada al empleo.', 'Es homogénea y desvinculada de los contextos sociales.'],
+    fb: 'Obligatoria, universal, inclusiva, pública, gratuita y laica: los seis rasgos del artículo 3.º.' },
 
-  { id: 2, b: 'b1', t: 'La portabilidad de estudios',
-    ex: `<p>Gracias a la base común, el Modelo 2025 busca la <b>portabilidad</b>: la capacidad institucional de garantizar el <b>reconocimiento pleno, equitativo y oportuno</b> de los aprendizajes del estudiantado.</p>
-         <p>Se apoya en reconocer todas las trayectorias como legítimas y permite el <b>tránsito libre entre planteles</b> del Sistema Educativo Nacional mediante <b>simplificación administrativa, equivalencia y revalidación</b>.</p>
-         <p>💡 Pensemos en un estudiante que se muda de ciudad a mitad del bachillerato: la portabilidad evita que “pierda” lo que ya aprendió.</p>`,
-    q: 'En el Modelo 2025, la portabilidad de estudios se refiere a…',
-    op: ['Reconocer los aprendizajes para que el estudiantado transite entre planteles mediante equivalencia y revalidación', 'Llevar todo el material didáctico en formato digital', 'Que cualquier docente pueda impartir cualquier asignatura', 'Que el estudiantado elija libremente sus asignaturas cada semestre'],
-    fb: 'La portabilidad garantiza que las trayectorias se reconozcan al cambiar de plantel o servicio educativo.' },
+  { id: 2, b: 'b1', t: 'Agenda 2030 · Objetivo 4',
+    ex: `<p>La Agenda 2030 de la ONU tiene 17 Objetivos de Desarrollo Sostenible. El <b>Objetivo 4 (Educación de calidad)</b> plantea <b>garantizar una educación inclusiva y equitativa de calidad</b> y <b>promover oportunidades de aprendizaje permanente para todos</b>.</p>
+         <p>💡 Coincide con el enfoque del MCCEMS: inclusión, equidad y aprendizaje a lo largo de la vida.</p>`,
+    q: '¿Qué plantea el Objetivo 4 de la Agenda 2030?',
+    op: ['Garantizar una educación inclusiva y equitativa de calidad y promover oportunidades de aprendizaje permanente para todos.', 'Incrementar únicamente la matrícula universitaria.', 'Priorizar la formación laboral sobre cualquier otro aprendizaje.', 'Unificar los planes de estudio sin considerar la diversidad cultural.'],
+    fb: 'ODS 4: educación inclusiva, equitativa, de calidad y aprendizaje permanente.' },
 
-  { id: 3, b: 'b1', t: 'Un modelo que nace de un diagnóstico',
-    ex: `<p>La actualización 2025 surgió de un <b>diagnóstico realizado entre noviembre de 2024 y abril de 2025</b>, organizado en cinco fases: mapeo documental, encuestas a directivos, docentes y estudiantes, cuestionarios a autoridades estatales, mesas de trabajo y <b>Jornadas Nacionales</b> en los planteles.</p>
-         <p>Entre los hallazgos: complejidad de las progresiones, persistencia de la evaluación tradicional, dificultades para la transversalidad y <b>ausencia de experiencias sistemáticas de Formación Socioemocional</b>.</p>
-         <p>💡 Por eso los cambios buscan elementos curriculares <b>claros, simplificados y aplicables</b>.</p>`,
-    q: '¿Qué dio origen a los cambios del Modelo Educativo 2025?',
-    op: ['Un diagnóstico participativo con encuestas, mesas de trabajo y Jornadas Nacionales con docentes', 'Los resultados de una prueba internacional aplicada al estudiantado', 'La decisión aislada de cada universidad autónoma', 'La recomendación de un único organismo internacional'],
-    fb: 'El modelo se actualizó escuchando a la comunidad educativa: directivos, docentes, estudiantes y autoridades.' },
+  { id: 3, b: 'b1', t: 'La función del MCCEMS',
+    ex: `<p>El MCCEMS <b>regula, orienta y norma</b> la EMS. Es el <b>referente de los aprendizajes necesarios, comunes y diversos</b> que integran la oferta educativa de las distintas instituciones.</p>
+         <p>Asegura la homologación del Currículum fundamental y, al mismo tiempo, permite <b>diversificar contenidos</b> según los contextos regionales y locales. <b>No sustituye la autonomía didáctica</b> del docente.</p>`,
+    q: '¿Qué función cumple el MCCEMS en la Educación Media Superior?',
+    op: ['Servir como referente de aprendizajes mínimos, comunes y diversos para articular la oferta educativa.', 'Establecer un único modelo de gestión administrativa para todos los planteles.', 'Eliminar la diversidad de contenidos entre los subsistemas.', 'Sustituir la autonomía didáctica del personal docente.'],
+    fb: 'Es un referente común que articula la oferta educativa respetando la diversidad.' },
 
-  { id: 4, b: 'b1', t: 'El perfil de egreso',
-    ex: `<p>El <b>perfil de egreso</b> es el <b>horizonte formativo global</b> que se logra a lo largo de toda la trayectoria estudiantil.</p>
-         <p>Cambio clave: la noción de <i>aprendizaje de trayectoria</i> se sustituyó por el perfil de egreso, que <b>ya no se presenta fragmentado en metas</b>, sino en <b>nueve características</b> que reflejan la integralidad de los saberes de la EMS (actitud reflexiva, ciudadanía, bienestar, ciudadanía digital, salud integral, expresión, uso del conocimiento, valor estético…).</p>
-         <p>💡 Tu asignatura aporta al perfil <b>de manera integral</b>, no de forma directa ni aislada.</p>`,
-    q: 'En el Modelo 2025, el perfil de egreso…',
-    op: ['Se expresa en nueve características que reflejan la integralidad de los saberes de la EMS', 'Se divide en varias metas de aprendizaje por semestre', 'Lo define cada plantel de acuerdo con su contexto', 'Contempla únicamente conocimientos disciplinares'],
-    fb: 'Son nueve características compartidas por todo el Bachillerato Nacional.' },
+  { id: 4, b: 'b1', t: 'El propósito del MCCEMS',
+    ex: `<p>El Modelo 2025 del MCCEMS <b>contribuye a la formación integral</b> de adolescencias, juventudes y personas adultas mediante el Currículum fundamental y el Currículum ampliado.</p>
+         <p>Busca que el estudiantado <b>aplique sus saberes en distintos contextos</b>: personal, familiar, académico, comunitario, social y laboral.</p>
+         <p>💡 No se trata de uniformar la enseñanza ni de enfocarse solo en exámenes estandarizados.</p>`,
+    q: '¿Cuál es el propósito principal del MCCEMS?',
+    op: ['Contribuir a la formación integral del estudiantado y favorecer la aplicación de saberes en distintos contextos.', 'Incrementar el número de asignaturas por semestre.', 'Uniformar las estrategias de enseñanza en todos los grupos.', 'Priorizar exclusivamente los resultados de exámenes estandarizados.'],
+    fb: 'Formación integral y aplicación de saberes en contextos reales.' },
 
-  /* ---------- B2 · Elementos curriculares ---------- */
-  { id: 5, b: 'b2', t: 'De UAC a asignatura',
-    ex: `<p>El concepto de <b>Unidad de Aprendizaje Curricular (UAC)</b> cambió a <b>asignatura</b>, porque en la práctica muchos docentes seguían nombrándolas así.</p>
-         <p>Además, <b>se eliminó la distinción</b> entre <i>áreas de conocimiento</i> y <i>recursos sociocognitivos</i>: todas son asignaturas que aportan al <b>Currículum fundamental</b>.</p>
-         <p>💡 Una asignatura agrupa saberes de distintas disciplinas para favorecer la formación integral.</p>`,
-    q: '¿Qué cambió en el Modelo 2025 respecto a las UAC?',
-    op: ['Se denominan asignaturas y desaparece la distinción entre áreas de conocimiento y recursos sociocognitivos', 'Se convirtieron en módulos optativos que elige cada estudiante', 'Se dividieron en áreas de conocimiento y recursos socioemocionales', 'Se mantuvieron igual, solo cambió su número de horas'],
-    fb: 'UAC → asignatura, y todas forman parte por igual del Currículum fundamental.' },
+  { id: 5, b: 'b1', t: 'El acuerdo que creó el MCCEMS',
+    ex: `<p>La ruta normativa del MCCEMS en cuatro acuerdos secretariales:</p>
+         <p>📜 <b>17/08/22</b> → <b>establece y regula inicialmente</b> el MCCEMS.<br>📜 <b>09/08/23</b> y <b>09/05/24</b> → lo actualizan y regulan.<br>📜 <b>21/08/25</b> → establece el <b>Modelo 2025</b> y abroga los acuerdos 09/08/23 y 09/05/24.</p>
+         <p>💡 Truco: el primer acuerdo es del año <b>22</b>, el del Modelo 2025 es del <b>25</b>.</p>`,
+    q: '¿Qué acuerdo estableció y reguló inicialmente el MCCEMS?',
+    op: ['Acuerdo 17/08/22.', 'Acuerdo 09/08/23.', 'Acuerdo 09/05/24.', 'Acuerdo 21/08/25.'],
+    fb: 'El 17/08/22 fue el acuerdo de origen del MCCEMS.' },
 
-  { id: 6, b: 'b2', t: 'La meta educativa',
-    ex: `<p>Antes había varias <i>metas de aprendizaje</i> por semestre. Ahora se denominan <b>metas educativas</b> y se consolidan en <b>una sola por asignatura</b>, que expresa su <b>identidad</b>.</p>
-         <p>Las metas educativas son logros que el estudiantado alcanza <b>a una escala menor</b> que el perfil de egreso: dentro de una asignatura específica.</p>
-         <p>💡 En tu secuencia (A2) deberás transcribir la meta educativa y explicar cómo tus actividades contribuyen a ella.</p>`,
-    q: '¿Cuántas metas educativas tiene cada asignatura en el Modelo 2025?',
-    op: ['Una sola, que expresa la identidad de la asignatura', 'Una por cada propósito formativo', 'Tres, una por cada periodo de evaluación', 'Ninguna, porque se sustituyeron por el perfil de egreso'],
-    fb: 'Una meta educativa por asignatura: el “para qué” de la asignatura.' },
+  { id: 6, b: 'b1', t: 'El acuerdo del Modelo 2025',
+    ex: `<p>El <b>Acuerdo 21/08/25</b> establece el <b>Marco Curricular Común de la EMS, Modelo 2025</b>, y <b>abroga</b> (deja sin efecto) los acuerdos <b>09/08/23</b> y <b>09/05/24</b>.</p>
+         <p>Es el mismo acuerdo que contiene el <b>artículo 63</b> sobre la evaluación formativa.</p>
+         <p>💡 17/08/22 = origen · 21/08/25 = Modelo 2025.</p>`,
+    q: '¿Qué acuerdo estableció el Modelo 2025 y abrogó los acuerdos 09/08/23 y 09/05/24?',
+    op: ['Acuerdo 21/08/25.', 'Acuerdo 17/08/22.', 'Acuerdo 09/05/24.', 'Acuerdo 09/08/23.'],
+    fb: 'El 21/08/25 es el acuerdo vigente del Modelo 2025.' },
 
-  { id: 7, b: 'b2', t: 'El propósito formativo',
-    ex: `<p>La <i>progresión de aprendizaje</i> cambió a <b>propósito formativo</b>, porque no todas las asignaturas presentan una secuencia gradual.</p>
-         <p>Los propósitos formativos son los <b>alcances educativos</b>: describen los aprendizajes que se espera alcanzar. Se limitaron a <b>un máximo de ocho por semestre</b> para priorizar un aprendizaje profundo, reflexivo y crítico.</p>
-         <p>💡 Solo Pensamiento Matemático, Ciencias Naturales, Experimentales y Tecnología e Inglés conservan una noción de escalonamiento.</p>`,
-    q: 'Las antiguas progresiones de aprendizaje ahora se llaman…',
-    op: ['Propósitos formativos, con un máximo de ocho por semestre', 'Contenidos formativos, sin límite por semestre', 'Metas educativas, una por cada tema', 'Aprendizajes de trayectoria, organizados por parcial'],
-    fb: 'Progresión → propósito formativo (máximo ocho por semestre).' },
+  { id: 7, b: 'b1', t: 'Los recursos sociocognitivos',
+    ex: `<p>En el MCCEMS, los <b>recursos sociocognitivos</b> se identificaron como el centro del currículum porque atraviesan todos los aprendizajes: <b>Comunicación (Lengua y Comunicación), Pensamiento matemático, Conciencia histórica y Cultura digital</b>.</p>
+         <p>En el Modelo 2025 se <b>eliminó la distinción</b> entre áreas de conocimiento y recursos sociocognitivos: hoy todas son <b>asignaturas</b> del Currículum fundamental.</p>`,
+    q: '¿Cuál de los siguientes conjuntos corresponde a los recursos sociocognitivos que el documento identifica como centro del MCCEMS?',
+    op: ['Comunicación, pensamiento matemático, conciencia histórica y cultura digital.', 'Educación física, artes, orientación y tutoría.', 'Contabilidad, administración, derecho y economía.', 'Química, biología, física y geografía.'],
+    fb: 'Comunicación, pensamiento matemático, conciencia histórica y cultura digital.' },
 
-  { id: 8, b: 'b2', t: 'Los contenidos formativos',
-    ex: `<p>Las <i>categorías, subcategorías, conceptos centrales y conceptos transversales</i> se agruparon bajo una sola denominación: <b>contenidos formativos</b>.</p>
-         <p>Comprenden un <b>conjunto de capacidades, saberes y procesos</b> significativos, contextualizados y relacionados, que se vinculan con los <b>intereses, necesidades y realidades del estudiantado</b>.</p>
-         <p>💡 Relación: perfil de egreso → meta educativa → propósitos formativos → contenidos formativos.</p>`,
-    q: '¿Qué agrupan ahora los contenidos formativos?',
-    op: ['Las antiguas categorías, subcategorías, conceptos centrales y conceptos transversales', 'Las metas educativas de todos los semestres', 'Los instrumentos de evaluación de cada asignatura', 'Las actividades de inicio, desarrollo y cierre'],
-    fb: 'Los contenidos formativos simplifican cuatro elementos del modelo anterior.' },
+  /* ---------- CURR ---------- */
+  { id: 8, b: 'b2', t: 'De UAC a asignatura',
+    ex: `<p>En la actualización 2025, el término <b>Unidad de Aprendizaje Curricular (UAC)</b> cambió a <b>asignatura</b>, porque en la práctica así las seguían nombrando los docentes.</p>
+         <p>Otros cambios del mismo tipo: <i>metas de aprendizaje</i> → <b>meta educativa</b> (una por asignatura); <i>progresiones</i> → <b>propósitos formativos</b> (máximo ocho por semestre); categorías y conceptos → <b>contenidos formativos</b>.</p>`,
+    q: 'En la actualización del Modelo 2025, ¿qué término sustituyó a “Unidad de Aprendizaje Curricular (UAC)”?',
+    op: ['Asignatura.', 'Progresión.', 'Meta de aprendizaje.', 'Componente laboral.'],
+    fb: 'UAC → asignatura.' },
 
-  /* ---------- B3 · Planeación y metodologías ---------- */
-  { id: 9, b: 'b3', t: 'La transversalidad',
-    ex: `<p>La <b>transversalidad</b> es una estrategia para acceder al <b>conocimiento complejo</b> mediante el <b>cruce de los propósitos y contenidos formativos</b> de todas las asignaturas, para que los aprendizajes se interconecten de manera significativa.</p>
-         <p>Se sustenta en dos pilares: es una <b>estrategia de enseñanza</b> (entrelaza temas comunes) y un <b>factor estructurador del currículum</b> (saberes integrados y contextualizados).</p>
-         <p>💡 No es un ejercicio abstracto: surge de problemáticas de la vida cotidiana.</p>`,
-    q: 'En el Modelo 2025, la transversalidad se concibe como…',
-    op: ['Una estrategia para acceder al conocimiento complejo cruzando propósitos y contenidos formativos de las asignaturas', 'Un tema adicional que se imparte al final del semestre', 'La repetición de los mismos contenidos en todas las asignaturas', 'Una actividad exclusiva del área de orientación educativa'],
-    fb: 'Transversalidad = cruce de propósitos y contenidos para comprender fenómenos complejos.' },
+  { id: 9, b: 'b2', t: 'La planeación didáctica',
+    ex: `<p>La <b>planeación didáctica (PD)</b> es el documento de programación pedagógica que organiza las <b>actividades de apertura, desarrollo y cierre</b>, junto con <b>propuestas de productos e instrumentos de evaluación</b>.</p>
+         <p>Es un proceso de <b>reflexión y toma de decisiones</b> del docente a partir del contexto de su grupo (autonomía didáctica).</p>
+         <p>💡 Otros documentos de programación pedagógica: programa de estudio, guía de estudio independiente y e-book.</p>`,
+    q: '¿Qué documento de programación pedagógica integra actividades de apertura, desarrollo y cierre, así como propuestas de productos e instrumentos de evaluación?',
+    op: ['La planeación didáctica.', 'El perfil de egreso.', 'El reglamento escolar.', 'El calendario de evaluaciones.'],
+    fb: 'La PD organiza los tres momentos, los productos y los instrumentos.' },
 
-  { id: 10, b: 'b3', t: 'La planeación didáctica',
-    ex: `<p>La planeación didáctica es un <b>proceso de reflexión y toma de decisiones</b> sobre las estrategias, técnicas y recursos didácticos que guiarán la enseñanza y el aprendizaje.</p>
-         <p>Permite <b>analizar el contexto del grupo</b>, articular propósitos y contenidos formativos, promover la transversalidad y el pensamiento crítico. Más allá del formato que se use, está determinada por las <b>decisiones pedagógicas de cada docente</b> (autonomía didáctica).</p>
-         <p>💡 Cuando el propósito formativo está bien definido, los ajustes a la planeación no son pérdida de rumbo, sino oportunidades.</p>`,
-    q: 'Según el Modelo 2025, la planeación didáctica es, ante todo…',
-    op: ['Un proceso de reflexión y toma de decisiones del docente que parte del contexto de su grupo', 'Un formato institucional que se llena igual en todos los planteles', 'La lista ordenada de los temas del programa', 'Un requisito administrativo que se entrega al inicio del semestre'],
-    fb: 'La PD expresa la autonomía didáctica: decisiones pedagógicas situadas en el grupo.' },
+  { id: 10, b: 'b2', t: '¿Qué es la transversalidad?',
+    ex: `<p>La <b>transversalidad</b> es una estrategia para acceder al conocimiento complejo mediante el <b>cruce de los propósitos y contenidos formativos de distintas asignaturas</b>, para que los aprendizajes se <b>interconecten</b> de manera significativa.</p>
+         <p>Rompe con la visión de cada asignatura como pieza aislada de un rompecabezas. No es repetir contenidos ni sustituir asignaturas.</p>`,
+    q: '¿Cómo se concibe la transversalidad?',
+    op: ['Como el cruce de propósitos y contenidos formativos de distintas asignaturas para interconectar aprendizajes.', 'Como la repetición de los mismos contenidos en todas las asignaturas.', 'Como la sustitución de las asignaturas por proyectos independientes.', 'Como una actividad extracurricular sin relación con el currículo.'],
+    fb: 'Cruce de propósitos y contenidos para interconectar aprendizajes.' },
 
-  { id: 11, b: 'b3', t: 'Los tres momentos de una secuencia',
-    ex: `<p><b>🚪 Apertura (inicio):</b> despertar el interés; partir de problemáticas de las vivencias del estudiantado, <b>recuperar saberes previos</b> y hacer una <b>evaluación diagnóstica</b>.</p>
-         <p><b>🔧 Desarrollo:</b> construir y apropiarse del aprendizaje con procesos cognitivos, reflexivos y críticos; <b>evaluación formativa permanente</b> y apoyo oportuno.</p>
-         <p><b>🏁 Cierre:</b> reflexionar sobre los desafíos, <b>retroalimentar</b>, reconocer nuevas capacidades y valorar el logro de los propósitos y la meta educativa.</p>`,
-    q: 'Recuperar conocimientos previos y realizar una evaluación diagnóstica corresponde al momento de…',
-    op: ['Apertura o inicio', 'Desarrollo', 'Cierre', 'Evaluación sumativa final'],
-    fb: 'La apertura conecta con lo que el grupo ya sabe y vive.' },
+  { id: 11, b: 'b2', t: 'Intenciones de la transversalidad',
+    ex: `<p>Las <b>intenciones formativas de la transversalidad</b> son cinco:</p>
+         <p>1️⃣ Emplear los aprendizajes logrados en el aula, la escuela y la comunidad.<br>2️⃣ Aprender aspectos disciplinares y socioemocionales.<br>3️⃣ <b>Analizar y, en la medida de lo posible, solucionar problemáticas de la vida.</b><br>4️⃣ Transformar entornos locales, regionales y nacionales.<br>5️⃣ Favorecer la formación integral y la participación de todos los actores.</p>`,
+    q: '¿Cuál es una intención formativa de la transversalidad?',
+    op: ['Analizar y, en la medida de lo posible, solucionar problemáticas de la vida.', 'Evitar que el alumnado aplique conocimientos fuera del aula.', 'Separar los saberes disciplinares para profundizar en cada asignatura.', 'Reducir la participación de la comunidad educativa.'],
+    fb: 'La transversalidad lleva el aprendizaje a los problemas de la vida.' },
 
-  { id: 12, b: 'b3', t: 'Metodologías activas',
-    ex: `<p>Son enfoques en los que el estudiantado <b>participa de manera dinámica</b> en la construcción de su conocimiento y deja de ser receptor pasivo. Ejemplos: aprendizaje basado en problemas, proyectos, retos, indagación y aula invertida.</p>
-         <p>El docente actúa como <b>guía, facilitador y mediador</b>: diseña experiencias que favorecen la participación, la autonomía y el pensamiento crítico.</p>
-         <p>💡 Desarrollan pensamiento crítico, creatividad, comunicación, trabajo en equipo, resolución de problemas, autonomía y competencias digitales.</p>`,
-    q: 'En las metodologías activas, el papel del docente es…',
-    op: ['Guía, facilitador y mediador que diseña experiencias de participación y autonomía', 'Transmisor principal de la información que el grupo debe memorizar', 'Observador que no interviene en el proceso', 'Evaluador que solo revisa el producto final'],
-    fb: 'El estudiante es el centro; el docente diseña y acompaña la experiencia.' },
+  /* ---------- METO ---------- */
+  { id: 12, b: 'b3', t: 'El docente en las metodologías activas',
+    ex: `<p>En las <b>metodologías activas</b> el estudiantado participa de forma dinámica en la construcción de su conocimiento y deja de ser receptor pasivo.</p>
+         <p>El docente actúa como <b>guía, facilitador y mediador del aprendizaje</b>: diseña experiencias que favorecen la participación, la autonomía y el pensamiento crítico.</p>`,
+    q: 'En las metodologías activas, ¿qué papel desempeña principalmente el docente?',
+    op: ['Actuar como guía, facilitador y mediador del aprendizaje.', 'Transmitir información para que el estudiante la memorice.', 'Limitar la participación para mantener el control del grupo.', 'Asignar actividades individuales sin interacción.'],
+    fb: 'Guía, facilitador y mediador.' },
 
-  /* ---------- B4 · Evaluación ---------- */
-  { id: 13, b: 'b4', t: 'La evaluación formativa',
-    ex: `<p>Artículo 63: la evaluación formativa es una <b>herramienta de apoyo</b> al trabajo en el aula. Su <b>función principal es la retroalimentación</b> de la enseñanza y el aprendizaje.</p>
-         <p>Tiene un <b>doble destinatario</b>: la comunidad docente (que ajusta su planeación con la información obtenida) y la comunidad estudiantil (que recibe retroalimentaciones puntuales para acercarse al propósito formativo).</p>
-         <p>💡 Se realiza de manera constante, en situaciones formales e informales: observación, conversaciones, entrevistas.</p>`,
-    q: '¿Cuál es la función principal de la evaluación formativa según el artículo 63?',
-    op: ['La retroalimentación de la enseñanza y el aprendizaje, con docentes y estudiantes como destinatarios', 'Asignar la calificación final del semestre', 'Comparar el desempeño entre planteles', 'Seleccionar a quienes acreditan la asignatura'],
-    fb: 'Retroalimentar a ambos: al docente para ajustar y al estudiante para avanzar.' },
+  { id: 13, b: 'b3', t: 'Aprendizaje basado en problemas',
+    ex: `<p>En el <b>aprendizaje basado en problemas (ABP)</b> el grupo aprende los contenidos <b>al resolver una situación problemática real</b> o realista.</p>
+         <p>Ruta típica: se presenta el problema → el grupo identifica lo que sabe y lo que necesita saber → investiga → propone y argumenta soluciones → reflexiona sobre lo aprendido.</p>
+         <p>💡 El problema llega <b>antes</b> que la teoría: es el motor del aprendizaje.</p>`,
+    q: '¿Cuál de las siguientes situaciones ejemplifica el aprendizaje basado en problemas?',
+    op: ['El grupo aprende contenidos mediante la resolución de una situación problemática real.', 'El docente expone el tema y el grupo copia definiciones.', 'El alumnado memoriza una lista de conceptos sin aplicarlos.', 'El grupo reproduce un ejercicio resuelto sin analizarlo.'],
+    fb: 'En el ABP, el problema real es el punto de partida.' },
 
-  { id: 14, b: 'b4', t: 'La evaluación diagnóstica',
-    ex: `<p>Permite al docente <b>aproximarse a los conocimientos, saberes, capacidades y procesos previos</b> del estudiantado <b>al inicio del semestre</b>.</p>
-         <p>Es un punto de partida que <b>orienta las decisiones</b>: ayuda a <b>adaptar los propósitos y contenidos formativos</b> a los contextos y necesidades del grupo durante la planeación didáctica.</p>
-         <p>💡 No es un examen para calificar: es información para planear mejor.</p>`,
-    q: 'La evaluación diagnóstica sirve principalmente para…',
-    op: ['Adaptar los propósitos y contenidos formativos a las necesidades del grupo', 'Obtener la primera calificación parcial', 'Clasificar al grupo en estudiantes buenos y malos', 'Sustituir la evaluación final del curso'],
-    fb: 'Diagnosticar para planear: es el punto de partida de la planeación.' },
+  { id: 14, b: 'b3', t: 'El aula invertida',
+    ex: `<p>En el <b>aula invertida</b> se “invierte” el orden tradicional: los <b>contenidos teóricos se revisan fuera del aula</b> (videos, lecturas, podcasts) y el <b>tiempo presencial se dedica a actividades prácticas</b>, resolución de dudas y trabajo colaborativo con acompañamiento docente.</p>
+         <p>💡 La clase se convierte en un taller, no en una exposición.</p>`,
+    q: '¿Qué caracteriza la metodología del aula invertida?',
+    op: ['Los contenidos teóricos se revisan fuera del aula y el tiempo presencial se dedica a actividades prácticas.', 'El docente desarrolla toda la teoría durante la clase y elimina el trabajo autónomo.', 'El alumnado trabaja exclusivamente con exámenes al inicio de cada sesión.', 'Las actividades se realizan sin orientación ni acompañamiento docente.'],
+    fb: 'Teoría en casa, práctica en clase.' },
 
-  { id: 15, b: 'b4', t: 'Componentes de la evaluación formativa',
-    ex: `<p>La evaluación formativa tiene <b>cuatro componentes esenciales</b>:</p>
-         <p>1️⃣ <b>Identifica el vacío</b> (la distancia entre dónde está y a dónde debe llegar)<br>2️⃣ <b>Retroalimentación</b><br>3️⃣ <b>Participación del estudiantado</b><br>4️⃣ <b>Grado de avance</b> en el aprendizaje</p>
-         <p>💡 La retroalimentación puede ser individual o grupal; ambas tienen beneficios, sobre todo en grupos numerosos.</p>`,
-    q: '¿Cuál de los siguientes NO es uno de los cuatro componentes de la evaluación formativa?',
-    op: ['Asignar una calificación numérica final', 'Identificar el vacío', 'Participación del estudiantado', 'Grado de avance en el aprendizaje'],
-    fb: 'La calificación numérica es propia de la evaluación sumativa.' },
+  /* ---------- EVAL ---------- */
+  { id: 15, b: 'b4', t: 'Artículo 63 · evaluación formativa',
+    ex: `<p>Según el <b>artículo 63 del Acuerdo 21/08/25</b>, la evaluación formativa es una herramienta de apoyo al trabajo en el aula cuya <b>función principal es la retroalimentación de la enseñanza y el aprendizaje</b>.</p>
+         <p>Tiene un <b>doble destinatario</b>: la comunidad docente (ajusta su planeación) y la comunidad estudiantil (recibe retroalimentaciones puntuales para acercarse al propósito formativo).</p>`,
+    q: 'De acuerdo con el artículo 63 del Acuerdo 21/08/25, ¿cuál es la función principal de la evaluación formativa?',
+    op: ['Retroalimentar la enseñanza y el aprendizaje, con la comunidad docente y estudiantil como destinatarias.', 'Asignar una calificación definitiva al finalizar el semestre.', 'Comparar públicamente el rendimiento de los grupos.', 'Determinar únicamente quién acredita la asignatura.'],
+    fb: 'Retroalimentar a docentes y estudiantes.' },
 
-  { id: 16, b: 'b4', t: 'Instrumentos de evaluación',
-    ex: `<p><b>✅ Lista de cotejo:</b> valora la <b>presencia o ausencia</b> de indicadores (escala dicotómica, casilla de verificación).</p>
-         <p><b>📊 Rúbrica:</b> matriz que describe <b>niveles de desempeño</b> para cada criterio o indicador.</p>
-         <p><b>📁 Portafolio:</b> colección consciente de evidencias para valorar y reflexionar los aprendizajes. <b>📝 Examen objetivo</b> y <b>🛠️ proyecto</b> completan el repertorio.</p>
-         <p>💡 Los instrumentos pueden ser cuantitativos o cualitativos, y se adaptan a la creatividad docente.</p>`,
-    q: 'El instrumento que describe niveles de desempeño para cada criterio en una matriz es…',
-    op: ['La rúbrica', 'La lista de cotejo', 'El portafolio de evidencias', 'El examen objetivo'],
-    fb: 'La rúbrica gradúa niveles; la lista de cotejo solo verifica sí/no.' },
+  { id: 16, b: 'b4', t: 'La evaluación diagnóstica',
+    ex: `<p>Al inicio del semestre, la <b>evaluación diagnóstica</b> permite al docente <b>reconocer los conocimientos, saberes, capacidades y procesos previos</b> del estudiantado.</p>
+         <p>Ese punto de partida <b>orienta la planeación didáctica</b>: ayuda a adaptar propósitos y contenidos formativos a las necesidades del grupo. No sirve para calificar.</p>`,
+    q: '¿Qué permite realizar la evaluación diagnóstica al inicio del semestre?',
+    op: ['Reconocer conocimientos, saberes, capacidades y procesos previos para orientar la planeación.', 'Establecer la calificación final de cada estudiante.', 'Verificar solamente el cumplimiento de tareas.', 'Reemplazar la planeación didáctica por un examen.'],
+    fb: 'Diagnosticar para planear mejor.' },
 
-  /* ---------- B5 · Currículum ampliado ---------- */
-  { id: 17, b: 'b5', t: 'El Currículum ampliado',
-    ex: `<p>El <b>Currículum ampliado (Acompañamiento de las trayectorias estudiantiles)</b> establece las líneas de acción para acompañar al estudiantado con un compromiso hacia el cuidado, el bienestar común, los derechos humanos, la interculturalidad y la perspectiva de género, para favorecer la <b>permanencia</b>.</p>
-         <p>Se guía por <b>tres ejes de formación</b>: <b>Transición entre niveles educativos</b>, <b>Programa Aula, Escuela y Comunidad (PAEC)</b> y <b>Formación Socioemocional</b>.</p>`,
-    q: '¿Cuáles son los ejes de formación del Currículum ampliado?',
-    op: ['Transición entre niveles educativos, PAEC y Formación Socioemocional', 'Lengua, Matemáticas y Ciencias', 'Tutoría, Orientación vocacional y Servicio social', 'Planeación, Evaluación y Retroalimentación'],
-    fb: 'Tres ejes que acompañan la trayectoria del estudiantado.' },
+  { id: 17, b: 'b4', t: 'Componentes de la evaluación formativa',
+    ex: `<p>Los <b>cuatro componentes esenciales</b> de la evaluación formativa son:</p>
+         <p>1️⃣ <b>Identificar el vacío</b> entre el aprendizaje actual y el propósito o meta deseada.<br>2️⃣ <b>Retroalimentación.</b><br>3️⃣ <b>Participación del estudiantado.</b><br>4️⃣ <b>Grado de avance</b> en el aprendizaje.</p>
+         <p>💡 No incluye notas sin criterios, pruebas únicas finales ni comparaciones entre estudiantes.</p>`,
+    q: '¿Cuál de los siguientes elementos forma parte de los cuatro componentes esenciales de la evaluación formativa?',
+    op: ['Identificar el vacío entre el aprendizaje y el propósito o meta deseada.', 'Asignar una nota sin comunicar criterios.', 'Aplicar una prueba única al finalizar el semestre.', 'Comparar el desempeño del estudiante con el de sus compañeros.'],
+    fb: 'Identificar el vacío es el primer componente.' },
 
-  { id: 18, b: 'b5', t: 'El PAEC',
-    ex: `<p>El <b>Programa Aula, Escuela y Comunidad</b> sitúa al estudiantado como <b>protagonista de proyectos comunitarios</b> con sentido social, socioemocional y educativo. Integra y transversaliza saberes de las asignaturas y ámbitos socioemocionales para analizar problemáticas del entorno y proponer alternativas.</p>
-         <p>Idea clave: <b>no se trata de resolver grandes problemas, sino de generar sentido, comunidad y aprendizajes tangibles: el proceso es el aprendizaje</b>.</p>
-         <p>💡 El docente acompaña para que el estudiantado formule preguntas y genere alternativas.</p>`,
-    q: 'Para el PAEC, lo más importante es…',
-    op: ['El proceso: generar sentido, comunidad y aprendizajes tangibles a partir de problemáticas cercanas', 'Resolver por completo un gran problema nacional', 'Que el docente elija el problema y diseñe la solución', 'Entregar un producto con la mejor presentación visual'],
-    fb: 'En el PAEC, el proceso es el aprendizaje.' },
+  { id: 18, b: 'b4', t: 'Rúbrica vs. lista de cotejo',
+    ex: `<p><b>✅ Lista de cotejo:</b> verifica la <b>presencia o ausencia</b> de indicadores (escala dicotómica: sí / no).</p>
+         <p><b>📊 Rúbrica:</b> matriz que <b>describe distintos niveles de desempeño</b> (excelente, satisfactorio, básico…) <b>asociados con indicadores</b> o criterios.</p>
+         <p>💡 Ejemplo del curso: la A2 se evalúa con rúbrica y la A3 con lista de cotejo.</p>`,
+    q: '¿Qué distingue a una rúbrica de una lista de cotejo?',
+    op: ['La rúbrica describe distintos niveles de desempeño asociados con indicadores.', 'La rúbrica solo registra si una actividad se entregó.', 'La rúbrica se utiliza exclusivamente para evaluar conocimientos memorísticos.', 'La rúbrica no requiere criterios ni descriptores.'],
+    fb: 'Rúbrica = niveles de desempeño; lista de cotejo = sí/no.' },
 
-  { id: 19, b: 'b5', t: 'Ámbitos de la Formación Socioemocional',
-    ex: `<p>Los ámbitos son espacios donde el estudiantado realiza acciones, actividades y proyectos cotidianos para <b>conocerse, tomar decisiones responsables y construir vínculos</b>. Son <b>cinco</b>:</p>
-         <p>🤝 Práctica y colaboración ciudadana<br>🩺 Educación para la salud<br>⚽ Actividades físicas y deportivas<br>💜 Educación integral en sexualidad y género<br>🎨 Actividades artísticas y culturales</p>`,
-    q: '¿Cuál de los siguientes NO es un ámbito de la Formación Socioemocional?',
-    op: ['Educación financiera y emprendimiento', 'Práctica y colaboración ciudadana', 'Educación integral en sexualidad y género', 'Actividades artísticas y culturales'],
-    fb: 'Los cinco ámbitos son: ciudadanía, salud, actividad física, sexualidad y género, y arte y cultura.' },
+  { id: 19, b: 'b4', t: 'La evaluación en el reglamento UAEMéx',
+    ex: `<p>De acuerdo con el <b>artículo 172 del Reglamento de la Educación Media Superior de la UAEMéx</b>, la evaluación ordinaria se realiza mediante <b>dos evaluaciones parciales</b> y, en su caso, <b>una evaluación final</b>.</p>
+         <p>💡 En el CBU 2024 se <b>reincorporó la evaluación final</b> (artículo 176 Ter del mismo reglamento).</p>`,
+    q: 'Según el artículo 172 del Reglamento de la Educación Media Superior de la UAEMéx, ¿cómo se realiza la evaluación ordinaria?',
+    op: ['Mediante dos evaluaciones parciales y, en su caso, una evaluación final.', 'Mediante una sola evaluación final obligatoria.', 'Mediante evaluaciones semanales que sustituyen los parciales.', 'Mediante un portafolio único al terminar el ciclo.'],
+    fb: 'Dos parciales y, en su caso, una final.' },
 
-  { id: 20, b: 'b5', t: 'Las emociones en el Modelo 2025',
-    ex: `<p>La Formación Socioemocional busca fortalecer capacidades para una <b>vida digna y plena</b>: pensamiento crítico, autorreflexión, expresión emocional, participación ciudadana y toma de decisiones éticas.</p>
-         <p>Propone comprender <b>las emociones como una expresión de la vida colectiva</b>, desde una mirada <b>crítica, inclusiva, con perspectiva de género e intercultural</b>.</p>
-         <p>💡 Es transversal: puede integrarse con los propósitos formativos de cualquier asignatura.</p>`,
-    q: 'Desde el Modelo 2025, las emociones se comprenden como…',
-    op: ['Una expresión de la vida colectiva, vista con mirada crítica, inclusiva, de género e intercultural', 'Un asunto privado que no corresponde a la escuela', 'Reacciones que deben controlarse mediante reglas de conducta', 'Un contenido exclusivo de la asignatura de Psicología'],
-    fb: 'Lo emocional también es colectivo: se vive en comunidad.' }
+  /* ---------- AMPL ---------- */
+  { id: 20, b: 'b5', t: 'Transición entre niveles educativos',
+    ex: `<p>Es un eje del Currículum ampliado que reconoce los cambios de nivel como momentos clave en la vida del estudiantado.</p>
+         <p>Busca <b>acompañar los cambios personales y educativos</b> mediante estrategias que conecten la Educación Básica, Media Superior y Superior, para favorecer <b>trayectorias continuas e integrales</b> y la permanencia.</p>`,
+    q: '¿Qué busca el eje de transición entre niveles educativos del Currículum Ampliado?',
+    op: ['Acompañar los cambios personales y educativos para favorecer trayectorias continuas e integrales.', 'Separar las trayectorias de Educación Básica, Media Superior y Superior.', 'Concentrar el acompañamiento únicamente en el último semestre.', 'Homologar las experiencias personales de todo el estudiantado.'],
+    fb: 'Acompañar para dar continuidad a la trayectoria.' },
+
+  { id: 21, b: 'b5', t: 'Los tres ejes del Currículum ampliado',
+    ex: `<p>El <b>Currículum ampliado (Acompañamiento de las trayectorias estudiantiles)</b> se guía por <b>tres ejes de formación</b>:</p>
+         <p>🔁 <b>Transición entre niveles educativos</b><br>🏘️ <b>Programa Aula, Escuela y Comunidad (PAEC)</b><br>💗 <b>Formación socioemocional</b></p>
+         <p>💡 Comunicación, pensamiento matemático y cultura digital son asignaturas del Currículum <i>fundamental</i>.</p>`,
+    q: '¿Cuáles son los tres ejes de formación que guían el Currículum Ampliado?',
+    op: ['Transición entre niveles educativos, PAEC y formación socioemocional.', 'Evaluación diagnóstica, evaluación sumativa y acreditación.', 'Comunicación, pensamiento matemático y cultura digital.', 'Planeación didáctica, tutoría y gestión escolar.'],
+    fb: 'Transición, PAEC y formación socioemocional.' },
+
+  { id: 22, b: 'b5', t: 'Propósito de la Formación Socioemocional',
+    ex: `<p>La <b>Formación Socioemocional</b> busca <b>fortalecer capacidades para una vida digna y plena</b>: pensamiento crítico, <b>autorreflexión</b>, <b>expresión emocional</b>, participación ciudadana y <b>toma de decisiones éticas</b>.</p>
+         <p>Comprende las emociones como expresión de la vida colectiva, con mirada crítica, inclusiva, de género e intercultural.</p>`,
+    q: '¿Cuál es uno de los propósitos de la Formación Socioemocional?',
+    op: ['Fortalecer capacidades para una vida digna y plena, como la autorreflexión, la expresión emocional y la toma de decisiones éticas.', 'Desarrollar exclusivamente habilidades para el empleo.', 'Reemplazar los contenidos disciplinares por actividades recreativas.', 'Evaluar el comportamiento mediante una calificación única.'],
+    fb: 'Capacidades para una vida digna y plena.' },
+
+  { id: 23, b: 'b5', t: 'Ámbitos de la Formación Socioemocional',
+    ex: `<p>Los <b>cinco ámbitos</b> de la Formación Socioemocional son espacios donde el estudiantado realiza acciones y proyectos cotidianos:</p>
+         <p>🤝 Práctica y colaboración ciudadana<br>🩺 Educación para la salud<br>⚽ Actividades físicas y deportivas<br>💜 <b>Educación integral en sexualidad y género</b><br>🎨 Actividades artísticas y culturales</p>
+         <p>💡 Pensamiento matemático, conciencia histórica y comunicación son asignaturas, no ámbitos.</p>`,
+    q: '¿Cuál de las siguientes opciones corresponde a un ámbito de la Formación Socioemocional del Currículum Ampliado?',
+    op: ['Educación Integral en Sexualidad y Género.', 'Pensamiento matemático aplicado.', 'Conciencia histórica.', 'Comunicación y lectura.'],
+    fb: 'Educación integral en sexualidad y género es uno de los cinco ámbitos.' },
+
+  { id: 24, b: 'b5', t: 'La función del PAEC',
+    ex: `<p>El <b>Programa Aula, Escuela y Comunidad (PAEC)</b> sitúa al estudiantado como protagonista de proyectos comunitarios.</p>
+         <p>Su propósito: <b>integrar y transversalizar los conocimientos de las asignaturas y los ámbitos socioemocionales</b> para <b>analizar problemáticas</b> del entorno y <b>proponer alternativas</b> de solución o apoyo.</p>
+         <p>💡 “No se trata de resolver grandes problemas, sino de generar sentido, comunidad y aprendizajes tangibles: el proceso es el aprendizaje”.</p>`,
+    q: '¿Qué función cumple el PAEC dentro del Currículum Ampliado?',
+    op: ['Integrar y transversalizar conocimientos de asignaturas y ámbitos socioemocionales para analizar problemáticas y proponer alternativas.', 'Organizar exclusivamente eventos culturales fuera del plantel.', 'Reemplazar los programas de asignatura por actividades comunitarias.', 'Desarrollar proyectos sin relación con las necesidades del entorno.'],
+    fb: 'Integrar y transversalizar para analizar y proponer.' },
+
+  { id: 25, b: 'b5', t: 'El docente en el PAEC',
+    ex: `<p>Cada actor tiene una función en el PAEC:</p>
+         <p>🎒 <b>Comunidad estudiantil:</b> formula temas, situaciones o problemáticas a partir de sus intereses.<br>👩‍🏫 <b>Comunidad docente:</b> <b>acompaña al estudiantado para que formule preguntas, genere alternativas de solución y aplique los conocimientos</b> de su trayectoria.<br>🏫 <b>Comunidad directiva:</b> registra el proyecto en la plataforma de Responsabilidad Social y hace posible su implementación.</p>`,
+    q: 'En el PAEC, ¿cuál es la función principal de la comunidad docente?',
+    op: ['Acompañar al estudiantado para formular preguntas, generar alternativas de solución y aplicar los conocimientos adquiridos.', 'Elegir unilateralmente las problemáticas y ejecutar todas las actividades.', 'Limitar la participación estudiantil a la difusión de resultados.', 'Autorizar únicamente los recursos económicos del proyecto.'],
+    fb: 'El docente acompaña; el estudiantado protagoniza.' }
 ];
 
-/* ---------- Minijuegos para recuperar vidas ---------- */
+/* ---------- Minijuegos ---------- */
 const MEMO = [
-  ['Meta educativa', 'Expresa la identidad de la asignatura'],
-  ['Propósito formativo', 'Alcance educativo: lo que se espera aprender'],
-  ['Contenido formativo', 'Capacidades, saberes y procesos ligados al estudiantado'],
-  ['Perfil de egreso', 'Nueve características del horizonte formativo'],
-  ['Transversalidad', 'Cruce de propósitos y contenidos entre asignaturas'],
+  ['Acuerdo 17/08/22', 'Establece y regula inicialmente el MCCEMS'],
+  ['Acuerdo 21/08/25', 'Establece el Modelo 2025'],
+  ['Artículo 63', 'Función de la evaluación formativa'],
+  ['ODS 4', 'Educación inclusiva, equitativa y de calidad'],
+  ['Transversalidad', 'Cruce de propósitos y contenidos'],
   ['PAEC', 'Proyectos comunitarios con sentido social'],
   ['Lista de cotejo', 'Presencia o ausencia de indicadores'],
   ['Rúbrica', 'Niveles de desempeño por criterio'],
   ['Evaluación diagnóstica', 'Saberes previos al inicio del semestre'],
-  ['Portafolio', 'Colección consciente de evidencias'],
-  ['Portabilidad', 'Reconocer estudios al cambiar de plantel'],
-  ['Currículum ampliado', 'Acompañamiento de las trayectorias estudiantiles']
+  ['Aula invertida', 'Teoría fuera del aula, práctica en clase'],
+  ['ABP', 'Aprender resolviendo un problema real'],
+  ['Asignatura', 'Término que sustituyó a la UAC']
 ];
 
 const CLASIFICA = [
-  { titulo: '¿En qué momento de la secuencia va?', cajas: ['🚪 Inicio', '🔧 Desarrollo', '🏁 Cierre'],
-    items: [
-      ['Recuperar saberes previos del grupo', 0], ['Plantear una pregunta detonadora', 0], ['Aplicar una evaluación diagnóstica', 0], ['Partir de una problemática vivida por el estudiantado', 0],
-      ['Analizar casos en equipo con acompañamiento docente', 1], ['Evaluación formativa permanente', 1], ['Construir avances del producto', 1], ['Apoyar a quien necesita fortalecer la comprensión', 1],
-      ['Retroalimentar el producto final', 2], ['Reflexionar sobre las dificultades enfrentadas', 2], ['Valorar el logro de los propósitos formativos', 2], ['Reconocer las nuevas capacidades adquiridas', 2]
-    ] },
-  { titulo: '¿Qué instrumento de evaluación es?', cajas: ['✅ Lista de cotejo', '📊 Rúbrica', '📁 Portafolio'],
-    items: [
-      ['Casillas Sí / No por indicador', 0], ['Escala dicotómica', 0], ['Verifica si el producto incluye cada elemento', 0], ['Valora presencia o ausencia de conductas', 0],
-      ['Matriz con niveles Excelente – Insuficiente', 1], ['Describe cada nivel de desempeño', 1], ['Criterios en filas y niveles en columnas', 1], ['Gradúa la calidad de cada criterio', 1],
-      ['Colección consciente de trabajos', 2], ['Muestra el avance a lo largo del curso', 2], ['Incluye reflexión sobre las evidencias', 2], ['Reúne evidencias de todo un programa', 2]
-    ] },
+  { titulo: '¿En qué momento de la secuencia va?', cajas: ['🚪 Apertura', '🔧 Desarrollo', '🏁 Cierre'],
+    items: [['Recuperar saberes previos del grupo', 0], ['Plantear una pregunta detonadora', 0], ['Aplicar una evaluación diagnóstica', 0], ['Partir de una problemática vivida por el estudiantado', 0],
+      ['Analizar casos en equipo con acompañamiento', 1], ['Evaluación formativa permanente', 1], ['Construir avances del producto', 1], ['Apoyar a quien necesita fortalecer la comprensión', 1],
+      ['Retroalimentar el producto final', 2], ['Reflexionar sobre las dificultades enfrentadas', 2], ['Valorar el logro de los propósitos formativos', 2], ['Reconocer nuevas capacidades adquiridas', 2]] },
   { titulo: '¿Currículum fundamental o ampliado?', cajas: ['📘 Fundamental', '🌱 Ampliado'],
-    items: [
-      ['Pensamiento Matemático', 0], ['Lengua y Comunicación', 0], ['Cultura Digital', 0], ['Conciencia Histórica', 0], ['Inglés', 0], ['Ciencias Sociales', 0],
-      ['PAEC', 1], ['Formación Socioemocional', 1], ['Transición entre niveles educativos', 1], ['Educación para la salud', 1], ['Actividades artísticas y culturales', 1], ['Práctica y colaboración ciudadana', 1]
-    ] }
+    items: [['Pensamiento Matemático', 0], ['Lengua y Comunicación', 0], ['Cultura Digital', 0], ['Conciencia Histórica', 0], ['Inglés', 0], ['Ciencias Sociales', 0],
+      ['PAEC', 1], ['Formación Socioemocional', 1], ['Transición entre niveles educativos', 1], ['Educación para la salud', 1], ['Actividades artísticas y culturales', 1], ['Práctica y colaboración ciudadana', 1]] },
+  { titulo: '¿Qué acuerdo es?', cajas: ['📜 17/08/22', '📜 21/08/25'],
+    items: [['Origen del MCCEMS', 0], ['Primer acuerdo que lo regula', 0], ['Acuerdo de 2022', 0],
+      ['Modelo Educativo 2025', 1], ['Abroga los acuerdos 09/08/23 y 09/05/24', 1], ['Contiene el artículo 63 sobre evaluación formativa', 1]] }
 ];

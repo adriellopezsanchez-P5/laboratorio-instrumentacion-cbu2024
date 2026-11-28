@@ -4,82 +4,118 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Laboratorio de Instrumentación CBU 2024 · Desarrollo personal y emocional · Liderazgo</title>
+<link rel="icon" href="assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lab.css">
 <style>
-.hero{background:linear-gradient(135deg,#1B3A6B,#3B3F9A 55%,#385623);color:#fff;border-radius:22px;padding:30px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;box-shadow:var(--shadow);margin-bottom:18px}
-@media (max-width:860px){.hero{grid-template-columns:1fr}}
-.hero h1{color:#fff;font-size:32px}
-.hero .lead{color:#E6E9FF}
-.hero .kicker{color:#F2C94C}
-.hero .facts{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;font-size:14px}
-.hero .facts div{margin:4px 0}
-.labs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scene{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:
+  radial-gradient(60% 60% at 50% 55%,rgba(56,189,248,.12),transparent 70%),
+  radial-gradient(40% 40% at 80% 20%,rgba(139,92,246,.18),transparent 70%),
+  linear-gradient(180deg,#0B1226,#070B16);box-shadow:var(--shadow);margin-bottom:22px}
+.scene .stage{position:relative;width:72%;margin:0 0 0 auto;aspect-ratio:16/10}
+@media (max-width:900px){.scene .stage{width:100%}}
+.scene .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6))}
+.hl{position:absolute;left:30px;top:30px;z-index:3;max-width:360px}
+.hl .sys{font-family:var(--fm);font-size:12px;letter-spacing:2px;color:var(--ink2);text-transform:uppercase}
+.hl h1{font-size:38px;margin:10px 0 10px}
+.hl p{color:var(--ink2);margin:0;font-size:14.5px}
+@media (max-width:900px){.hl{position:static;padding:22px 22px 0;max-width:none}.hl h1{font-size:30px}}
+.facts{position:absolute;left:30px;top:330px;z-index:3;font-family:var(--fm);font-size:11.5px;color:var(--ink2);line-height:2;letter-spacing:.6px;border-left:2px solid var(--cyan);padding-left:12px}
+.facts b{color:#fff}
+@media (max-width:900px){.facts{display:none}}
+.pin{position:absolute;transform:translate(-50%,-100%);z-index:4;text-decoration:none;display:flex;flex-direction:column;align-items:center}
+.pin .dot{width:54px;height:54px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;background:rgba(10,17,34,.72);border:2px solid var(--k);box-shadow:0 0 22px color-mix(in srgb,var(--k) 70%,transparent),inset 0 0 14px color-mix(in srgb,var(--k) 35%,transparent);backdrop-filter:blur(6px);animation:pinpulse 2.4s ease-in-out infinite}
+.pin .dot span{transform:rotate(45deg);font-family:var(--fm);font-weight:700;font-size:16px;color:#fff}
+.pin.done .dot{background:color-mix(in srgb,var(--k) 55%,#0A1122)}
+@keyframes pinpulse{0%,100%{box-shadow:0 0 18px color-mix(in srgb,var(--k) 60%,transparent)}50%{box-shadow:0 0 34px color-mix(in srgb,var(--k) 95%,transparent)}}
+.pin .lbl{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(6px);opacity:0;pointer-events:none;white-space:nowrap;background:rgba(10,17,34,.92);border:1px solid var(--k);border-radius:12px;padding:9px 13px;transition:.2s;text-align:left}
+.pin .lbl small{display:block;font-family:var(--fm);font-size:10.5px;letter-spacing:1.2px;color:var(--k)}
+.pin .lbl b{font-family:var(--fh);font-size:15px;color:#fff}
+.pin .lbl em{display:block;font-style:normal;font-size:12px;color:var(--ink2)}
+.pin:hover .lbl,.pin:focus .lbl{opacity:1;transform:translateX(-50%) translateY(0)}
+.pin:hover .dot{transform:rotate(-45deg) scale(1.1)}
+.bar{position:absolute;left:28px;bottom:22px;z-index:3;font-family:var(--fm);font-size:12px;letter-spacing:1.4px;color:var(--ink2)}
+.bar .track{display:flex;align-items:center;gap:0;margin-top:10px}
+.bar .nd{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink2);background:transparent}
+.bar .nd.on{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.bar .ln{width:70px;height:2px;background:rgba(148,163,184,.4)}
+.bar .ln.on{background:var(--cyan)}
+.go{position:absolute;right:24px;bottom:22px;z-index:3}
+@media (max-width:900px){.bar,.go{position:static;margin:0 22px 22px}.pin .dot{width:32px;height:32px;border-width:1.5px}.pin .dot span{font-size:11px}}
+
+.labs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media (max-width:900px){.labs{grid-template-columns:1fr}}
-.lc{background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;border:1.5px solid var(--line)}
-.lc .tp{padding:18px;color:#fff}
-.lc .tp .n{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.9}
-.lc .tp h2{color:#fff;margin:4px 0 0;font-size:21px}
-.lc .tp .w{font-size:30px;font-weight:800;float:right;line-height:1}
-.lc .bd{padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:10px}
-.lc .bd p{margin:0;font-size:14px;color:var(--muted)}
-.lc .st{font-size:13px;font-weight:700;background:var(--soft);border-radius:10px;padding:8px 10px}
-.lc .bd .btn{align-self:flex-start;margin-top:auto}
+.lc{--k:var(--cyan);position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.lc:hover{transform:translateY(-4px);border-color:var(--k)}
+.lc .im{height:190px;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--k) 25%,transparent),transparent 65%);display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.lc .im img{height:100%;width:100%;object-fit:contain}
+.lc .bd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.lc .n{font-family:var(--fm);font-size:11px;letter-spacing:1.5px;color:var(--k)}
+.lc h2{margin:0}
+.lc p{margin:0;color:var(--ink2);font-size:14px}
+.lc .w{position:absolute;top:14px;right:14px;font-family:var(--fm);font-size:12px;font-weight:700;color:#fff;background:rgba(10,17,34,.7);border:1px solid var(--k);border-radius:8px;padding:3px 9px}
+.lc .st{font-family:var(--fm);font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.03)}
+.lc .btn{align-self:flex-start;margin-top:auto}
 .sched{width:100%;border-collapse:collapse;font-size:14px}
-.sched td,.sched th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.sched th{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.sched td,.sched th{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:var(--ink2)}
+.sched td b{color:#fff}
+.sched th{font-family:var(--fm);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <section class="hero">
-    <div>
-      <div class="kicker">Curso de instrumentación CBU 2024 · 2.º y 6.º semestre</div>
-      <h1>🧭 Laboratorio de Instrumentación</h1>
-      <p class="lead">Desarrollo personal y emocional · Liderazgo. Aquí trabajarás las tres actividades del curso a manera de <b>laboratorio</b>: practicarás, construirás tu secuencia didáctica y reflexionarás sobre tu práctica, con descargas listas para entregar en Teams.</p>
-      <div class="row" style="margin-top:14px"><a class="btn gold" href="a1-boveda.html">🚀 Empezar por la A1</a></div>
+
+  <section class="scene">
+    <div class="hl">
+      <div class="sys">Simulación · Curso de instrumentación CBU 2024</div>
+      <h1><span class="grad">Laboratorio de Instrumentación</span></h1>
+      <p>Desarrollo personal y emocional · Liderazgo. Recorre las tres estaciones del laboratorio: estudia el MCCEMS, diseña tu secuencia didáctica y reflexiona sobre tu práctica docente.</p>
     </div>
-    <div class="facts">
-      <div>📅 <b>30 de noviembre al 4 de diciembre de 2026</b></div>
-      <div>⏱️ 30 horas · en línea (Microsoft Teams)</div>
-      <div>✅ Acreditación: 4 de 5 asistencias y 70% mínimo</div>
-      <div>👨‍🏫 Instructor: M. en Doc. Adriel López Sánchez</div>
+    <div class="facts"><b>30 NOV — 04 DIC 2026</b><br>30 H · MICROSOFT TEAMS<br>ACREDITA: 4/5 ASISTENCIAS · 70%<br>INSTRUCTOR · M. EN DOC. ADRIEL LÓPEZ S.</div>
+    <div class="stage" id="stage">
+      <img src="assets/img/lab-room.webp" alt="Laboratorio isométrico con tres estaciones: terminal holográfica, mesa de diseño y rincón de reflexión">
     </div>
+    <div class="bar"><div>ESTACIONES [01 – 03]</div><div class="track" id="track"></div></div>
+    <div class="go"><a class="btn" id="goNext" href="a1-boveda.html">Entrar a la estación 01 ➜</a></div>
   </section>
 
   <div class="labs" id="labs"></div>
 
-  <section class="card" style="margin-top:18px">
+  <section class="card main" style="margin-top:22px">
     <div class="kicker">Ruta de la semana</div>
-    <h2>🗓️ ¿Cuándo hago cada actividad?</h2>
+    <h2>🗓️ ¿Cuándo trabajo cada estación?</h2>
     <table class="sched">
       <tr><th>Día</th><th>Sesión</th><th>En el laboratorio</th></tr>
       <tr><td><b>Lun 30 nov</b></td><td>Plenaria de inicio · 13:30 a 14:30 h</td><td>Regístrate y explora el laboratorio</td></tr>
-      <tr><td><b>Mar 1 dic</b></td><td>Sesión 1 · 8:00 a 11:00 h · MCCEMS, programa y planeación</td><td>🃏 A1 Bóveda del MCCEMS y cuestionario oficial</td></tr>
-      <tr><td><b>Mié 2 dic</b></td><td>Sesión 2 · 8:00 a 11:00 h · Metodologías activas, evaluación, PAEC</td><td>🧩 A2 Taller de secuencia (ejemplo y lienzo)</td></tr>
-      <tr><td><b>Jue 3 dic</b></td><td>Habilidades socioemocionales · 11:00 a 12:00 h</td><td>🧩 Termina y descarga tu A2</td></tr>
-      <tr><td><b>Vie 4 dic</b></td><td>Revisión de actividades y dudas</td><td>💭 A3 Bitácora · entrega de todo antes de las 23:59 h</td></tr>
+      <tr><td><b>Mar 1 dic</b></td><td>Sesión 1 · 8:00 a 11:00 h · MCCEMS, programa y planeación</td><td>01 · Bóveda del MCCEMS (A1)</td></tr>
+      <tr><td><b>Mié 2 dic</b></td><td>Sesión 2 · 8:00 a 11:00 h · Metodologías activas, evaluación, PAEC</td><td>02 · Taller de secuencia (A2)</td></tr>
+      <tr><td><b>Jue 3 dic</b></td><td>Habilidades socioemocionales · 11:00 a 12:00 h</td><td>02 · Termina y descarga tu A2</td></tr>
+      <tr><td><b>Vie 4 dic</b></td><td>Revisión de actividades y dudas</td><td>03 · Bitácora (A3) · entrega todo antes de las 23:59 h</td></tr>
     </table>
-    <p class="cite" style="margin-top:10px">🔒 Tu avance se guarda solo en este navegador. Descarga tus evidencias al terminar cada actividad y súbelas a su tarea en Teams.</p>
+    <p class="cite" style="margin-top:12px">🔒 Tu avance se guarda solo en este navegador. Descarga tus evidencias al terminar cada estación y súbelas a su tarea en Teams.</p>
   </section>
 </main>
-<footer class="ft">Laboratorio de Instrumentación CBU 2024 · Desarrollo personal y emocional · Liderazgo · Contenidos basados en el Modelo Educativo 2025 del MCCEMS (SEP-SEMS-COSFAC)</footer>
+<footer class="ft">LAB·INSTRUMENTACIÓN // CBU 2024 // CONTENIDOS BASADOS EN EL MODELO EDUCATIVO 2025 DEL MCCEMS (SEP-SEMS-COSFAC)</footer>
 <script src="assets/lab.js"></script>
 <script>
 renderTop('home');
 askUser();
 const S = Store.get();
-const a1 = S.a1 || { cards: {} }, n1 = Object.values(a1.cards || {}).filter(c => c.d).length, p1 = Object.values(a1.cards || {}).reduce((s, c) => s + (c.d ? c.p : 0), 0);
+const a1 = S.a1 || { cards: {}, hist: [] }, n1 = Object.values(a1.cards || {}).filter(c => c.d).length, b1 = (a1.hist || []).length ? Math.max(...a1.hist.map(h => h.s)) : null;
 const a2 = S.a2 || {}, f2 = ['asig', 'modulo', 'prop', 'meta', 'pf', 'tema', 'tiempo', 'metod', 'mjust', 'i_doc', 'i_est', 'd_doc', 'd_est', 'c_doc', 'c_est', 'prod', 'inst', 'crit', 'art', 'retro'], n2 = f2.filter(k => String(a2[k] || '').trim()).length;
 const a3 = S.a3 || {}, f3 = ['p1', 'p2', 'p3', 'acc', 'ava'], n3 = f3.filter(k => String(a3[k] || '').trim().length > 40).length;
+/* Posiciones de las estaciones en el render (porcentaje), calculadas desde la cámara de Blender */
 const L = [
-  ['a1-boveda.html', 'Actividad 1', '🃏 Bóveda del MCCEMS', '25%', '#1D4ED8', 'Tarjetas de estudio con vidas, comodines y retos relámpago sobre el Modelo Educativo 2025. Al terminar, pasas al cuestionario oficial.', n1 ? `${n1}/20 tarjetas · ${p1} pts de práctica` : 'Sin iniciar', n1 === 20],
-  ['a2-secuencia.html', 'Actividad 2', '🧩 Taller de secuencia', '50%', '#B45309', 'Un ejemplo resuelto con un tema novedoso y tu lienzo para diseñar la secuencia de un tema de tu planeación.', n2 ? `${n2}/${f2.length} apartados con contenido` : 'Sin iniciar', n2 === f2.length],
-  ['a3-bitacora.html', 'Actividad 3', '💭 Bitácora de reflexión', '25%', '#7C3AED', 'Tres preguntas de reflexión y tu compromiso de mejora en una bitácora visual, con lista de cotejo.', n3 ? `${n3}/5 respuestas desarrolladas` : 'Sin iniciar', n3 === 5]
+  { id: '01', h: 'a1-boveda.html', t: 'Bóveda del MCCEMS', d: 'Tarjetas holográficas con vidas, comodines y retos relámpago sobre el Modelo Educativo 2025.', w: 'A1 · 25%', k: '#38BDF8', img: 'station-a1.webp', x: 35.6, y: 42.7, st: b1 != null ? `✔ Calificación ${b1}/25` : n1 ? `${n1}/25 tarjetas` : 'Sin iniciar', ok: b1 != null },
+  { id: '02', h: 'a2-secuencia.html', t: 'Taller de secuencia', d: 'Ejemplo resuelto con un tema novedoso y lienzo para diseñar tu secuencia didáctica integradora.', w: 'A2 · 50%', k: '#8B5CF6', img: 'station-a2.webp', x: 63.7, y: 45.1, st: n2 ? `${n2}/${f2.length} apartados` : 'Sin iniciar', ok: n2 === f2.length },
+  { id: '03', h: 'a3-bitacora.html', t: 'Bitácora de reflexión', d: 'Tres preguntas de reflexión y tu compromiso de mejora en una bitácora visual.', w: 'A3 · 25%', k: '#FB7185', img: 'station-a3.webp', x: 50.8, y: 61.0, st: n3 ? `${n3}/5 respuestas` : 'Sin iniciar', ok: n3 === 5 }
 ];
-$('#labs').innerHTML = L.map(([h, n, t, w, c, d, st, ok]) => `<div class="lc"><div class="tp" style="background:${c}"><span class="w">${w}</span><div class="n">${n}</div><h2>${t}</h2></div>
-  <div class="bd"><p>${d}</p><div class="st">${ok ? '✅ ' : '📍 '}${st}</div><a class="btn" style="background:${c};box-shadow:none" href="${h}">Entrar ➜</a></div></div>`).join('');
+$('#stage').insertAdjacentHTML('beforeend', L.map(s => `<a class="pin ${s.ok ? 'done' : ''}" href="${s.h}" style="left:${s.x}%;top:${s.y}%;--k:${s.k}"><span class="lbl"><small>ESTACIÓN ${s.id} · ${s.w}</small><b>${s.t}</b><em>${s.st}</em></span><span class="dot"><span>${s.ok ? '✓' : s.id}</span></span></a>`).join(''));
+$('#track').innerHTML = L.map((s, i) => `${i ? `<span class="ln ${s.ok || L[i - 1].ok ? 'on' : ''}"></span>` : ''}<span class="nd ${s.ok ? 'on' : ''}"></span>`).join('');
+const nx = L.find(s => !s.ok); if (nx) { $('#goNext').href = nx.h; $('#goNext').textContent = `Entrar a la estación ${nx.id} ➜`; } else { $('#goNext').textContent = '✔ Laboratorio completo'; }
+$('#labs').innerHTML = L.map(s => `<div class="lc" style="--k:${s.k}"><span class="w">${s.w}</span><div class="im"><img src="assets/img/${s.img}" alt=""></div>
+  <div class="bd"><div class="n">ESTACIÓN ${s.id}</div><h2>${s.t}</h2><p>${s.d}</p><div class="st">${s.ok ? '✔ ' : '◌ '}${s.st}</div><a class="btn" href="${s.h}">Entrar ➜</a></div></div>`).join('');
 </script>
 </body>
 </html>

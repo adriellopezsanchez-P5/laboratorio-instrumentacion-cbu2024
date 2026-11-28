@@ -4,75 +4,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A3 · Bitácora de reflexión · Laboratorio de Instrumentación CBU 2024</title>
+<link rel="icon" href="assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lab.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <style>
-:root{--c:#7C3AED;--cl:#F1EBFD}
-.lab{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-@media (max-width:980px){.lab{grid-template-columns:1fr}}
-.preview{position:sticky;top:76px}
-@media (max-width:980px){.preview{position:static}}
-.st{border-radius:16px;padding:16px;margin-bottom:14px;background:#fff;box-shadow:var(--shadow);border-top:6px solid var(--k)}
-.st h3{margin:0 0 4px;color:var(--k);font-size:16px}
-.st .q{font-weight:600;margin:0 0 8px;font-size:14px}
-.starters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
-.starters button{border:1.5px dashed var(--k);background:#fff;color:var(--k);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
-.st textarea{min-height:110px}
-/* póster */
-.poster{background:linear-gradient(160deg,#2b1a52,#3B3F9A 55%,#385623);border-radius:18px;padding:18px;color:#fff}
-.poster .ph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}
-.poster .ph .t{font-weight:800;font-size:19px;line-height:1.2}
-.poster .ph .m{font-size:11.5px;opacity:.85;text-align:right}
+:root{--c:#FB7185;--c2:#F59E0B}
+.stage{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+@media (max-width:900px){.stage{grid-template-columns:1fr}}
+.stage .vis{position:relative;border-radius:20px;aspect-ratio:4/3;background:radial-gradient(circle at 50% 45%,rgba(251,113,133,.18),transparent 65%)}
+.stage .vis img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:float 7s ease-in-out infinite}
+.stage .tag{position:absolute;left:14px;top:14px;font-family:var(--fm);font-size:11px;letter-spacing:1.4px;color:var(--coral);background:rgba(6,10,20,.7);border:1px solid var(--line2);padding:5px 10px;border-radius:8px}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media (max-width:1000px){.lab{grid-template-columns:1fr}}
+.preview{position:sticky;top:84px}
+@media (max-width:1000px){.preview{position:static}}
+.st{position:relative;border-radius:18px;padding:16px;margin-bottom:14px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.st::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--k);box-shadow:0 0 14px var(--k)}
+.st .sn{font-family:var(--fm);font-size:11px;letter-spacing:1.4px;color:var(--k)}
+.st h3{margin:2px 0 4px;color:#fff;font-size:17px}
+.st .q{font-weight:500;margin:0 0 10px;font-size:14px;color:var(--ink2)}
+.starters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.starters button{border:1px dashed var(--k);background:transparent;color:var(--k);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600}
+.starters button:hover{background:rgba(255,255,255,.05)}
+.st textarea{min-height:116px}
+.poster{position:relative;background:radial-gradient(120% 80% at 0% 0%,#1E3A8A,transparent 55%),radial-gradient(100% 80% at 100% 100%,#6D28D9,transparent 55%),#0B1226;border:1px solid var(--line2);border-radius:20px;padding:20px;color:#fff;overflow:hidden}
+.poster::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.poster>*{position:relative;z-index:1}
+.poster .ph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:14px}
+.poster .ph .k{font-family:var(--fm);font-size:10.5px;letter-spacing:1.6px;color:#7DD3FC}
+.poster .ph .t{font-family:var(--fh);font-weight:700;font-size:21px;line-height:1.15}
+.poster .ph .m{font-size:11.5px;color:#C3CEE0;text-align:right;line-height:1.5}
 .quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:520px){.quad{grid-template-columns:1fr}}
-.qd{background:#fff;color:var(--ink);border-radius:14px;padding:11px 12px;font-size:12.5px;border-top:5px solid var(--k);min-height:120px}
-.qd b.h{display:block;color:var(--k);font-size:12.5px;margin-bottom:4px}
-.qd .e{color:#aab;font-style:italic}
-.comp{grid-column:1/-1;background:#FFF7DD;border-top-color:var(--gold)}
-.pfoot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:12px;align-items:center;flex-wrap:wrap}
+.qd{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 12px;font-size:12.5px;color:#E7EEF9;border-top:3px solid var(--k);min-height:118px;line-height:1.5}
+.qd b.h{display:block;color:var(--k);font-family:var(--fm);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px}
+.qd .e{color:#7686A3;font-style:italic}
+.comp{grid-column:1/-1;background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.35)}
+.comp b{color:#FCD34D}
+.pfoot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:11.5px;align-items:center;flex-wrap:wrap;font-family:var(--fm);color:#C3CEE0}
 .thermo{display:flex;align-items:center;gap:8px}
-.thermo .tb{width:120px;height:10px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden}
-.thermo .tb i{display:block;height:100%;background:linear-gradient(90deg,#F2C94C,#7FD1C7)}
-.word{background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-weight:700}
+.thermo .tb{width:120px;height:8px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.thermo .tb i{display:block;height:100%;background:linear-gradient(90deg,#FB7185,#F59E0B,#34D399);box-shadow:0 0 10px rgba(245,158,11,.6)}
+.word{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-weight:700;color:#fff}
 .cot{display:grid;gap:8px}
-.ci{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff}
-.ci .tx{flex:1;font-size:13.5px}
-.ci .pt{font-weight:800;color:var(--c);font-size:13px;width:42px;text-align:right}
+.ci{display:flex;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.02)}
+.ci .tx{flex:1;font-size:13.5px;color:var(--ink2)}
+.ci .pt{font-family:var(--fm);font-weight:700;color:var(--amber);font-size:12.5px;width:46px;text-align:right}
 .ci .seg{display:flex;gap:4px}
-.ci .seg button{border:1.5px solid var(--line);background:#fafafa;border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.ci .seg button.si.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.ci .seg button{border:1px solid var(--line2);background:transparent;border-radius:9px;padding:5px 11px;font-family:var(--fm);font-size:12px;font-weight:700;color:var(--ink2)}
+.ci .seg button.si.on{background:var(--ok);border-color:var(--ok);color:#06101f}
 .ci .seg button.no.on{background:var(--bad);border-color:var(--bad);color:#fff}
-.ci .hint{font-size:11.5px;color:var(--muted)}
-.tot{font-size:22px;font-weight:800;color:var(--c)}
-input[type=range]{width:100%;accent-color:var(--c)}
+.ci .hint{font-size:11.5px;color:var(--muted);font-family:var(--fm)}
+.tot{font-family:var(--fh);font-size:24px;font-weight:700;color:var(--amber)}
+input[type=range]{width:100%;accent-color:var(--coral)}
 </style>
 </head>
 <body>
 <main class="wrap">
 
   <section class="card main">
-    <div class="kicker">Actividad 3 · 25% · Reflexión final</div>
-    <h1>💭 Bitácora de mi práctica docente</h1>
+   <div class="stage"><div>
+    <div class="kicker">Estación 03 · Actividad 3 · 25%</div>
+    <h1><span class="grad">Bitácora de mi práctica docente</span></h1>
     <p class="lead">Reflexiona sobre lo que aprendiste en los cursos de instrumentación, los cambios en tu práctica, los desafíos que enfrentas y tu compromiso para seguir mejorando. Responde con <b>ejemplos de tu práctica</b>; mientras escribes, tu bitácora se va armando del lado derecho.</p>
+   </div><div class="vis"><span class="tag">STATION 03 · REFLECTION CORNER</span><img src="assets/img/station-a3.webp" alt="Rincón de reflexión con sillón, lámpara y burbuja holográfica"></div></div>
   </section>
 
   <div class="lab">
     <div>
-      <div class="st" style="--k:#0F766E"><h3>🧳 Estación 1 · Lo que cambió</h3><p class="q">1. ¿Qué cambios he incorporado en mi práctica docente a partir de los cursos de instrumentación?</p>
+      <div class="st" style="--k:#38BDF8"><div class="sn">PASO 01 · CAMBIOS</div><h3>🧳 Lo que cambió en mi práctica</h3><p class="q">1. ¿Qué cambios he incorporado en mi práctica docente a partir de los cursos de instrumentación?</p>
         <div class="starters" data-for="p1"><button>Antes yo… y ahora…</button><button>Un cambio concreto fue…</button><button>Aprendí que…</button></div>
         <div class="field"><textarea data-f="p1" placeholder="Menciona al menos un aprendizaje del curso y un cambio concreto, con un ejemplo de tu clase."></textarea><div class="count" data-c="p1" data-min="250"></div></div></div>
 
-      <div class="st" style="--k:#1D4ED8"><h3>🌱 Estación 2 · Lo que ganan mis estudiantes</h3><p class="q">2. ¿Cómo han contribuido estos aprendizajes a mejorar las experiencias de enseñanza y aprendizaje de mis estudiantes?</p>
+      <div class="st" style="--k:#8B5CF6"><div class="sn">PASO 02 · IMPACTO</div><h3>🌱 Lo que ganan mis estudiantes</h3><p class="q">2. ¿Cómo han contribuido estos aprendizajes a mejorar las experiencias de enseñanza y aprendizaje de mis estudiantes?</p>
         <div class="starters" data-for="p2"><button>Mis estudiantes ahora…</button><button>Lo noté cuando…</button><button>Esto les ayuda a…</button></div>
         <div class="field"><textarea data-f="p2" placeholder="Argumenta con una situación real: ¿qué cambió en la participación, comprensión o motivación del grupo?"></textarea><div class="count" data-c="p2" data-min="250"></div></div></div>
 
-      <div class="st" style="--k:#B45309"><h3>🔧 Estación 3 · Lo que necesito fortalecer</h3><p class="q">3. ¿Qué aspectos de mi práctica docente necesito fortalecer para continuar mejorando?</p>
+      <div class="st" style="--k:#F59E0B"><div class="sn">PASO 03 · RETOS</div><h3>🔧 Lo que necesito fortalecer</h3><p class="q">3. ¿Qué aspectos de mi práctica docente necesito fortalecer para continuar mejorando?</p>
         <div class="starters" data-for="p3"><button>Una dificultad que enfrenté fue…</button><button>Todavía me cuesta…</button><button>Necesito fortalecer…</button></div>
         <div class="field"><textarea data-f="p3" placeholder="Reconoce con honestidad dificultades y áreas de oportunidad."></textarea><div class="count" data-c="p3" data-min="200"></div></div></div>
 
-      <div class="st" style="--k:#BF8F00"><h3>🎯 Estación 4 · Mi compromiso de mejora</h3><p class="q">Una acción concreta, viable y verificable.</p>
+      <div class="st" style="--k:#FB7185"><div class="sn">PASO 04 · COMPROMISO</div><h3>🎯 Mi compromiso de mejora</h3><p class="q">Una acción concreta, viable y verificable.</p>
         <div class="field"><label>Acción concreta que realizaré</label><textarea data-f="acc" placeholder="Ej. En el primer parcial de 2027A diseñaré dos secuencias con aula invertida para el Módulo I…"></textarea><div class="count" data-c="acc" data-min="80"></div></div>
         <div class="field"><label>Cómo identificaré mis avances</label><textarea data-f="ava" placeholder="Ej. Revisaré con una lista de cotejo la participación del grupo y compararé los productos con los del semestre anterior…"></textarea><div class="count" data-c="ava" data-min="80"></div></div>
         <div class="grid2" style="gap:10px">
@@ -101,7 +115,7 @@ input[type=range]{width:100%;accent-color:var(--c)}
   </div>
 
 </main>
-<footer class="ft">Laboratorio de Instrumentación CBU 2024 · Desarrollo personal y emocional · Liderazgo</footer>
+<footer class="ft">LAB·INSTRUMENTACIÓN // CBU 2024 // DESARROLLO PERSONAL Y EMOCIONAL · LIDERAZGO</footer>
 
 <script src="assets/lab.js"></script>
 <script>
@@ -125,15 +139,15 @@ const show = (k, ph) => L(k) ? nl2br(B[k]) : `<span class="e">${ph}</span>`;
 function render() {
   const u = Store.get().user || {};
   $('#nivTx').textContent = (B.niv || 6) + '/10';
-  $('#poster').innerHTML = `<div class="ph"><div><div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.8">Reflexión final · A3</div><div class="t">Bitácora de mi práctica docente</div></div>
+  $('#poster').innerHTML = `<div class="ph"><div><div class="k">REFLEXIÓN FINAL · A3</div><div class="t">Bitácora de mi práctica docente</div></div>
       <div class="m"><b>${esc(u.nombre || '')}</b><br>${esc(u.plantel || '')}<br>${esc(u.asig || '')}</div></div>
     <div class="quad">
-      <div class="qd" style="--k:#0F766E"><b class="h">🧳 Lo que cambió en mi práctica</b>${show('p1', 'Escribe en la estación 1…')}</div>
-      <div class="qd" style="--k:#1D4ED8"><b class="h">🌱 Lo que ganan mis estudiantes</b>${show('p2', 'Escribe en la estación 2…')}</div>
-      <div class="qd" style="--k:#B45309;grid-column:1/-1"><b class="h">🔧 Lo que necesito fortalecer</b>${show('p3', 'Escribe en la estación 3…')}</div>
-      <div class="qd comp" style="--k:#8A6500"><b class="h">🎯 Mi compromiso de mejora</b><b>Acción:</b> ${show('acc', 'Pendiente…')}<br><b>Cómo identificaré mis avances:</b> ${show('ava', 'Pendiente…')}</div>
+      <div class="qd" style="--k:#7DD3FC"><b class="h">🧳 Lo que cambió en mi práctica</b>${show('p1', 'Escribe en el paso 01…')}</div>
+      <div class="qd" style="--k:#C4B5FD"><b class="h">🌱 Lo que ganan mis estudiantes</b>${show('p2', 'Escribe en el paso 02…')}</div>
+      <div class="qd" style="--k:#FCD34D;grid-column:1/-1"><b class="h">🔧 Lo que necesito fortalecer</b>${show('p3', 'Escribe en el paso 03…')}</div>
+      <div class="qd comp" style="--k:#FDA4AF"><b class="h">🎯 Mi compromiso de mejora</b><b>Acción:</b> ${show('acc', 'Pendiente…')}<br><b>Cómo identificaré mis avances:</b> ${show('ava', 'Pendiente…')}</div>
     </div>
-    <div class="pfoot"><div class="thermo">Preparación para 2027A <div class="tb"><i style="width:${(B.niv || 6) * 10}%"></i></div> <b>${B.niv || 6}/10</b></div>${L('pal') ? `<span class="word">✨ ${esc(B.pal)}</span>` : ''}<span style="opacity:.8">${esc(CONFIG.curso)} · ${new Date().toLocaleDateString('es-MX', { dateStyle: 'long' })}</span></div>`;
+    <div class="pfoot"><div class="thermo">Preparación para 2027A <div class="tb"><i style="width:${(B.niv || 6) * 10}%"></i></div> <b>${B.niv || 6}/10</b></div>${L('pal') ? `<span class="word">✨ ${esc(B.pal)}</span>` : ''}<span>${esc(CONFIG.curso)} · ${new Date().toLocaleDateString('es-MX', { dateStyle: 'long' })}</span></div>`;
   $$('.count').forEach(c => { const n = L(c.dataset.c), m = +c.dataset.min; c.textContent = n >= m ? `✔ ${n} caracteres` : `${n} / ${m} caracteres sugeridos`; c.classList.toggle('ok', n >= m); });
   $('#cot').innerHTML = COT.map(([t, p, f], i) => { const s = B.cot[i]; return `<div class="ci"><div class="tx">${t}<div class="hint">${f() ? '💡 Tu texto parece cumplirlo' : '💡 Aún parece incompleto'}</div></div>
      <div class="seg"><button class="si ${s === 1 ? 'on' : ''}" data-ck="${i}" data-v="1">Sí</button><button class="no ${s === 0 ? 'on' : ''}" data-ck="${i}" data-v="0">No</button></div><div class="pt">${s === 1 ? p : 0}/${p}</div></div>`; }).join('');

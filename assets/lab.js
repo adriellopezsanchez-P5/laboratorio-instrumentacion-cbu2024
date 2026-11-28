@@ -9,10 +9,17 @@ const CONFIG = {
   asignaturas: 'Desarrollo personal y emocional · Liderazgo',
   instructor: 'M. en Doc. Adriel López Sánchez',
   fechas: '30 de noviembre al 4 de diciembre de 2026',
-  // Pega aquí el link para responder TU copia del cuestionario A1 (Forms → Recopilar respuestas → copiar vínculo).
-  // Si lo dejas vacío, el laboratorio indicará que el cuestionario oficial está en la tarea de Teams.
-  formsA1: ''
+  sal: 'CBU2024-DPyE-LID'
 };
+
+/* Código de verificación de la constancia A1 (FNV-1a). El instructor puede comprobarlo en verificar.html */
+function verifCode(nombre, cal, fecha) {
+  const s = [String(nombre || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), Number(cal).toFixed(1), fecha, CONFIG.sal].join('|');
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  const x = h.toString(36).toUpperCase().padStart(7, '0');
+  return x.slice(0, 4) + '-' + x.slice(4);
+}
 
 const KEY = 'instrCBU2024_v1';
 const $ = (s, r = document) => r.querySelector(s);
@@ -43,7 +50,7 @@ async function snap(el, name) {
   if (typeof html2canvas === 'undefined') { toast('No se pudo cargar la herramienta de captura. Toma una captura de pantalla.', true); return; }
   toast('⏳ Generando imagen…');
   try {
-    const c = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+    const c = await html2canvas(el, { scale: 2, backgroundColor: null, useCORS: true });
     const a = document.createElement('a'); a.download = name + '.png'; a.href = c.toDataURL('image/png'); a.click();
     toast('✅ Imagen descargada');
   } catch (e) { toast('No se pudo generar la imagen. Toma una captura de pantalla.', true); }
@@ -52,9 +59,9 @@ async function snap(el, name) {
 /* Descarga como documento de Word (HTML compatible con Word) */
 function downloadDoc(innerHTML, name, title) {
   const css = `body{font-family:Arial,sans-serif;font-size:11pt;color:#1F2937}
-  h1{font-size:15pt;color:#385623;margin:0 0 4pt}h2{font-size:12pt;color:#385623;margin:12pt 0 4pt}
-  table{border-collapse:collapse;width:100%;margin:4pt 0 10pt}th,td{border:1px solid #9fb08f;padding:5pt;vertical-align:top;text-align:left;font-size:10.5pt}
-  th{background:#EEF3EA;color:#385623}thead th{background:#385623;color:#fff}.sec{font-weight:bold;color:#385623;margin:12pt 0 4pt}
+  h1{font-size:15pt;color:#312E81;margin:0 0 4pt}h2{font-size:12pt;color:#312E81;margin:12pt 0 4pt}
+  table{border-collapse:collapse;width:100%;margin:4pt 0 10pt}th,td{border:1px solid #C7CCE0;padding:5pt;vertical-align:top;text-align:left;font-size:10.5pt}
+  th{background:#EEF0FB;color:#312E81}thead th{background:#312E81;color:#fff}.sec{font-weight:bold;color:#312E81;margin:12pt 0 4pt}
   .sh-top .m,.foot,.cite{font-size:9pt;color:#5B6470}.empty{color:#999;font-style:italic}`;
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(title || name)}</title><style>${css}</style></head><body>${innerHTML}</body></html>`;
   const blob = new Blob(['﻿', html], { type: 'application/msword' });
@@ -65,12 +72,12 @@ function downloadDoc(innerHTML, name, title) {
 /* ======== Barra superior ======== */
 function renderTop(active) {
   const u = Store.get().user;
-  const links = [['index.html', '🏠 Inicio', 'home'], ['a1-boveda.html', '🃏 A1 Bóveda', 'a1'], ['a2-secuencia.html', '🧩 A2 Secuencia', 'a2'], ['a3-bitacora.html', '💭 A3 Bitácora', 'a3']];
+  const links = [['index.html', '00 · LAB', 'home'], ['a1-boveda.html', '01 · BÓVEDA', 'a1'], ['a2-secuencia.html', '02 · SECUENCIA', 'a2'], ['a3-bitacora.html', '03 · BITÁCORA', 'a3']];
   const top = document.createElement('header'); top.className = 'top';
   top.innerHTML = `<div class="wrap">
-    <a class="brand" href="index.html">🧭 Laboratorio de Instrumentación<small>CBU 2024 · ${esc(CONFIG.asignaturas.toUpperCase())}</small></a>
+    <a class="brand" href="index.html"><span class="logo"><i>LAB</i></span><span><b>Laboratorio de Instrumentación</b><small>CBU 2024 · DPyE · Liderazgo</small></span></a>
     <nav class="topnav">${links.map(l => `<a href="${l[0]}" class="${l[2] === active ? 'on' : ''}">${l[1]}</a>`).join('')}</nav>
-    <div class="who">${u ? `<b>${esc(u.nombre)}</b><br>${esc(u.plantel)} · ${esc(u.asig)} <button id="editUser">editar</button>` : 'Sin registrar'}</div>
+    <div class="who">${u ? `<b>${esc(u.nombre)}</b><br>${esc(u.plantel)} · ${esc(u.asig)} <button id="editUser">[editar]</button>` : 'Sin registrar'}</div>
   </div>`;
   document.body.prepend(top);
   const ed = $('#editUser'); if (ed) ed.onclick = () => askUser(true);
@@ -83,8 +90,9 @@ function askUser(force = false, onDone) {
   let m = $('#userModal');
   if (!m) {
     m = document.createElement('div'); m.className = 'modal'; m.id = 'userModal';
-    m.innerHTML = `<div class="box" style="max-width:520px"><div class="hd"><div><div class="kicker">Antes de empezar</div><h2>👋 Regístrate en el laboratorio</h2></div></div>
+    m.innerHTML = `<div class="box" style="max-width:520px"><div class="hd"><div><div class="kicker">Acceso al laboratorio</div><h2>👋 Regístrate</h2></div></div>
       <div class="bd">
+        <p class="lead" style="margin:0 0 14px">Tus datos aparecerán en tus evidencias descargables.</p>
         <div class="field"><label for="uNom">Nombre completo</label><input id="uNom" autocomplete="name" placeholder="Ej. Ana López Pérez"></div>
         <div class="field"><label for="uPla">Plantel</label><input id="uPla" placeholder="Ej. Sor Juana Inés de la Cruz"></div>
         <div class="field"><label for="uAsig">Asignatura que impartirás en 2027A</label>
