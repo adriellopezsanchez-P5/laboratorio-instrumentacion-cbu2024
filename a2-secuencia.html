@@ -100,6 +100,7 @@
 .ux .sec{font-family:Arial,sans-serif;font-weight:900;color:#0B4A0B;font-size:19px;margin:18px 0 8px;text-align:center}
 .ux .empty{color:#9a9a9a;font-style:italic}
 .ux .badge{display:inline-block;background:#003E00;color:#fff;border-radius:3px;padding:0 5px;font-size:10.5px;font-weight:700;margin-left:4px}
+.ux .ncga{font-size:10.5px;color:#666;font-style:italic;margin-top:6px}
 .ux .foot{position:absolute;left:0;right:0;bottom:0;height:44px;background:#5D6D5C;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:11.5px}
 .ux .foot b{font-weight:700}
 .ux .ex{position:absolute;top:14px;right:40px;background:#8C7A12;color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:3px;letter-spacing:1px}
@@ -147,6 +148,7 @@
             <div class="field"><label>2 · Módulo</label><select data-f="mod" disabled><option value="">Elige la asignatura</option></select></div>
             <div class="field"><label>3 · Tema</label><select data-f="tema" disabled><option value="">Elige el módulo</option></select></div>
           </div>
+          <p class="cite" style="margin:-4px 0 10px">ⓘ Datos tomados de las planeaciones didácticas 2026, en proceso de aprobación por el Consejo General Académico.</p>
           <div class="auto empty" id="autoBox">Al elegir asignatura, módulo y tema aparecerán aquí el propósito del módulo, los propósitos formativos, el contenido temático y la meta educativa.</div>
         </fieldset>
         <fieldset class="fs"><legend>1️⃣ Datos de la secuencia</legend>
@@ -276,6 +278,7 @@ function sheet(D) {
       <tr><td class="g">Tipo de evaluación</td><td class="w">${tipos}</td></tr>
       <tr><td class="o">Articulación curricular</td><td class="w">${v(D.art)}</td></tr>
       <tr><td class="o">Retroalimentación</td><td class="w">${v(D.retro)}</td></tr></table>
+    ${R.ej ? '' : `<div class="ncga">Nota: ${esc(NOTA_CGA)}</div>`}
     <div class="foot"><span><b>A2 · Diseño de una secuencia didáctica integradora</b></span><span>${R.ej ? 'Ejemplo ilustrativo' : esc(u.nombre || '') + ' · ' + fechaHoy()}</span></div>
   </div>`;
 }

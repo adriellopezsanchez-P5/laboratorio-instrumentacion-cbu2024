@@ -202,4 +202,11 @@ function askUser(force = false, onDone) {
   return null;
 }
 
+/* Nota sobre la aprobación de los programas y planeaciones 2026 */
+const NOTA_CGA = 'Los programas de estudio y las planeaciones didácticas 2026 de Desarrollo personal y emocional y de Liderazgo están en proceso de aprobación por el Consejo General Académico. Los datos curriculares se muestran solo con fines de capacitación; los formatos oficiales podrán compartirse una vez aprobados.';
+(function addNota() {
+  const f = document.querySelector('footer.ft'); if (!f || f.querySelector('.nota-cga')) return;
+  const n = document.createElement('p'); n.className = 'nota-cga'; n.textContent = 'ⓘ Nota: ' + NOTA_CGA; f.appendChild(n);
+})();
+
 function fechaHoy() { return new Date().toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' }); }

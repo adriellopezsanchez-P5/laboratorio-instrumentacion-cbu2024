@@ -138,6 +138,8 @@ h3{font-size:17px;margin:16px 0 6px}
 .sheet .empty{color:#A0A8B8;font-style:italic}
 .sheet .foot{font-size:11px;color:#64748B;margin-top:10px;text-align:right}
 
+footer.ft .nota-cga{max-width:820px;margin:10px auto 0;font-family:var(--fb);font-size:12px;letter-spacing:0;line-height:1.5;color:var(--ink2);border:1px solid rgba(245,158,11,.35);background:rgba(245,158,11,.06);border-radius:12px;padding:9px 13px}
 footer.ft{color:var(--muted);font-size:12px;text-align:center;padding:24px 16px 40px;font-family:var(--fm);letter-spacing:.3px}
-@media print{.top,.noprint,footer.ft{display:none!important}body{background:#fff}body::before{display:none}}
+@media print{.top,.noprint,footer.ft .nota-cga{max-width:820px;margin:10px auto 0;font-family:var(--fb);font-size:12px;letter-spacing:0;line-height:1.5;color:var(--ink2);border:1px solid rgba(245,158,11,.35);background:rgba(245,158,11,.06);border-radius:12px;padding:9px 13px}
+footer.ft{display:none!important}body{background:#fff}body::before{display:none}}
 @media (max-width:760px){.top{position:static}.who{margin-left:0;text-align:left}.brand small{display:none}}
