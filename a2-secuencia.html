@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lab.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="assets/vendor/html2canvas.min.js" defer></script>
+<script src="assets/vendor/docx.umd.js" defer></script>
 <style>
 :root{--c:#8B5CF6;--c2:#38BDF8}
 .stage{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
@@ -130,11 +131,10 @@
       <div class="card">
         <div class="kicker">Descarga tu evidencia</div>
         <h2>📥 Entrega en Teams</h2>
-        <p class="lead">Descarga tu secuencia en Word y súbela a la tarea <b>A2</b>. También puedes guardar una imagen o imprimirla en PDF.</p>
+        <p class="lead">Descarga tu secuencia en Word y súbela a la tarea <b>A2</b>. También puedes guardar una imagen.</p>
         <div class="row" style="margin-top:12px">
           <button class="btn" id="dlDoc">📄 Descargar en Word</button>
           <button class="btn alt" id="dlPng">🖼️ Descargar imagen</button>
-          <button class="btn alt" id="print">🖨️ Imprimir / PDF</button>
         </div>
         <div class="key">💡 <b>Tip:</b> si tu escuela usa el formato oficial, puedes copiar el contenido del documento descargado y pegarlo en las tablas del formato «A2. Diseño de una secuencia didáctica».</div>
       </div>
@@ -176,7 +176,7 @@ function sheetHTML(D, opts = {}) {
       <tr><th>Metodología activa</th><td>${D.metod ? '<b>' + esc(D.metod) + '.</b> ' : ''}${v(D.mjust, D.metod ? 'Falta explicar su pertinencia…' : 'Pendiente…')}</td></tr>
     </table>
     <div class="sec">2. Momentos de la secuencia didáctica</div>
-    <table><thead><tr><th style="width:14%">Momento</th><th>Actividades de enseñanza y aprendizaje</th><th style="width:22%">Recursos</th><th style="width:10%">Tiempo</th></tr></thead>
+    <table><thead><tr><th style="width:17%">Momento</th><th>Actividades de enseñanza y aprendizaje</th><th style="width:22%">Recursos</th><th style="width:10%">Tiempo</th></tr></thead>
       ${MOM.map(([k, n]) => `<tr><td><b>${n.replace(/^\S+\s/, '')}</b></td><td><b>Docente:</b> ${v(D[k + '_doc'])}<br><b>Estudiantes:</b> ${v(D[k + '_est'])}</td><td>${v(D[k + '_rec'])}</td><td>${D[k + '_min'] ? esc(D[k + '_min']) + ' min' : v('', '__ min')}</td></tr>`).join('')}
     </table>
     <div class="sec">3. Producto e instrumento de evaluación al cierre de la secuencia</div>
@@ -229,7 +229,7 @@ document.addEventListener('input', e => {
   const f = e.target.dataset.f; if (f) { D[f] = e.target.value; saveD(); upd(); }
   const t = e.target.dataset.t; if (t) { D.tipo = $$('[data-t]').filter(x => x.checked).map(x => x.dataset.t); saveD(); upd(); }
 });
-$('#clear').onclick = () => { if (confirm('¿Borrar todo tu lienzo? Esta acción no se puede deshacer.')) { D = { tipo: [] }; saveD(); $$('[data-f]').forEach(el => el.value = ''); $$('[data-t]').forEach(el => el.checked = false); upd(); } };
+$('#clear').onclick = async () => { if (await askConfirm('¿Borrar todo tu lienzo? Esta acción no se puede deshacer.')) { D = { tipo: [] }; saveD(); $$('[data-f]').forEach(el => el.value = ''); $$('[data-t]').forEach(el => el.checked = false); upd(); } };
 
 /* ---------- Rúbrica (autoevaluación orientativa) ---------- */
 const len = k => (D[k] || '').trim().length;
@@ -256,7 +256,6 @@ $$('.tabs button').forEach(b => b.onclick = () => tab(b.dataset.tab));
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) tab(g.dataset.go); });
 $('#dlDoc').onclick = () => downloadDoc(sheetHTML(D), 'A2_secuencia_didactica_' + slug(), 'A2. Diseño de una secuencia didáctica integradora');
 $('#dlPng').onclick = () => { tab('p2'); setTimeout(() => snap($('#mySheet .sheet'), 'A2_secuencia_didactica_' + slug()), 350); };
-$('#print').onclick = () => { const w = window.open('', '_blank'); w.document.write(`<html><head><title>A2 secuencia</title><link rel="stylesheet" href="assets/lab.css"></head><body style="padding:20px;background:#fff">${sheetHTML(D)}<script>setTimeout(()=>print(),600)<\/script></body></html>`); w.document.close(); };
 upd();
 </script>
 </body>

@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lab.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="assets/vendor/html2canvas.min.js" defer></script>
+<script src="assets/vendor/docx.umd.js" defer></script>
 <style>
 :root{--c:#FB7185;--c2:#F59E0B}
 .stage{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
@@ -158,7 +159,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-ck]'); if (b) { B.cot[b.dataset.ck] = +b.dataset.v; save(); render(); return; }
   const s = e.target.closest('.starters button'); if (s) { const k = s.parentElement.dataset.for, ta = $(`[data-f="${k}"]`); ta.value = (ta.value ? ta.value.trimEnd() + (ta.value.trim().endsWith('.') ? ' ' : '. ') : '') + s.textContent.replace('…', ' '); ta.focus(); B[k] = ta.value; save(); render(); }
 });
-$('#clear').onclick = () => { if (confirm('¿Borrar tu bitácora?')) { B = { niv: 6, cot: {} }; save(); $$('[data-f]').forEach(el => el.value = el.dataset.f === 'niv' ? 6 : ''); render(); } };
+$('#clear').onclick = async () => { if (await askConfirm('¿Borrar tu bitácora?')) { B = { niv: 6, cot: {} }; save(); $$('[data-f]').forEach(el => el.value = el.dataset.f === 'niv' ? 6 : ''); render(); } };
 $('#dlPng').onclick = () => snap($('#poster'), 'A3_bitacora_reflexion_' + slug());
 $('#dlDoc').onclick = () => {
   const u = Store.get().user || {}, a = k => L(k) ? nl2br(B[k]) : '<span class="empty">Sin respuesta</span>';

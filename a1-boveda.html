@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lab.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="assets/vendor/html2canvas.min.js" defer></script>
 <style>
 :root{--c:#38BDF8;--c2:#8B5CF6}
 .stage{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
@@ -347,8 +347,8 @@ function showFinal() {
   $('#att2').style.display = (A.mode === 'oficial' && A.att < MAXI) ? '' : 'none';
 }
 $('#dlCert').onclick = () => snap($('#cert'), 'A1_constancia_MCCEMS_' + slug());
-$('#att2').onclick = () => { if (confirm('¿Iniciar tu segundo intento oficial? El tablero se reinicia; se conservará tu mejor calificación.')) { Object.assign(A, fresh(), { att: 2, mode: 'oficial' }); save(); renderDeck(); scrollTo({ top: 0, behavior: 'smooth' }); } };
-$('#practice').onclick = () => { if (confirm('¿Reiniciar el tablero en modo práctica? Tu calificación oficial no cambia.')) { Object.assign(A, fresh(), { mode: 'practica' }); save(); renderDeck(); scrollTo({ top: 0, behavior: 'smooth' }); } };
+$('#att2').onclick = async () => { if (await askConfirm('¿Iniciar tu segundo intento oficial? El tablero se reinicia; se conservará tu mejor calificación.')) { Object.assign(A, fresh(), { att: 2, mode: 'oficial' }); save(); renderDeck(); scrollTo({ top: 0, behavior: 'smooth' }); } };
+$('#practice').onclick = async () => { if (await askConfirm('¿Reiniciar el tablero en modo práctica? Tu calificación oficial no cambia.')) { Object.assign(A, fresh(), { mode: 'practica' }); save(); renderDeck(); scrollTo({ top: 0, behavior: 'smooth' }); } };
 
 function closeM() { $$('.modal').forEach(m => { if (m.id !== 'userModal') m.classList.remove('show'); }); }
 document.addEventListener('click', e => {

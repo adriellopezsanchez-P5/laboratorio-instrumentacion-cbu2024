@@ -46,27 +46,83 @@ function slug() {
   return (u.nombre || 'docente').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '_');
 }
 
+/* Guardar archivos: en Claude usa la capacidad "downloads"; en GitHub Pages, descarga normal */
+let _dl;
+(async () => { try { if (window.claude && claude.use) _dl = await claude.use('downloads'); } catch (e) { _dl = null; } })();
+async function saveFile(filename, blob) {
+  if (_dl) {
+    try { await _dl.save({ filename, data: blob }); toast('✅ Archivo guardado'); }
+    catch (e) { if (e && e.code === 'declined') toast('Descarga cancelada', true); else toast('No se pudo guardar el archivo aquí. Ábrelo desde el navegador.', true); }
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('✅ Archivo descargado');
+}
+
 async function snap(el, name) {
   if (typeof html2canvas === 'undefined') { toast('No se pudo cargar la herramienta de captura. Toma una captura de pantalla.', true); return; }
   toast('⏳ Generando imagen…');
   try {
     const c = await html2canvas(el, { scale: 2, backgroundColor: null, useCORS: true });
-    const a = document.createElement('a'); a.download = name + '.png'; a.href = c.toDataURL('image/png'); a.click();
-    toast('✅ Imagen descargada');
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    await saveFile(name + '.png', blob);
   } catch (e) { toast('No se pudo generar la imagen. Toma una captura de pantalla.', true); }
 }
 
-/* Descarga como documento de Word (HTML compatible con Word) */
-function downloadDoc(innerHTML, name, title) {
-  const css = `body{font-family:Arial,sans-serif;font-size:11pt;color:#1F2937}
-  h1{font-size:15pt;color:#312E81;margin:0 0 4pt}h2{font-size:12pt;color:#312E81;margin:12pt 0 4pt}
-  table{border-collapse:collapse;width:100%;margin:4pt 0 10pt}th,td{border:1px solid #C7CCE0;padding:5pt;vertical-align:top;text-align:left;font-size:10.5pt}
-  th{background:#EEF0FB;color:#312E81}thead th{background:#312E81;color:#fff}.sec{font-weight:bold;color:#312E81;margin:12pt 0 4pt}
-  .sh-top .m,.foot,.cite{font-size:9pt;color:#5B6470}.empty{color:#999;font-style:italic}`;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(title || name)}</title><style>${css}</style></head><body>${innerHTML}</body></html>`;
-  const blob = new Blob(['﻿', html], { type: 'application/msword' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name + '.doc'; a.click();
-  toast('✅ Documento de Word descargado');
+/* Documento de Word (.docx) nativo, generado en el navegador con la librería docx */
+async function downloadDoc(innerHTML, name, title) {
+  if (typeof docx === 'undefined') { toast('No se pudo cargar el generador de Word.', true); return; }
+  const D = docx, NAVY = '312E81';
+  const box = document.createElement('div'); box.innerHTML = innerHTML;
+  const runs = (node, bold = false, color, size) => {
+    const out = [];
+    node.childNodes.forEach(n => {
+      if (n.nodeType === 3) { const t = n.textContent.replace(/\s+/g, ' '); if (t.trim() || (t === ' ' && out.length)) out.push(new D.TextRun({ text: t, bold, color, size, font: 'Arial' })); }
+      else if (n.nodeName === 'BR') out.push(new D.TextRun({ text: '', break: 1 }));
+      else if (n.nodeType === 1) out.push(...runs(n, bold || /^(B|STRONG|TH)$/.test(n.nodeName), n.classList.contains('empty') ? '999999' : color, size));
+    });
+    return out;
+  };
+  const para = (node, opt = {}) => new D.Paragraph({ children: runs(node, opt.bold, opt.color, opt.size), heading: opt.heading, spacing: { after: opt.after ?? 120 } });
+  const table = t => { const hdr = [...t.rows[0].cells]; const ws = hdr.map(c => parseFloat(c.style.width) || 0); const free = Math.max(0, 100 - ws.reduce((a, b) => a + b, 0)), nz = ws.filter(w => !w).length; const W = ws.map(w => w || (nz ? free / nz : 0));
+    const twoCol = hdr.length === 2 && hdr[0].nodeName === 'TH' && !t.tHead; if (twoCol) { W[0] = 30; W[1] = 70; }
+    const TW = W.map(w => Math.round(w / 100 * 10200));
+    return new D.Table({
+    width: { size: 10200, type: D.WidthType.DXA }, columnWidths: TW, layout: D.TableLayoutType.FIXED,
+    rows: [...t.rows].map(tr => new D.TableRow({ children: [...tr.cells].map((c, ci) => {
+      const head = c.nodeName === 'TH', dark = head && c.closest('thead');
+      return new D.TableCell({ columnSpan: c.colSpan || 1, width: TW[ci] ? { size: TW[ci], type: D.WidthType.DXA } : undefined, shading: head ? { fill: dark ? NAVY : 'EEF0FB', type: D.ShadingType.CLEAR, color: 'auto' } : undefined,
+        margins: { top: 60, bottom: 60, left: 90, right: 90 },
+        children: [new D.Paragraph({ children: runs(c, head, dark ? 'FFFFFF' : (head ? NAVY : undefined), 20) })] });
+    }) }))
+  }); };
+  const blocks = [];
+  const walk = el => [...el.children].forEach(n => {
+    const cls = n.classList;
+    if (n.nodeName === 'TABLE') { blocks.push(table(n)); blocks.push(new D.Paragraph({ text: '', spacing: { after: 80 } })); }
+    else if (cls.contains('t') || n.nodeName === 'H1') blocks.push(para(n, { heading: D.HeadingLevel.HEADING_1, bold: true, color: NAVY, size: 30 }));
+    else if (cls.contains('sec') || n.nodeName === 'H2') blocks.push(para(n, { heading: D.HeadingLevel.HEADING_2, bold: true, color: NAVY, size: 24 }));
+    else if (cls.contains('cite') || cls.contains('foot') || cls.contains('m')) blocks.push(para(n, { color: '5B6470', size: 18 }));
+    else if (n.querySelector('table,div,p,h1,h2')) walk(n);
+    else if (n.textContent.trim()) blocks.push(para(n, { size: 22 }));
+  });
+  walk(box);
+  try {
+    const doc = new D.Document({ creator: CONFIG.instructor, title: title || name, styles: { default: { document: { run: { font: 'Arial', size: 22 } } } },
+      sections: [{ properties: { page: { margin: { top: 1000, bottom: 1000, left: 1000, right: 1000 } } }, children: blocks }] });
+    await saveFile(name + '.docx', await D.Packer.toBlob(doc));
+  } catch (e) { console.error(e); toast('No se pudo generar el documento.', true); }
+}
+
+/* Confirmación dentro de la página (los cuadros del navegador no funcionan en todos los visores) */
+function askConfirm(msg, ok = 'Sí, continuar') {
+  return new Promise(res => {
+    let m = $('#cfModal');
+    if (!m) { m = document.createElement('div'); m.className = 'modal'; m.id = 'cfModal'; m.innerHTML = `<div class="box" style="max-width:460px"><div class="hd"><div><div class="kicker">Confirmar</div><h2 id="cfT" style="font-size:19px"></h2></div></div><div class="bd"><div class="row" style="justify-content:flex-end"><button class="btn alt" id="cfNo">Cancelar</button><button class="btn" id="cfYes"></button></div></div></div>`; document.body.appendChild(m); }
+    $('#cfT').textContent = msg; $('#cfYes').textContent = ok; m.classList.add('show');
+    const done = v => { m.classList.remove('show'); res(v); };
+    $('#cfYes').onclick = () => done(true); $('#cfNo').onclick = () => done(false);
+  });
 }
 
 /* ======== Barra superior ======== */
