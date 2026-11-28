@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A1 · Bóveda del MCCEMS · Laboratorio de Instrumentación CBU 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<style>
+:root{--c:#1D4ED8;--cl:#E8EFFC}
+.hud{position:sticky;top:64px;z-index:20;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:10px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border:1.5px solid var(--line)}
+.hud .it{display:flex;flex-direction:column;line-height:1.15}
+.hud .it small{font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.hud .it b{font-size:18px}
+.hearts{font-size:20px;letter-spacing:2px}
+.hearts .lost{filter:grayscale(1);opacity:.35}
+.hud .btns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;width:140px;margin-top:4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#0F766E,#1D4ED8,#B45309,#7C3AED,#BE185D);width:0;transition:width .4s}
+.bloque{margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.bloque .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px}
+.bloque h2{margin:0;font-size:19px}
+.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){.deck{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.deck{grid-template-columns:1fr}}
+.tj{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:0;text-align:left;overflow:hidden;box-shadow:0 3px 0 rgba(0,0,0,.06);transition:transform .12s, box-shadow .12s;min-height:150px;display:flex;flex-direction:column}
+.tj:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.10)}
+.tj .band{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#fff;font-weight:800}
+.tj .band .num{font-size:22px;opacity:.9}
+.tj .band .ico{font-size:24px}
+.tj .bd{padding:10px 14px 12px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tj .bd .ti{font-weight:700;font-size:14.5px;line-height:1.3}
+.tj .st{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;align-self:flex-start}
+.st.new{background:#F1F5F9;color:#475569}
+.st.try{background:#FEF3C7;color:#92400E}
+.st.ok5{background:#DCFCE7;color:#166534}
+.st.okp{background:#FFEDD5;color:#9A3412}
+.tj.done .band{filter:saturate(.75)}
+.tj.done::after{content:'✓';position:absolute;right:10px;bottom:8px;font-size:22px;color:var(--ok);font-weight:800}
+.exp{font-size:15px}
+.exp p{margin:8px 0}
+.stepsm{display:flex;gap:8px;margin:4px 0 12px}
+.stepsm span{flex:1;text-align:center;padding:6px;border-radius:10px;background:var(--soft);font-size:12.5px;font-weight:700;color:var(--muted)}
+.stepsm span.on{background:var(--c);color:#fff}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;text-align:left;font-weight:600;font-size:14.5px;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--c);background:var(--cl)}
+.opt.good{border-color:var(--ok);background:#E7F5EC}
+.opt.badx{border-color:var(--bad);background:#FCEBEA;text-decoration:line-through;opacity:.7}
+.opt:disabled{cursor:default}
+.worth{font-size:13px;color:var(--muted);margin-top:4px}
+/* minijuegos */
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media (max-width:560px){.memo{grid-template-columns:repeat(2,1fr)}}
+.mt{min-height:86px;border-radius:12px;border:0;background:linear-gradient(135deg,#1D4ED8,#7C3AED);color:#fff;font-weight:700;font-size:13px;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
+.mt.up{background:#fff;color:var(--ink);border:2px solid #1D4ED8;animation:pop .25s}
+.mt.def.up{border-color:#7C3AED;font-weight:600}
+.mt.ok{background:#E7F5EC;border:2px solid var(--ok);color:#166534;cursor:default}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;margin:10px 0}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.chip.sel{border-color:var(--c);background:var(--cl);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+.chip.ok{border-color:var(--ok);background:#E7F5EC;cursor:default}
+.boxes{display:grid;gap:10px}
+.boxc{border:2px solid var(--line);border-radius:14px;padding:10px;min-height:90px;background:#FAFBF8}
+.boxc h4{margin:0 0 6px;font-size:14px}
+.boxc .in{display:flex;flex-wrap:wrap;gap:6px}
+.boxc.target{border-color:var(--c);background:var(--cl);cursor:pointer}
+.comlist{display:grid;gap:8px;margin-top:8px}
+.big{font-size:42px;text-align:center;animation:pop .4s}
+@media (max-width:700px){.hud{top:0}}
+.final{display:none}
+.final.show{display:block}
+.cert .nota{font-size:34px;font-weight:800;color:var(--green)}
+.cert .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cert .bdg{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;border:1.5px solid var(--line)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="card main">
+    <div class="grid2" style="align-items:center">
+      <div>
+        <div class="kicker">Actividad 1 · 25% · Cuestionario de conocimientos del MCCEMS – Modelo 2025</div>
+        <h1>🃏 La Bóveda del MCCEMS</h1>
+        <p class="lead">Antes de responder el cuestionario oficial, practica con <b>20 tarjetas de estudio</b>. Cada tarjeta te enseña un concepto del Modelo Educativo 2025 y después te reta con una pregunta. No es un examen: es un <b>entrenamiento</b> para llegar al cuestionario con seguridad.</p>
+      </div>
+      <div class="theory" style="margin:0">
+        <p><b>🎮 Cómo se juega</b></p>
+        <p>1️⃣ Elige una tarjeta, <b>lee la explicación</b> y luego responde.</p>
+        <p>2️⃣ Cada tarjeta vale <b>5 puntos</b> al primer intento, <b>3</b> al segundo y <b>1</b> después. Cada error cuesta <b>❤️ una vida</b> (tienes 5).</p>
+        <p>3️⃣ Gana <b>🌟 comodines</b> con una racha de 3 aciertos o con un <b>🎮 reto relámpago</b> (se desbloquea uno cada 3 tarjetas). Úsalos para <b>recuperar una vida</b> o <b>restaurar una tarjeta</b> a 5 puntos.</p>
+        <p>4️⃣ ¿Sin vidas? Juega un reto de rescate para seguir.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="hud" id="hud">
+    <div class="it"><small>Vidas</small><span class="hearts" id="hHearts"></span></div>
+    <div class="it"><small>Comodines</small><b id="hCom">🌟 0</b></div>
+    <div class="it"><small>Racha</small><b id="hStreak">🔥 0</b></div>
+    <div class="it"><small>Puntos de práctica</small><b id="hPts">0 / 100</b></div>
+    <div class="it"><small>Tarjetas</small><b id="hDone">0 / 20</b><div class="prog"><i id="hProg"></i></div></div>
+    <div class="btns">
+      <button class="btn sm gold" id="bGame">🎮 Reto relámpago</button>
+      <button class="btn sm alt" id="bCom">🌟 Usar comodín</button>
+    </div>
+  </div>
+
+  <div id="deckArea"></div>
+
+  <section class="card main final" id="final">
+    <div class="kicker">¡Bóveda abierta!</div>
+    <h2>🏆 Completaste las 20 tarjetas</h2>
+    <p class="lead">Descarga tu constancia de práctica y después responde el <b>cuestionario oficial A1</b>.</p>
+    <div class="sheet cert" id="cert" style="margin-top:14px"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="dlCert">📥 Descargar constancia (PNG)</button>
+      <a class="btn gold" id="goForms" target="_blank" rel="noopener">📝 Ir al cuestionario oficial A1</a>
+      <button class="btn alt" id="again">🔁 Volver a practicar</button>
+    </div>
+    <p class="cite" id="formsNote" style="margin-top:8px"></p>
+  </section>
+
+  <p class="cite noprint" style="text-align:center;margin-top:24px">Fuente de los contenidos: SEP-SEMS-COSFAC (2025). <i>Marco Curricular Común de la Educación Media Superior. Modelo Educativo 2025</i>, y presentaciones del Curso de instrumentación CBU 2024.</p>
+</main>
+
+<!-- Modal tarjeta -->
+<div class="modal" id="mCard"><div class="box"><div class="hd"><div><div class="kicker" id="mcK"></div><h2 id="mcT"></h2></div><button class="x" data-close>✕</button></div><div class="bd" id="mcB"></div></div></div>
+<!-- Modal juego / comodín -->
+<div class="modal" id="mGame"><div class="box"><div class="hd"><div><div class="kicker" id="mgK"></div><h2 id="mgT"></h2></div><button class="x" data-close>✕</button></div><div class="bd" id="mgB"></div></div></div>
+
+<footer class="ft">Laboratorio de Instrumentación CBU 2024 · Desarrollo personal y emocional · Liderazgo</footer>
+
+<script src="assets/lab.js"></script>
+<script src="assets/a1-data.js"></script>
+<script>
+renderTop('a1');
+const user = askUser();
+const MAXV = 5, PTS = [5, 3, 1];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function load() {
+  const s = Store.get().a1 || {};
+  return Object.assign({ cards: {}, lives: MAXV, com: 0, streak: 0, played: 0, wins: 0, t0: null, t1: null }, s);
+}
+let A = load();
+const save = () => Store.patch({ a1: A });
+const cs = id => (A.cards[id] = A.cards[id] || { w: 0, d: false, p: 0 });
+const doneN = () => TARJETAS.filter(t => A.cards[t.id]?.d).length;
+const pts = () => TARJETAS.reduce((s, t) => s + (A.cards[t.id]?.d ? A.cards[t.id].p : 0), 0);
+const gamesAvail = () => Math.max(0, Math.floor(doneN() / 3) - A.played);
+
+/* ---------- Render ---------- */
+function renderHUD() {
+  $('#hHearts').innerHTML = Array.from({ length: MAXV }, (_, i) => `<span class="${i < A.lives ? '' : 'lost'}">❤️</span>`).join('');
+  $('#hCom').textContent = '🌟 ' + A.com;
+  $('#hStreak').textContent = '🔥 ' + A.streak;
+  $('#hPts').textContent = pts() + ' / 100';
+  $('#hDone').textContent = doneN() + ' / 20';
+  $('#hProg').style.width = (doneN() / 20 * 100) + '%';
+  const g = gamesAvail();
+  $('#bGame').textContent = A.lives === 0 ? '🆘 Reto de rescate' : `🎮 Reto relámpago (${g})`;
+  $('#bGame').disabled = !(A.lives === 0 || g > 0);
+  $('#bCom').disabled = A.com < 1;
+}
+function renderDeck() {
+  $('#deckArea').innerHTML = BLOQUES.map(b => `
+    <div class="bloque"><div class="ic" style="background:${b.cl}">${b.ico}</div><h2 style="color:${b.c}">${b.n}</h2></div>
+    <div class="deck">${TARJETAS.filter(t => t.b === b.id).map(t => {
+      const c = A.cards[t.id] || {};
+      let st = '<span class="st new">🔒 Sin abrir</span>';
+      if (c.d) st = c.p === 5 ? '<span class="st ok5">⭐ 5 / 5 pts</span>' : `<span class="st okp">✔ ${c.p} / 5 pts</span>`;
+      else if (c.w) st = `<span class="st try">⚠ ${c.w} error${c.w > 1 ? 'es' : ''} · vale ${PTS[Math.min(c.w, 2)]}</span>`;
+      return `<button class="tj ${c.d ? 'done' : ''}" data-card="${t.id}">
+        <div class="band" style="background:${b.c}"><span class="num">${String(t.id).padStart(2, '0')}</span><span class="ico">${b.ico}</span></div>
+        <div class="bd"><div class="ti">${t.t}</div>${st}</div></button>`;
+    }).join('')}</div>`).join('');
+  renderHUD();
+  if (doneN() === 20) showFinal();
+}
+
+/* ---------- Tarjeta ---------- */
+let cur = null;
+function openCard(id, step = 1) {
+  const t = TARJETAS.find(x => x.id === id), b = BLOQUES.find(x => x.id === t.b), c = cs(id);
+  cur = t;
+  if (!A.t0) { A.t0 = Date.now(); save(); }
+  const box = $('#mCard .box'); box.style.borderTopColor = b.c;
+  $('#mcK').textContent = `${b.ico} ${b.n} · Tarjeta ${id}`; $('#mcK').style.color = b.c;
+  $('#mcT').textContent = t.t;
+  if (step === 1) {
+    $('#mcB').innerHTML = `<div class="stepsm"><span class="on">📖 1. Estudia</span><span>❓ 2. Responde</span></div>
+      <div class="exp theory" style="border-left-color:${b.c};background:${b.cl}">${t.ex}</div>
+      <div class="row" style="justify-content:space-between">
+        <span class="worth">${c.d ? `Ya resolviste esta tarjeta (${c.p} pts). Puedes repasarla cuando quieras.` : `Esta tarjeta vale <b>${PTS[Math.min(c.w, 2)]} pts</b> si aciertas ahora.`}</span>
+        ${c.d ? '<button class="btn alt" data-close>Cerrar</button>' : '<button class="btn" id="toQ">Ya lo estudié, quiero responder ➜</button>'}
+      </div>`;
+    const q = $('#toQ'); if (q) q.onclick = () => openCard(id, 2);
+  } else {
+    if (A.lives <= 0) { $('#mcB').innerHTML = `<div class="big">💔</div><p style="text-align:center">Te quedaste sin vidas. Juega un <b>reto de rescate</b> para recuperar una y seguir.</p><div class="row" style="justify-content:center"><button class="btn gold" id="rescue">🆘 Reto de rescate</button></div>`; $('#rescue').onclick = () => { close('#mCard'); openGame(); }; return; }
+    const ops = shuffle(t.op.map((o, i) => ({ o, ok: i === 0 })));
+    $('#mcB').innerHTML = `<div class="stepsm"><span>📖 1. Estudia</span><span class="on">❓ 2. Responde</span></div>
+      <p style="font-weight:700;font-size:16px;margin:4px 0">${t.q}</p>
+      <div class="worth" id="qWorth">Vale <b>${PTS[Math.min(c.w, 2)]} pts</b> · Vidas: ${'❤️'.repeat(A.lives)}</div>
+      <div class="opts">${ops.map((x, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(65 + i)}) ${esc(x.o)}</button>`).join('')}</div>
+      <div class="fb" id="qfb"></div>
+      <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn alt sm" id="backEx">📖 Volver a la explicación</button><span></span></div>`;
+    $('#backEx').onclick = () => openCard(id, 1);
+    $$('#mcB .opt').forEach(btn => btn.onclick = () => answer(id, ops[+btn.dataset.i].ok, btn));
+  }
+  $('#mCard').classList.add('show');
+}
+function answer(id, ok, btn) {
+  const t = TARJETAS.find(x => x.id === id), c = cs(id), fb = $('#qfb');
+  if (ok) {
+    c.d = true; c.p = PTS[Math.min(c.w, 2)];
+    btn.classList.add('good'); $$('#mcB .opt').forEach(b => b.disabled = true);
+    let extra = '';
+    if (c.w === 0) { A.streak++; if (A.streak >= 3) { A.streak = 0; A.com++; extra = '<br>🔥 ¡Racha de 3! Ganaste un <b>🌟 comodín</b>.'; } }
+    else A.streak = 0;
+    if (doneN() % 3 === 0) extra += '<br>🎮 Se desbloqueó un <b>reto relámpago</b>.';
+    fb.className = 'fb show ok'; fb.innerHTML = `✅ <b>¡Correcto! +${c.p} pts.</b> ${esc(t.fb)}${extra}<div class="row" style="margin-top:10px"><button class="btn sm" data-close>Siguiente tarjeta ➜</button></div>`;
+    if (doneN() === 20) A.t1 = Date.now();
+  } else {
+    c.w++; A.lives = Math.max(0, A.lives - 1); A.streak = 0;
+    const qw = $('#qWorth'); if (qw) qw.innerHTML = `Vale <b>${PTS[Math.min(c.w, 2)]} pts</b> · Vidas: ${'❤️'.repeat(A.lives) || '💔'}`;
+    btn.classList.add('badx'); btn.disabled = true; $('#mcB .opts').classList.add('shake'); setTimeout(() => $('#mcB .opts')?.classList.remove('shake'), 400);
+    fb.className = 'fb show bad';
+    fb.innerHTML = A.lives > 0
+      ? `❌ <b>Esa no es.</b> Perdiste una vida (te quedan ${A.lives}). Ahora la tarjeta vale <b>${PTS[Math.min(c.w, 2)]} pts</b>. 💡 Vuelve a leer la explicación con atención y elige otra opción.`
+      : `💔 <b>Te quedaste sin vidas.</b> Juega un reto de rescate para recuperar una y volver a intentarlo.<div class="row" style="margin-top:10px"><button class="btn gold sm" id="rescue2">🆘 Reto de rescate</button></div>`;
+    if (A.lives === 0) { $$('#mcB .opt').forEach(b => b.disabled = true); $('#rescue2').onclick = () => { close('#mCard'); openGame(); }; }
+  }
+  save(); renderDeck();
+}
+
+/* ---------- Comodines ---------- */
+function openCom() {
+  if (A.com < 1) return;
+  const pen = TARJETAS.filter(t => A.cards[t.id]?.d && A.cards[t.id].p < 5);
+  $('#mgK').textContent = `Tienes 🌟 ${A.com} comodín${A.com > 1 ? 'es' : ''}`; $('#mgT').textContent = '¿Cómo quieres usarlo?';
+  $('#mgB').innerHTML = `<div class="comlist">
+      <button class="btn" id="cLife" ${A.lives >= MAXV ? 'disabled' : ''}>❤️ Recuperar una vida ${A.lives >= MAXV ? '(ya tienes 5)' : ''}</button>
+      <p class="cite" style="margin:6px 0 0">♻️ <b>Restaurar una tarjeta</b>: la tarjeta vuelve a valer 5 puntos.</p>
+      ${pen.length ? pen.map(t => `<button class="btn alt" data-rest="${t.id}">♻️ Tarjeta ${t.id} · ${esc(t.t)} (${A.cards[t.id].p} → 5 pts)</button>`).join('') : '<p class="cite">Todavía no tienes tarjetas con penalización. 🎉</p>'}
+    </div>`;
+  $('#cLife').onclick = () => { A.com--; A.lives = Math.min(MAXV, A.lives + 1); save(); renderDeck(); close('#mGame'); toast('❤️ ¡Recuperaste una vida!'); };
+  $$('[data-rest]').forEach(b => b.onclick = () => { const c = A.cards[+b.dataset.rest]; A.com--; c.p = 5; c.r = true; save(); renderDeck(); close('#mGame'); toast('♻️ Tarjeta restaurada a 5 puntos'); });
+  $('#mGame').classList.add('show');
+}
+
+/* ---------- Minijuegos ---------- */
+function openGame() {
+  const rescue = A.lives === 0;
+  if (!rescue && gamesAvail() < 1) { toast('Resuelve más tarjetas para desbloquear un reto (uno cada 3).', true); return; }
+  (Math.random() < .5 ? gameMemo : gameSort)(rescue);
+  $('#mGame').classList.add('show');
+}
+function win(rescue, extraMsg) {
+  if (rescue) { A.lives = 1; } else { A.played++; A.com++; }
+  A.wins++; save(); renderDeck();
+  $('#mgB').insertAdjacentHTML('beforeend', `<div class="fb show ok"><div class="big">${rescue ? '❤️' : '🌟'}</div><p style="text-align:center;margin:0"><b>¡Reto superado!</b> ${rescue ? 'Recuperaste una vida para seguir.' : 'Ganaste un comodín: úsalo para recuperar una vida o restaurar una tarjeta.'} ${extraMsg || ''}</p><div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-close>Volver a la bóveda</button></div></div>`);
+}
+function lose(rescue) {
+  $('#mgB').insertAdjacentHTML('beforeend', `<div class="fb show bad"><p style="margin:0"><b>¡Casi!</b> Tuviste demasiados errores para ganar el premio. Este intento no se descuenta: inténtalo otra vez.</p><div class="row" style="margin-top:10px"><button class="btn gold sm" id="retryG">🔁 Otro reto</button></div></div>`);
+  $('#retryG').onclick = () => openGame();
+}
+function gameMemo(rescue) {
+  const pairs = shuffle(MEMO).slice(0, 6), MAXE = 10;
+  const tiles = shuffle(pairs.flatMap((p, i) => [{ k: i, s: p[0], d: false }, { k: i, s: p[1], d: true }]));
+  let open = [], errs = 0, found = 0, lock = false;
+  $('#mgK').textContent = rescue ? '🆘 Reto de rescate' : '🎮 Reto relámpago'; $('#mgT').textContent = '🧠 Memorama de conceptos';
+  $('#mgB').innerHTML = `<p class="lead" style="margin-top:0">Encuentra cada <b>concepto</b> con su <b>definición</b>. Ganas si terminas con <b>${MAXE} errores o menos</b>.</p>
+    <div class="row"><span class="pill" id="mErr">Errores: 0 / ${MAXE}</span><span class="pill" id="mFound">Parejas: 0 / 6</span></div>
+    <div class="memo">${tiles.map((t, i) => `<button class="mt ${t.d ? 'def' : ''}" data-t="${i}">❓</button>`).join('')}</div>`;
+  $$('#mgB .mt').forEach(el => el.onclick = () => {
+    const i = +el.dataset.t, t = tiles[i];
+    if (lock || el.classList.contains('up') || el.classList.contains('ok')) return;
+    el.classList.add('up'); el.textContent = t.s; open.push([el, t]);
+    if (open.length === 2) {
+      const [[e1, a], [e2, b]] = open; open = [];
+      if (a.k === b.k && a.d !== b.d) { e1.classList.add('ok'); e2.classList.add('ok'); found++; $('#mFound').textContent = `Parejas: ${found} / 6`;
+        if (found === 6) { errs <= MAXE ? win(rescue) : lose(rescue); } }
+      else { errs++; $('#mErr').textContent = `Errores: ${errs} / ${MAXE}`; lock = true; setTimeout(() => { [e1, e2].forEach(e => { e.classList.remove('up'); e.textContent = '❓'; }); lock = false; }, 900); }
+    }
+  });
+}
+function gameSort(rescue) {
+  const set = CLASIFICA[Math.floor(Math.random() * CLASIFICA.length)], MAXE = 2;
+  const per = set.cajas.length === 2 ? 3 : 2;
+  const items = shuffle(set.cajas.flatMap((_, k) => shuffle(set.items.filter(x => x[1] === k)).slice(0, per)));
+  let sel = null, errs = 0, placed = 0;
+  $('#mgK').textContent = rescue ? '🆘 Reto de rescate' : '🎮 Reto relámpago'; $('#mgT').textContent = '🗂️ ' + set.titulo;
+  $('#mgB').innerHTML = `<p class="lead" style="margin-top:0">Toca una tarjeta y después la caja donde va. Ganas con <b>${MAXE} errores o menos</b>.</p>
+    <span class="pill" id="sErr">Errores: 0 / ${MAXE}</span>
+    <div class="pool" id="sPool">${items.map((x, i) => `<button class="chip" data-s="${i}">${esc(x[0])}</button>`).join('')}</div>
+    <div class="boxes" style="grid-template-columns:repeat(${set.cajas.length},1fr)">${set.cajas.map((c, k) => `<div class="boxc" data-b="${k}"><h4>${c}</h4><div class="in"></div></div>`).join('')}</div>`;
+  $$('#sPool .chip').forEach(ch => ch.onclick = () => { $$('#sPool .chip').forEach(x => x.classList.remove('sel')); ch.classList.add('sel'); sel = ch; $$('.boxc').forEach(b => b.classList.add('target')); });
+  $$('.boxc').forEach(bx => bx.onclick = () => {
+    if (!sel) return;
+    const it = items[+sel.dataset.s], k = +bx.dataset.b;
+    $$('.boxc').forEach(b => b.classList.remove('target'));
+    if (it[1] === k) { sel.classList.remove('sel'); sel.classList.add('ok'); sel.onclick = null; bx.querySelector('.in').appendChild(sel); placed++; if (placed === items.length) { errs <= MAXE ? win(rescue) : lose(rescue); } }
+    else { errs++; $('#sErr').textContent = `Errores: ${errs} / ${MAXE}`; sel.classList.remove('sel'); bx.classList.add('shake'); setTimeout(() => bx.classList.remove('shake'), 400); toast('❌ No va ahí. Piensa de nuevo.', true); }
+    sel = null;
+  });
+}
+
+/* ---------- Final ---------- */
+function showFinal() {
+  const f = $('#final'); f.classList.add('show');
+  const u = Store.get().user || {}, p = pts();
+  const mins = A.t0 && A.t1 ? Math.max(1, Math.round((A.t1 - A.t0) / 60000)) : '—';
+  const first = TARJETAS.filter(t => A.cards[t.id]?.d && !A.cards[t.id].w).length;
+  $('#cert').innerHTML = `<div class="sh-top"><div><div class="t">Constancia de práctica · A1 Bóveda del MCCEMS</div><div class="cite">${esc(CONFIG.curso)} · ${esc(CONFIG.asignaturas)}</div></div><div class="nota">${p}<small style="font-size:15px">/100</small></div></div>
+    <table><tr><th>Docente</th><td>${esc(u.nombre || '—')}</td></tr><tr><th>Plantel</th><td>${esc(u.plantel || '—')}</td></tr><tr><th>Asignatura</th><td>${esc(u.asig || '—')}</td></tr>
+    <tr><th>Tarjetas al primer intento</th><td>${first} de 20</td></tr><tr><th>Retos superados</th><td>${A.wins}</td></tr><tr><th>Tiempo de práctica</th><td>${mins} min</td></tr></table>
+    <div class="badges">${BLOQUES.map(b => { const ts = TARJETAS.filter(t => t.b === b.id); const s = ts.reduce((a, t) => a + (A.cards[t.id]?.p || 0), 0); return `<span class="bdg" style="border-color:${b.c};color:${b.c}">${b.ico} ${b.n}: ${s}/20</span>`; }).join('')}</div>
+    <div class="foot">Generada el ${fechaHoy()} · Puntaje de práctica (no sustituye al cuestionario oficial A1)</div>`;
+  const go = $('#goForms');
+  if (CONFIG.formsA1) { go.href = CONFIG.formsA1; $('#formsNote').textContent = 'El cuestionario oficial se abre en una pestaña nueva (Microsoft Forms).'; }
+  else { go.removeAttribute('href'); go.onclick = () => toast('📌 El cuestionario oficial A1 está en la tarea de Teams.'); $('#formsNote').textContent = '📌 El link del cuestionario oficial A1 está en la tarea de Teams del curso.'; }
+}
+$('#dlCert').onclick = () => snap($('#cert'), 'A1_constancia_practica_' + slug());
+$('#again').onclick = () => { if (confirm('¿Reiniciar la bóveda? Se borrará tu avance de práctica de A1.')) { A = { cards: {}, lives: MAXV, com: 0, streak: 0, played: 0, wins: 0, t0: null, t1: null }; save(); $('#final').classList.remove('show'); renderDeck(); scrollTo({ top: 0, behavior: 'smooth' }); } };
+
+/* ---------- Eventos ---------- */
+function close(sel) { $(sel).classList.remove('show'); }
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-card]'); if (c) { if (!Store.get().user) { askUser(); return; } openCard(+c.dataset.card); return; }
+  if (e.target.closest('[data-close]')) { $$('.modal').forEach(m => { if (m.id !== 'userModal') m.classList.remove('show'); }); }
+});
+$('#bGame').onclick = openGame;
+$('#bCom').onclick = openCom;
+renderDeck();
+</script>
+</body>
+</html>

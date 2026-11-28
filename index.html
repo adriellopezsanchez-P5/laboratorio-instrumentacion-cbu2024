@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio de Instrumentación CBU 2024 · Desarrollo personal y emocional · Liderazgo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.hero{background:linear-gradient(135deg,#1B3A6B,#3B3F9A 55%,#385623);color:#fff;border-radius:22px;padding:30px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;box-shadow:var(--shadow);margin-bottom:18px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.hero h1{color:#fff;font-size:32px}
+.hero .lead{color:#E6E9FF}
+.hero .kicker{color:#F2C94C}
+.hero .facts{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;font-size:14px}
+.hero .facts div{margin:4px 0}
+.labs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.labs{grid-template-columns:1fr}}
+.lc{background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;border:1.5px solid var(--line)}
+.lc .tp{padding:18px;color:#fff}
+.lc .tp .n{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.9}
+.lc .tp h2{color:#fff;margin:4px 0 0;font-size:21px}
+.lc .tp .w{font-size:30px;font-weight:800;float:right;line-height:1}
+.lc .bd{padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:10px}
+.lc .bd p{margin:0;font-size:14px;color:var(--muted)}
+.lc .st{font-size:13px;font-weight:700;background:var(--soft);border-radius:10px;padding:8px 10px}
+.lc .bd .btn{align-self:flex-start;margin-top:auto}
+.sched{width:100%;border-collapse:collapse;font-size:14px}
+.sched td,.sched th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sched th{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker">Curso de instrumentación CBU 2024 · 2.º y 6.º semestre</div>
+      <h1>🧭 Laboratorio de Instrumentación</h1>
+      <p class="lead">Desarrollo personal y emocional · Liderazgo. Aquí trabajarás las tres actividades del curso a manera de <b>laboratorio</b>: practicarás, construirás tu secuencia didáctica y reflexionarás sobre tu práctica, con descargas listas para entregar en Teams.</p>
+      <div class="row" style="margin-top:14px"><a class="btn gold" href="a1-boveda.html">🚀 Empezar por la A1</a></div>
+    </div>
+    <div class="facts">
+      <div>📅 <b>30 de noviembre al 4 de diciembre de 2026</b></div>
+      <div>⏱️ 30 horas · en línea (Microsoft Teams)</div>
+      <div>✅ Acreditación: 4 de 5 asistencias y 70% mínimo</div>
+      <div>👨‍🏫 Instructor: M. en Doc. Adriel López Sánchez</div>
+    </div>
+  </section>
+
+  <div class="labs" id="labs"></div>
+
+  <section class="card" style="margin-top:18px">
+    <div class="kicker">Ruta de la semana</div>
+    <h2>🗓️ ¿Cuándo hago cada actividad?</h2>
+    <table class="sched">
+      <tr><th>Día</th><th>Sesión</th><th>En el laboratorio</th></tr>
+      <tr><td><b>Lun 30 nov</b></td><td>Plenaria de inicio · 13:30 a 14:30 h</td><td>Regístrate y explora el laboratorio</td></tr>
+      <tr><td><b>Mar 1 dic</b></td><td>Sesión 1 · 8:00 a 11:00 h · MCCEMS, programa y planeación</td><td>🃏 A1 Bóveda del MCCEMS y cuestionario oficial</td></tr>
+      <tr><td><b>Mié 2 dic</b></td><td>Sesión 2 · 8:00 a 11:00 h · Metodologías activas, evaluación, PAEC</td><td>🧩 A2 Taller de secuencia (ejemplo y lienzo)</td></tr>
+      <tr><td><b>Jue 3 dic</b></td><td>Habilidades socioemocionales · 11:00 a 12:00 h</td><td>🧩 Termina y descarga tu A2</td></tr>
+      <tr><td><b>Vie 4 dic</b></td><td>Revisión de actividades y dudas</td><td>💭 A3 Bitácora · entrega de todo antes de las 23:59 h</td></tr>
+    </table>
+    <p class="cite" style="margin-top:10px">🔒 Tu avance se guarda solo en este navegador. Descarga tus evidencias al terminar cada actividad y súbelas a su tarea en Teams.</p>
+  </section>
+</main>
+<footer class="ft">Laboratorio de Instrumentación CBU 2024 · Desarrollo personal y emocional · Liderazgo · Contenidos basados en el Modelo Educativo 2025 del MCCEMS (SEP-SEMS-COSFAC)</footer>
+<script src="assets/lab.js"></script>
+<script>
+renderTop('home');
+askUser();
+const S = Store.get();
+const a1 = S.a1 || { cards: {} }, n1 = Object.values(a1.cards || {}).filter(c => c.d).length, p1 = Object.values(a1.cards || {}).reduce((s, c) => s + (c.d ? c.p : 0), 0);
+const a2 = S.a2 || {}, f2 = ['asig', 'modulo', 'prop', 'meta', 'pf', 'tema', 'tiempo', 'metod', 'mjust', 'i_doc', 'i_est', 'd_doc', 'd_est', 'c_doc', 'c_est', 'prod', 'inst', 'crit', 'art', 'retro'], n2 = f2.filter(k => String(a2[k] || '').trim()).length;
+const a3 = S.a3 || {}, f3 = ['p1', 'p2', 'p3', 'acc', 'ava'], n3 = f3.filter(k => String(a3[k] || '').trim().length > 40).length;
+const L = [
+  ['a1-boveda.html', 'Actividad 1', '🃏 Bóveda del MCCEMS', '25%', '#1D4ED8', 'Tarjetas de estudio con vidas, comodines y retos relámpago sobre el Modelo Educativo 2025. Al terminar, pasas al cuestionario oficial.', n1 ? `${n1}/20 tarjetas · ${p1} pts de práctica` : 'Sin iniciar', n1 === 20],
+  ['a2-secuencia.html', 'Actividad 2', '🧩 Taller de secuencia', '50%', '#B45309', 'Un ejemplo resuelto con un tema novedoso y tu lienzo para diseñar la secuencia de un tema de tu planeación.', n2 ? `${n2}/${f2.length} apartados con contenido` : 'Sin iniciar', n2 === f2.length],
+  ['a3-bitacora.html', 'Actividad 3', '💭 Bitácora de reflexión', '25%', '#7C3AED', 'Tres preguntas de reflexión y tu compromiso de mejora en una bitácora visual, con lista de cotejo.', n3 ? `${n3}/5 respuestas desarrolladas` : 'Sin iniciar', n3 === 5]
+];
+$('#labs').innerHTML = L.map(([h, n, t, w, c, d, st, ok]) => `<div class="lc"><div class="tp" style="background:${c}"><span class="w">${w}</span><div class="n">${n}</div><h2>${t}</h2></div>
+  <div class="bd"><p>${d}</p><div class="st">${ok ? '✅ ' : '📍 '}${st}</div><a class="btn" style="background:${c};box-shadow:none" href="${h}">Entrar ➜</a></div></div>`).join('');
+</script>
+</body>
+</html>

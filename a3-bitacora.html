@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A3 · Bitácora de reflexión · Laboratorio de Instrumentación CBU 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<style>
+:root{--c:#7C3AED;--cl:#F1EBFD}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:980px){.lab{grid-template-columns:1fr}}
+.preview{position:sticky;top:76px}
+@media (max-width:980px){.preview{position:static}}
+.st{border-radius:16px;padding:16px;margin-bottom:14px;background:#fff;box-shadow:var(--shadow);border-top:6px solid var(--k)}
+.st h3{margin:0 0 4px;color:var(--k);font-size:16px}
+.st .q{font-weight:600;margin:0 0 8px;font-size:14px}
+.starters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.starters button{border:1.5px dashed var(--k);background:#fff;color:var(--k);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.st textarea{min-height:110px}
+/* póster */
+.poster{background:linear-gradient(160deg,#2b1a52,#3B3F9A 55%,#385623);border-radius:18px;padding:18px;color:#fff}
+.poster .ph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}
+.poster .ph .t{font-weight:800;font-size:19px;line-height:1.2}
+.poster .ph .m{font-size:11.5px;opacity:.85;text-align:right}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.quad{grid-template-columns:1fr}}
+.qd{background:#fff;color:var(--ink);border-radius:14px;padding:11px 12px;font-size:12.5px;border-top:5px solid var(--k);min-height:120px}
+.qd b.h{display:block;color:var(--k);font-size:12.5px;margin-bottom:4px}
+.qd .e{color:#aab;font-style:italic}
+.comp{grid-column:1/-1;background:#FFF7DD;border-top-color:var(--gold)}
+.pfoot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:12px;align-items:center;flex-wrap:wrap}
+.thermo{display:flex;align-items:center;gap:8px}
+.thermo .tb{width:120px;height:10px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden}
+.thermo .tb i{display:block;height:100%;background:linear-gradient(90deg,#F2C94C,#7FD1C7)}
+.word{background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-weight:700}
+.cot{display:grid;gap:8px}
+.ci{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff}
+.ci .tx{flex:1;font-size:13.5px}
+.ci .pt{font-weight:800;color:var(--c);font-size:13px;width:42px;text-align:right}
+.ci .seg{display:flex;gap:4px}
+.ci .seg button{border:1.5px solid var(--line);background:#fafafa;border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.ci .seg button.si.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.ci .seg button.no.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.ci .hint{font-size:11.5px;color:var(--muted)}
+.tot{font-size:22px;font-weight:800;color:var(--c)}
+input[type=range]{width:100%;accent-color:var(--c)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="card main">
+    <div class="kicker">Actividad 3 · 25% · Reflexión final</div>
+    <h1>💭 Bitácora de mi práctica docente</h1>
+    <p class="lead">Reflexiona sobre lo que aprendiste en los cursos de instrumentación, los cambios en tu práctica, los desafíos que enfrentas y tu compromiso para seguir mejorando. Responde con <b>ejemplos de tu práctica</b>; mientras escribes, tu bitácora se va armando del lado derecho.</p>
+  </section>
+
+  <div class="lab">
+    <div>
+      <div class="st" style="--k:#0F766E"><h3>🧳 Estación 1 · Lo que cambió</h3><p class="q">1. ¿Qué cambios he incorporado en mi práctica docente a partir de los cursos de instrumentación?</p>
+        <div class="starters" data-for="p1"><button>Antes yo… y ahora…</button><button>Un cambio concreto fue…</button><button>Aprendí que…</button></div>
+        <div class="field"><textarea data-f="p1" placeholder="Menciona al menos un aprendizaje del curso y un cambio concreto, con un ejemplo de tu clase."></textarea><div class="count" data-c="p1" data-min="250"></div></div></div>
+
+      <div class="st" style="--k:#1D4ED8"><h3>🌱 Estación 2 · Lo que ganan mis estudiantes</h3><p class="q">2. ¿Cómo han contribuido estos aprendizajes a mejorar las experiencias de enseñanza y aprendizaje de mis estudiantes?</p>
+        <div class="starters" data-for="p2"><button>Mis estudiantes ahora…</button><button>Lo noté cuando…</button><button>Esto les ayuda a…</button></div>
+        <div class="field"><textarea data-f="p2" placeholder="Argumenta con una situación real: ¿qué cambió en la participación, comprensión o motivación del grupo?"></textarea><div class="count" data-c="p2" data-min="250"></div></div></div>
+
+      <div class="st" style="--k:#B45309"><h3>🔧 Estación 3 · Lo que necesito fortalecer</h3><p class="q">3. ¿Qué aspectos de mi práctica docente necesito fortalecer para continuar mejorando?</p>
+        <div class="starters" data-for="p3"><button>Una dificultad que enfrenté fue…</button><button>Todavía me cuesta…</button><button>Necesito fortalecer…</button></div>
+        <div class="field"><textarea data-f="p3" placeholder="Reconoce con honestidad dificultades y áreas de oportunidad."></textarea><div class="count" data-c="p3" data-min="200"></div></div></div>
+
+      <div class="st" style="--k:#BF8F00"><h3>🎯 Estación 4 · Mi compromiso de mejora</h3><p class="q">Una acción concreta, viable y verificable.</p>
+        <div class="field"><label>Acción concreta que realizaré</label><textarea data-f="acc" placeholder="Ej. En el primer parcial de 2027A diseñaré dos secuencias con aula invertida para el Módulo I…"></textarea><div class="count" data-c="acc" data-min="80"></div></div>
+        <div class="field"><label>Cómo identificaré mis avances</label><textarea data-f="ava" placeholder="Ej. Revisaré con una lista de cotejo la participación del grupo y compararé los productos con los del semestre anterior…"></textarea><div class="count" data-c="ava" data-min="80"></div></div>
+        <div class="grid2" style="gap:10px">
+          <div class="field"><label>¿Qué tan preparado(a) me siento para el CBU 2024 en 2027A? <b id="nivTx"></b></label><input type="range" min="1" max="10" data-f="niv"></div>
+          <div class="field"><label>Una palabra que resume mi semana</label><input data-f="pal" maxlength="24" placeholder="Ej. Inspiración"></div>
+        </div></div>
+
+      <div class="card">
+        <div class="kicker">Antes de entregar</div>
+        <h2>✅ Revisa tu bitácora con la lista de cotejo</h2>
+        <p class="lead">Marca <b>Sí</b> o <b>No</b> con honestidad. Los indicadores en gris son sugerencias automáticas.</p>
+        <div class="cot" id="cot" style="margin-top:10px"></div>
+        <div class="row" style="justify-content:space-between;margin-top:12px"><span>Mi autoevaluación: <span class="tot" id="tot">0</span> / 25</span><span class="cite">La calificación final la asigna tu instructor.</span></div>
+      </div>
+    </div>
+
+    <div class="preview">
+      <div class="poster" id="poster"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="dlDoc">📄 Descargar en Word</button>
+        <button class="btn alt" id="dlPng">🖼️ Descargar bitácora (PNG)</button>
+        <button class="btn alt sm" id="clear">🧹 Borrar</button>
+      </div>
+      <p class="cite">Sube a la tarea <b>A3</b> de Teams el documento de Word (y, si quieres, la imagen de tu bitácora).</p>
+    </div>
+  </div>
+
+</main>
+<footer class="ft">Laboratorio de Instrumentación CBU 2024 · Desarrollo personal y emocional · Liderazgo</footer>
+
+<script src="assets/lab.js"></script>
+<script>
+renderTop('a3');
+const user = askUser();
+let B = Object.assign({ niv: 6, cot: {} }, Store.get().a3 || {});
+$$('[data-f]').forEach(el => { if (B[el.dataset.f] != null) el.value = B[el.dataset.f]; });
+const L = k => (B[k] || '').trim().length;
+
+const COT = [
+  ['Identifica aprendizajes adquiridos en los cursos de instrumentación.', 4, () => L('p1') >= 120],
+  ['Explica cambios concretos incorporados a su práctica docente.', 4, () => L('p1') >= 250],
+  ['Argumenta cómo esos cambios favorecen el aprendizaje de sus estudiantes.', 5, () => L('p2') >= 250],
+  ['Reconoce dificultades y aspectos que necesita fortalecer.', 4, () => L('p3') >= 200],
+  ['Propone un compromiso de mejora específico, viable y verificable.', 4, () => L('acc') >= 80 && L('ava') >= 80],
+  ['Presenta ideas claras, coherentes y respetuosas.', 4, () => ['p1', 'p2', 'p3'].every(k => L(k) >= 120)]
+];
+
+function save() { Store.patch({ a3: B }); }
+const show = (k, ph) => L(k) ? nl2br(B[k]) : `<span class="e">${ph}</span>`;
+function render() {
+  const u = Store.get().user || {};
+  $('#nivTx').textContent = (B.niv || 6) + '/10';
+  $('#poster').innerHTML = `<div class="ph"><div><div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.8">Reflexión final · A3</div><div class="t">Bitácora de mi práctica docente</div></div>
+      <div class="m"><b>${esc(u.nombre || '')}</b><br>${esc(u.plantel || '')}<br>${esc(u.asig || '')}</div></div>
+    <div class="quad">
+      <div class="qd" style="--k:#0F766E"><b class="h">🧳 Lo que cambió en mi práctica</b>${show('p1', 'Escribe en la estación 1…')}</div>
+      <div class="qd" style="--k:#1D4ED8"><b class="h">🌱 Lo que ganan mis estudiantes</b>${show('p2', 'Escribe en la estación 2…')}</div>
+      <div class="qd" style="--k:#B45309;grid-column:1/-1"><b class="h">🔧 Lo que necesito fortalecer</b>${show('p3', 'Escribe en la estación 3…')}</div>
+      <div class="qd comp" style="--k:#8A6500"><b class="h">🎯 Mi compromiso de mejora</b><b>Acción:</b> ${show('acc', 'Pendiente…')}<br><b>Cómo identificaré mis avances:</b> ${show('ava', 'Pendiente…')}</div>
+    </div>
+    <div class="pfoot"><div class="thermo">Preparación para 2027A <div class="tb"><i style="width:${(B.niv || 6) * 10}%"></i></div> <b>${B.niv || 6}/10</b></div>${L('pal') ? `<span class="word">✨ ${esc(B.pal)}</span>` : ''}<span style="opacity:.8">${esc(CONFIG.curso)} · ${new Date().toLocaleDateString('es-MX', { dateStyle: 'long' })}</span></div>`;
+  $$('.count').forEach(c => { const n = L(c.dataset.c), m = +c.dataset.min; c.textContent = n >= m ? `✔ ${n} caracteres` : `${n} / ${m} caracteres sugeridos`; c.classList.toggle('ok', n >= m); });
+  $('#cot').innerHTML = COT.map(([t, p, f], i) => { const s = B.cot[i]; return `<div class="ci"><div class="tx">${t}<div class="hint">${f() ? '💡 Tu texto parece cumplirlo' : '💡 Aún parece incompleto'}</div></div>
+     <div class="seg"><button class="si ${s === 1 ? 'on' : ''}" data-ck="${i}" data-v="1">Sí</button><button class="no ${s === 0 ? 'on' : ''}" data-ck="${i}" data-v="0">No</button></div><div class="pt">${s === 1 ? p : 0}/${p}</div></div>`; }).join('');
+  $('#tot').textContent = COT.reduce((s, c, i) => s + (B.cot[i] === 1 ? c[1] : 0), 0);
+}
+document.addEventListener('input', e => { const f = e.target.dataset.f; if (f) { B[f] = f === 'niv' ? +e.target.value : e.target.value; save(); render(); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ck]'); if (b) { B.cot[b.dataset.ck] = +b.dataset.v; save(); render(); return; }
+  const s = e.target.closest('.starters button'); if (s) { const k = s.parentElement.dataset.for, ta = $(`[data-f="${k}"]`); ta.value = (ta.value ? ta.value.trimEnd() + (ta.value.trim().endsWith('.') ? ' ' : '. ') : '') + s.textContent.replace('…', ' '); ta.focus(); B[k] = ta.value; save(); render(); }
+});
+$('#clear').onclick = () => { if (confirm('¿Borrar tu bitácora?')) { B = { niv: 6, cot: {} }; save(); $$('[data-f]').forEach(el => el.value = el.dataset.f === 'niv' ? 6 : ''); render(); } };
+$('#dlPng').onclick = () => snap($('#poster'), 'A3_bitacora_reflexion_' + slug());
+$('#dlDoc').onclick = () => {
+  const u = Store.get().user || {}, a = k => L(k) ? nl2br(B[k]) : '<span class="empty">Sin respuesta</span>';
+  downloadDoc(`<h1>Actividad 3. Reflexión final</h1><p class="cite">${esc(CONFIG.curso)} · ${esc(CONFIG.asignaturas)}</p>
+    <table><tr><th style="width:30%">Docente</th><td>${esc(u.nombre || '')}</td></tr><tr><th>Plantel</th><td>${esc(u.plantel || '')}</td></tr><tr><th>Asignatura</th><td>${esc(u.asig || '')}</td></tr><tr><th>Fecha</th><td>${fechaHoy()}</td></tr></table>
+    <h2>1. ¿Qué cambios he incorporado en mi práctica docente a partir de los cursos de instrumentación?</h2><p>${a('p1')}</p>
+    <h2>2. ¿Cómo han contribuido estos aprendizajes a mejorar las experiencias de enseñanza y aprendizaje de mis estudiantes?</h2><p>${a('p2')}</p>
+    <h2>3. ¿Qué aspectos de mi práctica docente necesito fortalecer para continuar mejorando?</h2><p>${a('p3')}</p>
+    <h2>Compromiso de mejora</h2><table><tr><th style="width:30%">Acción concreta que realizaré</th><td>${a('acc')}</td></tr><tr><th>Cómo identificaré mis avances</th><td>${a('ava')}</td></tr></table>
+    <h2>Autoevaluación con la lista de cotejo</h2><table><thead><tr><th>Criterio</th><th>Valor</th><th>Sí / No</th></tr></thead>${COT.map((c, i) => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${B.cot[i] === 1 ? 'Sí' : B.cot[i] === 0 ? 'No' : '—'}</td></tr>`).join('')}<tr><th>Total</th><th>25</th><th>${$('#tot').textContent} / 25</th></tr></table>`,
+    'A3_reflexion_final_' + slug(), 'A3. Reflexión final');
+};
+render();
+</script>
+</body>
+</html>

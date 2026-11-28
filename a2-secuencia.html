@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A2 · Taller de secuencia didáctica · Laboratorio de Instrumentación CBU 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<style>
+:root{--c:#B45309;--cl:#FCF1E3}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;color:var(--muted)}
+.tabs button.on{background:var(--c);border-color:var(--c);color:#fff}
+.pane{display:none}.pane.on{display:block;animation:fade .3s}
+.claves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media (max-width:820px){.claves{grid-template-columns:1fr}}
+.clave{background:#FFF7DD;border:1.5px solid #F0D27A;border-radius:12px;padding:10px 12px;font-size:13.5px}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:980px){.lab{grid-template-columns:1fr}}
+.preview{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;border-radius:14px}
+@media (max-width:980px){.preview{position:static;max-height:none}}
+.fs{border:1.5px solid var(--line);border-radius:14px;padding:14px 14px 4px;margin-bottom:14px;background:#fff}
+.fs legend{font-weight:800;color:var(--c);padding:0 6px;font-size:14.5px}
+.mom{border-left:5px solid var(--c);background:var(--cl);border-radius:12px;padding:10px 12px 2px;margin-bottom:10px}
+.mom h4{margin:0 0 6px;font-size:14px}
+.time{display:flex;gap:6px;align-items:center;margin:6px 0 12px;flex-wrap:wrap}
+.tbar{display:flex;height:14px;border-radius:8px;overflow:hidden;background:var(--line);flex:1;min-width:160px}
+.tbar i{display:block;height:100%}
+.chk{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 12px}
+.chk label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--ink)}
+.rub{display:grid;gap:8px}
+.rb{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.rb .h{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:14px}
+.rb ul{margin:6px 0 0;padding-left:0;list-style:none;font-size:13px}
+.rb li{margin:2px 0}
+.rb.ok{border-color:var(--ok);background:#F2FAF5}
+.lvl{font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.lvl.e{background:#DCFCE7;color:#166534}.lvl.s{background:#E0F2FE;color:#075985}.lvl.b{background:#FEF3C7;color:#92400E}.lvl.i{background:#FEE2E2;color:#991B1B}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="card main">
+    <div class="kicker">Actividad 2 · 50% · Diseño de una secuencia didáctica integradora</div>
+    <h1>🧩 Taller de secuencia didáctica</h1>
+    <p class="lead">Organiza una experiencia de aprendizaje que articule los elementos curriculares del módulo con una <b>metodología activa</b>, actividades de <b>inicio, desarrollo y cierre</b>, un <b>producto</b> y un <b>instrumento de evaluación</b>. Primero observa un ejemplo resuelto con un tema distinto a tu asignatura; después construye la tuya en el lienzo.</p>
+    <div class="task"><span class="ico">📌</span><div><b>Tu entrega:</b> la secuencia de <b>un tema</b> de la planeación didáctica de <b>Desarrollo personal y emocional</b> o de <b>Liderazgo</b>. Los datos del programa (módulo, propósito, meta educativa y propósitos formativos) los tomas de las capturas que se mostraron en la sesión. Descárgala en Word y súbela a la tarea A2 de Teams.</div></div>
+  </section>
+
+  <div class="tabs noprint">
+    <button class="on" data-tab="p1">👀 1. Ejemplo resuelto</button>
+    <button data-tab="p2">✍️ 2. Mi lienzo</button>
+    <button data-tab="p3">📊 3. Autoevaluación y descarga</button>
+  </div>
+
+  <!-- ===== 1. EJEMPLO ===== -->
+  <section class="pane on" id="p1">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div><div class="kicker">Ejemplo aleatorio</div><h2 id="exTitle" style="margin:0"></h2></div>
+        <button class="btn gold" id="otro">🎲 Ver otro ejemplo</button>
+      </div>
+      <div class="claves" id="exClaves"></div>
+      <p class="cite">⚠️ Los elementos curriculares del ejemplo son <b>ilustrativos</b>: muestran cómo se llena el formato, no son textos oficiales de ningún programa.</p>
+      <div id="exSheet"></div>
+      <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" data-go="p2">Ahora voy con la mía ➜</button></div>
+    </div>
+  </section>
+
+  <!-- ===== 2. LIENZO ===== -->
+  <section class="pane" id="p2">
+    <div class="lab">
+      <div>
+        <fieldset class="fs"><legend>🧭 Elementos curriculares</legend>
+          <div class="field"><label>Asignatura</label><select data-f="asig"><option value="">Elige…</option><option>Desarrollo personal y emocional</option><option>Liderazgo</option></select></div>
+          <div class="field"><label>Nombre del módulo</label><input data-f="modulo" placeholder="Escribe el nombre del módulo tal como aparece en el programa"></div>
+          <div class="field"><label>Propósito del módulo</label><textarea data-f="prop" placeholder="Recupera el propósito establecido en el programa de estudios"></textarea></div>
+          <div class="field"><label>Meta educativa</label><textarea data-f="meta" placeholder="Transcribe la meta educativa de la asignatura"></textarea></div>
+          <div class="field"><label>Propósitos formativos que se desarrollarán</label><textarea data-f="pf" placeholder="Uno por renglón"></textarea><span class="hint">Escribe cada propósito formativo en un renglón.</span></div>
+        </fieldset>
+        <fieldset class="fs"><legend>1️⃣ Datos de la secuencia</legend>
+          <div class="field"><label>Tema</label><input data-f="tema" placeholder="Tema específico de la planeación didáctica"></div>
+          <div class="field"><label>Tiempo para desarrollar la secuencia (minutos totales)</label><input type="number" min="0" step="5" data-f="tiempo" placeholder="Ej. 100"></div>
+          <div class="field"><label>Metodología activa</label><select data-f="metod"><option value="">Elige…</option><option>Aprendizaje basado en problemas</option><option>Aprendizaje basado en proyectos</option><option>Aprendizaje basado en retos</option><option>Aprendizaje basado en indagación</option><option>Aula invertida</option><option>Estudio de casos</option><option>Aprendizaje cooperativo</option><option>Gamificación</option></select></div>
+          <div class="field"><label>¿Por qué es pertinente para tu tema?</label><textarea data-f="mjust" placeholder="Explica brevemente cómo esta metodología promueve la participación activa y el aprendizaje"></textarea><div class="count" data-c="mjust" data-min="80"></div></div>
+        </fieldset>
+        <fieldset class="fs"><legend>2️⃣ Momentos de la secuencia</legend>
+          <div class="time"><span class="pill" id="tSum">0 / 0 min</span><div class="tbar" id="tBar"></div></div>
+          <div id="moms"></div>
+        </fieldset>
+        <fieldset class="fs"><legend>3️⃣ Producto e instrumento de evaluación</legend>
+          <div class="field"><label>Producto / evidencia</label><textarea data-f="prod" placeholder="¿Qué elaborarán o presentarán los estudiantes y qué aprendizaje evidencia?"></textarea></div>
+          <div class="field"><label>Instrumento de evaluación</label><select data-f="inst"><option value="">Elige…</option><option>Rúbrica</option><option>Lista de cotejo</option><option>Escala estimativa</option><option>Guía de observación</option><option>Portafolio de evidencias</option></select></div>
+          <div class="field"><label>Criterios o indicadores del instrumento</label><textarea data-f="crit" placeholder="Uno por renglón (mínimo 3)"></textarea><span class="hint">Escribe cada criterio en un renglón. Deben vincularse con los propósitos formativos.</span></div>
+          <label style="font-size:12.5px;font-weight:700;color:var(--muted)">Tipo de evaluación</label>
+          <div class="chk"><label><input type="checkbox" data-t="Heteroevaluación"> Heteroevaluación</label><label><input type="checkbox" data-t="Autoevaluación"> Autoevaluación</label><label><input type="checkbox" data-t="Coevaluación"> Coevaluación</label></div>
+        </fieldset>
+        <fieldset class="fs"><legend>4️⃣ Reflexión y articulación</legend>
+          <div class="field"><label>Articulación curricular</label><textarea data-f="art" placeholder="¿Cómo contribuyen las actividades y el producto al propósito del módulo, a los propósitos formativos y a la meta educativa?"></textarea><div class="count" data-c="art" data-min="150"></div></div>
+          <div class="field"><label>Retroalimentación</label><textarea data-f="retro" placeholder="¿Cuándo darás retroalimentación y cómo usarás los resultados para mejorar el aprendizaje?"></textarea><div class="count" data-c="retro" data-min="100"></div></div>
+        </fieldset>
+        <div class="row"><button class="btn" data-go="p3">📊 Revisar con la rúbrica ➜</button><button class="btn alt sm" id="clear">🧹 Borrar mi lienzo</button></div>
+      </div>
+      <div class="preview"><div id="mySheet"></div></div>
+    </div>
+  </section>
+
+  <!-- ===== 3. AUTOEVALUACIÓN ===== -->
+  <section class="pane" id="p3">
+    <div class="grid2" style="align-items:start">
+      <div class="card">
+        <div class="kicker">Antes de entregar</div>
+        <h2>📊 Mi secuencia frente a la rúbrica</h2>
+        <p class="lead">El laboratorio revisa si tu lienzo tiene lo que pide cada criterio. Es una <b>guía de autoevaluación</b>: la calificación la asigna tu instructor con la rúbrica oficial (5 criterios × 10 puntos).</p>
+        <div class="rub" id="rub" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <div class="kicker">Descarga tu evidencia</div>
+        <h2>📥 Entrega en Teams</h2>
+        <p class="lead">Descarga tu secuencia en Word y súbela a la tarea <b>A2</b>. También puedes guardar una imagen o imprimirla en PDF.</p>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="dlDoc">📄 Descargar en Word</button>
+          <button class="btn alt" id="dlPng">🖼️ Descargar imagen</button>
+          <button class="btn alt" id="print">🖨️ Imprimir / PDF</button>
+        </div>
+        <div class="key">💡 <b>Tip:</b> si tu escuela usa el formato oficial, puedes copiar el contenido del documento descargado y pegarlo en las tablas del formato «A2. Diseño de una secuencia didáctica».</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer class="ft">Laboratorio de Instrumentación CBU 2024 · Desarrollo personal y emocional · Liderazgo</footer>
+
+<script src="assets/lab.js"></script>
+<script src="assets/a2-ejemplos.js"></script>
+<script>
+renderTop('a2');
+const user = askUser();
+const MOM = [['i', '🚪 INICIO', 'Recuperación de saberes previos; propósito y situación, pregunta o reto detonador.'], ['d', '🔧 DESARROLLO', 'Actividades centrales para explorar, analizar, resolver, crear o aplicar; acompañamiento docente y avances del producto.'], ['c', '🏁 CIERRE', 'Reflexión sobre lo aprendido, retroalimentación y conclusiones; verificación del logro de los propósitos.']];
+const COLORS = { i: '#0F766E', d: '#B45309', c: '#7C3AED' };
+
+/* ---------- Hoja (sirve para ejemplo y lienzo) ---------- */
+const v = (x, ph) => (x && String(x).trim()) ? nl2br(x) : `<span class="empty">${ph || 'Pendiente…'}</span>`;
+function sheetHTML(D, opts = {}) {
+  const u = Store.get().user || {};
+  const lines = s => (s || '').split('\n').map(x => x.trim()).filter(Boolean);
+  const pf = lines(D.pf), crit = lines(D.crit);
+  const tipos = ['Heteroevaluación', 'Autoevaluación', 'Coevaluación'].map(t => `${(D.tipo || []).includes(t) ? '☑' : '☐'} ${t}`).join('&nbsp;&nbsp; ');
+  return `<div class="sheet">
+    <div class="sh-top"><div><div class="t">Actividad 2. Diseño de una secuencia didáctica integradora</div><div class="cite">${esc(CONFIG.curso)}</div></div>
+      <div class="m">${opts.ejemplo ? '<b>EJEMPLO ILUSTRATIVO</b>' : `<b>${esc(u.nombre || '')}</b><br>${esc(u.plantel || '')}`}</div></div>
+    <table>
+      <tr><th>Nombre de la asignatura</th><td>${v(D.asig)}</td></tr>
+      <tr><th>Nombre del módulo</th><td>${v(D.modulo)}</td></tr>
+      <tr><th>Propósito del módulo</th><td>${v(D.prop)}</td></tr>
+      <tr><th>Meta educativa</th><td>${v(D.meta)}</td></tr>
+      <tr><th>Propósitos formativos del módulo</th><td>${pf.length ? pf.map(x => '• ' + esc(x)).join('<br>') : v('')}</td></tr>
+    </table>
+    <div class="sec">1. Datos de la secuencia</div>
+    <table>
+      <tr><th>Tema</th><td>${v(D.tema)}</td></tr>
+      <tr><th>Tiempo para desarrollar la secuencia</th><td>${D.tiempo ? esc(D.tiempo) + ' minutos' : v('')}</td></tr>
+      <tr><th>Metodología activa</th><td>${D.metod ? '<b>' + esc(D.metod) + '.</b> ' : ''}${v(D.mjust, D.metod ? 'Falta explicar su pertinencia…' : 'Pendiente…')}</td></tr>
+    </table>
+    <div class="sec">2. Momentos de la secuencia didáctica</div>
+    <table><thead><tr><th style="width:14%">Momento</th><th>Actividades de enseñanza y aprendizaje</th><th style="width:22%">Recursos</th><th style="width:10%">Tiempo</th></tr></thead>
+      ${MOM.map(([k, n]) => `<tr><td><b>${n.replace(/^\S+\s/, '')}</b></td><td><b>Docente:</b> ${v(D[k + '_doc'])}<br><b>Estudiantes:</b> ${v(D[k + '_est'])}</td><td>${v(D[k + '_rec'])}</td><td>${D[k + '_min'] ? esc(D[k + '_min']) + ' min' : v('', '__ min')}</td></tr>`).join('')}
+    </table>
+    <div class="sec">3. Producto e instrumento de evaluación al cierre de la secuencia</div>
+    <table>
+      <tr><th>Producto / evidencia</th><td>${v(D.prod)}</td></tr>
+      <tr><th>Instrumento de evaluación</th><td>${D.inst ? '<b>' + esc(D.inst) + '</b>' : v('')}${crit.length ? '<br>Criterios:<br>' + crit.map((x, i) => (i + 1) + '. ' + esc(x)).join('<br>') : ''}</td></tr>
+      <tr><th>Tipo de evaluación</th><td>${tipos}</td></tr>
+    </table>
+    <div class="sec">4. Reflexión y articulación</div>
+    <table>
+      <tr><th>Articulación curricular</th><td>${v(D.art)}</td></tr>
+      <tr><th>Retroalimentación</th><td>${v(D.retro)}</td></tr>
+    </table>
+    <div class="foot">${opts.ejemplo ? 'Ejemplo ilustrativo · Laboratorio de Instrumentación CBU 2024' : 'Elaborado en el Laboratorio de Instrumentación CBU 2024 · ' + fechaHoy()}</div>
+  </div>`;
+}
+
+/* ---------- Ejemplo aleatorio ---------- */
+let exI = Math.floor(Math.random() * EJEMPLOS.length);
+function showEx() {
+  const E = EJEMPLOS[exI];
+  $('#exTitle').textContent = '📘 ' + E.tema;
+  $('#exClaves').innerHTML = E.claves.map(c => `<div class="clave">💡 ${esc(c)}</div>`).join('');
+  $('#exSheet').innerHTML = sheetHTML(E, { ejemplo: true });
+}
+$('#otro').onclick = () => { exI = (exI + 1 + Math.floor(Math.random() * (EJEMPLOS.length - 1))) % EJEMPLOS.length; showEx(); };
+showEx();
+
+/* ---------- Lienzo ---------- */
+$('#moms').innerHTML = MOM.map(([k, n, h]) => `<div class="mom" style="border-left-color:${COLORS[k]}"><h4 style="color:${COLORS[k]}">${n}</h4><p class="cite" style="margin:0 0 8px">${h}</p>
+  <div class="field"><label>¿Qué hace el docente?</label><textarea data-f="${k}_doc"></textarea><div class="count" data-c="${k}_doc" data-min="40"></div></div>
+  <div class="field"><label>¿Qué hacen los estudiantes?</label><textarea data-f="${k}_est"></textarea><div class="count" data-c="${k}_est" data-min="40"></div></div>
+  <div class="grid2" style="gap:10px"><div class="field"><label>Recursos</label><input data-f="${k}_rec"></div><div class="field"><label>Minutos</label><input type="number" min="0" step="5" data-f="${k}_min"></div></div></div>`).join('');
+
+let D = Object.assign({ tipo: [] }, Store.get().a2 || {});
+if (!D.asig && user && user.asig && user.asig !== 'Ambas') D.asig = user.asig;
+$$('[data-f]').forEach(el => { if (D[el.dataset.f] != null) el.value = D[el.dataset.f]; });
+$$('[data-t]').forEach(el => el.checked = (D.tipo || []).includes(el.dataset.t));
+function saveD() { Store.patch({ a2: D }); }
+function upd() {
+  $('#mySheet').innerHTML = sheetHTML(D);
+  const tot = +D.tiempo || 0, sum = ['i', 'd', 'c'].reduce((s, k) => s + (+D[k + '_min'] || 0), 0);
+  const pill = $('#tSum'); pill.textContent = `${sum} / ${tot} min`;
+  pill.style.background = tot && sum === tot ? '#DCFCE7' : (sum > tot && tot ? '#FEE2E2' : ''); pill.style.color = tot && sum === tot ? '#166534' : (sum > tot && tot ? '#991B1B' : '');
+  $('#tBar').innerHTML = sum ? ['i', 'd', 'c'].map(k => `<i style="width:${(+D[k + '_min'] || 0) / Math.max(sum, tot) * 100}%;background:${COLORS[k]}" title="${k}"></i>`).join('') : '';
+  $$('.count').forEach(c => { const n = (D[c.dataset.c] || '').trim().length, m = +c.dataset.min; c.textContent = n >= m ? `✔ ${n} caracteres` : `${n} / ${m} caracteres sugeridos`; c.classList.toggle('ok', n >= m); });
+  renderRub();
+}
+document.addEventListener('input', e => {
+  const f = e.target.dataset.f; if (f) { D[f] = e.target.value; saveD(); upd(); }
+  const t = e.target.dataset.t; if (t) { D.tipo = $$('[data-t]').filter(x => x.checked).map(x => x.dataset.t); saveD(); upd(); }
+});
+$('#clear').onclick = () => { if (confirm('¿Borrar todo tu lienzo? Esta acción no se puede deshacer.')) { D = { tipo: [] }; saveD(); $$('[data-f]').forEach(el => el.value = ''); $$('[data-t]').forEach(el => el.checked = false); upd(); } };
+
+/* ---------- Rúbrica (autoevaluación orientativa) ---------- */
+const len = k => (D[k] || '').trim().length;
+const nlines = k => (D[k] || '').split('\n').filter(x => x.trim()).length;
+function renderRub() {
+  const tot = +D.tiempo || 0, sum = ['i', 'd', 'c'].reduce((s, k) => s + (+D[k + '_min'] || 0), 0);
+  const R = [
+    ['1. Articulación curricular', [['Asignatura y módulo', D.asig && len('modulo') > 3], ['Propósito del módulo', len('prop') > 20], ['Meta educativa', len('meta') > 20], ['Al menos un propósito formativo', nlines('pf') >= 1], ['Explica la articulación (150+ caracteres)', len('art') >= 150]]],
+    ['2. Organización de los momentos', [['Inicio: docente y estudiantes', len('i_doc') >= 40 && len('i_est') >= 40], ['Desarrollo: docente y estudiantes', len('d_doc') >= 40 && len('d_est') >= 40], ['Cierre: docente y estudiantes', len('c_doc') >= 40 && len('c_est') >= 40]]],
+    ['3. Metodología activa', [['Metodología seleccionada', !!D.metod], ['Justifica su pertinencia (80+ caracteres)', len('mjust') >= 80]]],
+    ['4. Producto e instrumento', [['Producto descrito', len('prod') >= 30], ['Instrumento elegido', !!D.inst], ['Al menos 3 criterios', nlines('crit') >= 3], ['Tipo de evaluación marcado', (D.tipo || []).length > 0]]],
+    ['5. Tiempo y coherencia', [['Tiempo total definido', tot > 0], ['Los minutos de los momentos suman el total', tot > 0 && sum === tot], ['Recursos en los tres momentos', len('i_rec') > 2 && len('d_rec') > 2 && len('c_rec') > 2], ['Describe la retroalimentación (100+ caracteres)', len('retro') >= 100]]]
+  ];
+  $('#rub').innerHTML = R.map(([n, cks]) => {
+    const ok = cks.filter(c => c[1]).length, r = ok / cks.length;
+    const [cl, tx] = r === 1 ? ['e', 'Completo'] : r >= .7 ? ['s', 'Casi'] : r >= .4 ? ['b', 'En proceso'] : ['i', 'Por iniciar'];
+    return `<div class="rb ${r === 1 ? 'ok' : ''}"><div class="h"><span>${n}</span><span class="lvl ${cl}">${tx}</span></div><ul>${cks.map(c => `<li>${c[1] ? '✅' : '⬜'} ${c[0]}</li>`).join('')}</ul></div>`;
+  }).join('') + `<p class="cite" style="margin:6px 0 0">La revisión verifica que cada elemento esté presente; la calidad y la coherencia las valora tu instructor.</p>`;
+}
+
+/* ---------- Pestañas y descargas ---------- */
+function tab(id) { $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === id)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === id)); scrollTo({ top: 0, behavior: 'smooth' }); }
+$$('.tabs button').forEach(b => b.onclick = () => tab(b.dataset.tab));
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) tab(g.dataset.go); });
+$('#dlDoc').onclick = () => downloadDoc(sheetHTML(D), 'A2_secuencia_didactica_' + slug(), 'A2. Diseño de una secuencia didáctica integradora');
+$('#dlPng').onclick = () => { tab('p2'); setTimeout(() => snap($('#mySheet .sheet'), 'A2_secuencia_didactica_' + slug()), 350); };
+$('#print').onclick = () => { const w = window.open('', '_blank'); w.document.write(`<html><head><title>A2 secuencia</title><link rel="stylesheet" href="assets/lab.css"></head><body style="padding:20px">${sheetHTML(D)}<script>setTimeout(()=>print(),600)<\/script></body></html>`); w.document.close(); };
+upd();
+</script>
+</body>
+</html>
